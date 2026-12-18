@@ -144,3 +144,9 @@
 #app aside {
   min-width: 0;
 }
+#context{max-width:1120px;margin:0 auto;padding:1rem 1rem 0;align-items:center;gap:.6rem;flex-wrap:wrap;color:var(--muted);font-size:.94rem}
+#context:not([hidden]){display:flex}
+#context button{min-height:44px;padding:.5rem .85rem;overflow-wrap:anywhere}
+#goBack{color:var(--mint);display:flex;align-items:center;gap:.45rem}
+#goBack span{font:1.7rem/1 sans-serif}
+#context>span{overflow-wrap:anywhere}

@@ -1,4 +1,4 @@
-StepUp.journey = function () {
+StepUp.journey = function (saved = {}) {
   const { p, save } = StepUp.semester,
     a = p.passport,
     A = StepUp.academic;
@@ -16,6 +16,10 @@ StepUp.journey = function () {
     "Calculus II",
   ].find((k) => courses.includes(k));
   let u = p.units[c] || "";
+  if (courses.includes(saved.c)) {
+    c = saved.c;
+    u = saved.u || "";
+  }
   const action = (label, key, value = "", cls = "") =>
     `<button data-j="${key}" data-key="${E(value)}" class="${cls}">${E(label)}</button>`;
   const lesson = (t, label = "Solve independently", guided = false) =>
@@ -28,7 +32,8 @@ StepUp.journey = function () {
     `<label>${label}<select id="${key}">${items.map((x) => `<option value="${E(x)}" ${current === x ? "selected" : ""}>${E(x || "All units")}</option>`).join("")}</select></label>`;
   const back = action("← Challenge ladder", "back");
   const scope = (r) => (r.skill ? find(r.skill).topic : r.unit || r.course);
-  function show(title, body) {
+  function show(title, body, id) {
+    StepUp.ladderState = { c, u, title, id };
     $("#app").innerHTML =
       `<div id="journey"><div class="eyebrow">Academic Passport · ${E(c)}</div><h1 tabindex="-1">${E(title)}</h1>${body}</div>`;
     $("#journey h1").focus({ preventScroll: true });
@@ -158,6 +163,7 @@ StepUp.journey = function () {
      A.related(id).filter((x) => !children.includes(x) && !parents.includes(x)),
    )}`,
     );
+    StepUp.ladderState.id = id;
   }
   function check() {
     const r = a.run;
@@ -224,5 +230,8 @@ StepUp.journey = function () {
      .join("")}`,
     );
   }
-  ladder();
+  if (saved.id && find(saved.id)) map(saved.id);
+  else if (saved.title === "Independent check" && a.run) check();
+  else if (saved.title === "Your starting point" && a.last) result(a.last);
+  else ladder();
 };

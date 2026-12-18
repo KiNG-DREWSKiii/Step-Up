@@ -2,7 +2,8 @@
   const { $, E, btn } = StepUp.ui,
     { p, save } = StepUp.semester,
     { decks, round, forms, measures } = StepUp.study;
-  StepUp.rush = () => {
+  StepUp.rush = (saved = {}) => {
+    StepUp.rushState = null;
     const root = $("#app");
     root.innerHTML = `<section class="panel form study"><div class="eyebrow">Technique recognition</div><h1>Tactic Rush</h1><p>Choose a valid next move. Ten prompts increase in difficulty. Rush records never affect academic ratings.</p><form id="rush"><label>Deck<select name="deck">${Object.keys(
       decks,
@@ -17,21 +18,35 @@
     form.onchange = () =>
       ($("#record").textContent =
         "Personal best · " + (p.records[key()] ?? "—") + " / 10");
+    if (saved.deck) {
+      form.elements.deck.value = saved.deck;
+      form.elements.seconds.value = saved.seconds;
+    }
     form.onchange();
     form.onsubmit = (e) => {
       e.preventDefault();
       const deck = form.elements.deck.value,
         seconds = +form.elements.seconds.value,
         k = key();
-      const questions = round(deck),
-        log = [];
-      const deadline = seconds ? Date.now() + seconds * 1000 : Infinity;
+      const questions = saved.questions || round(deck),
+        log = saved.log || [];
+      const deadline = seconds
+        ? (saved.deadline ?? Date.now() + seconds * 1000)
+        : Infinity;
+      const state = (StepUp.rushState = {
+        questions,
+        log,
+        deadline,
+        deck,
+        seconds,
+      });
       const panel = form.parentNode;
       let timer,
         ended = false;
       function finish() {
         if (ended) return;
         ended = true;
+        state.ended = true;
         clearInterval(timer);
         const score = log.filter((x) => x.right).length;
         p.records[k] = Math.max(score, p.records[k] || 0);
@@ -75,8 +90,10 @@
         tick();
       }
       if (seconds) timer = setInterval(tick, 250);
-      prompt();
+      if (saved.ended) finish();
+      else prompt();
     };
+    if (saved.questions) form.onsubmit({ preventDefault() {} });
   };
   StepUp.pilot = () => {
     const root = $("#app");

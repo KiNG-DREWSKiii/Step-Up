@@ -337,7 +337,7 @@ StepUp.renderPractice = (() => {
                 `<button class="choice" data-p="answer" data-value="${i}" ${s.accepted ? "disabled" : ""}>${kind === "error" ? i + 1 + ". " : ""}${E(kind === "choice" ? display(o) + " " + step.unit : o)}</button>`,
             )
             .join("");
-    return `<div class="bar">${button("← Practice", "back")}<span class="tag">${t.level}</span><small>${E(t.course)} · seed ${ex.seed}</small></div>
+    return `<div class="bar"><span class="tag">${t.level}</span><small>${E(t.course)} · seed ${ex.seed}</small></div>
  <div class="progress"><i style="width:${(100 * (current - Number(!s.accepted))) / total}%"></i></div>
  <p>${E(format)} · ${exam ? "problem " + (exam.round + 1) + " of 3 · " : ""}move ${current} of ${total}</p>
  <div class="lesson"><section class="panel"><div class="eyebrow">Problem</div><div class="math">${E(ex.problem)}</div>${assisted && !exam && kind !== "visual" ? StepUp.playback.panel(ex) : ""}
@@ -546,6 +546,38 @@ StepUp.renderPractice = (() => {
       focus?.scrollIntoView({ block: "nearest" });
     else window.scrollTo(0, 0);
   }
+  StepUp.studio = {
+    capture: () => ({
+      mode,
+      course,
+      level,
+      seed,
+      topic,
+      session,
+      hub: hub.capture(),
+    }),
+    assist() {
+      if (session && !session.accepted && !session.done) {
+        session.usedTool = true;
+        StepUp.semester.track(session);
+      }
+    },
+    restore(state) {
+      ({ mode, course, level, seed, topic, session } = state);
+      hub.restore(state.hub);
+      if (session) {
+        session.ex = generate(session.ex.id, session.ex.seed);
+        if (session.exam) session.exam.log = session.log;
+        if (session.assignment)
+          session.assignment = StepUp.classroom.tasks[
+            session.assignmentIndex
+          ]?.items.find(
+            (x) => x.id === session.ex.id && x.seed === session.ex.seed,
+          );
+      }
+      render();
+    },
+  };
   return (skill, request) => {
     hub.home();
     if (skill) {

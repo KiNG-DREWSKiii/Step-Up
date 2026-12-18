@@ -7,7 +7,11 @@ StepUp.backup = (() => {
     "assessment-v1",
     "practice-v1",
   ].map((k) => "stepup-" + k);
-  const base = location.pathname.includes("/phase-9/") ? "preview9:" : "";
+  const base = location.pathname.includes("/phase-10/")
+    ? "preview10:"
+    : location.pathname.includes("/phase-9/")
+      ? "preview9:"
+      : "";
   const pointer = base + "stepup-active";
   let slot = "";
   const warn = (message) =>
@@ -22,9 +26,12 @@ StepUp.backup = (() => {
     if (!base || slot) return;
     try {
       if (localStorage.getItem(base + "initialized")) return;
-      const source = localStorage.getItem("preview8:initialized")
-        ? "preview8:"
-        : "";
+      const source =
+        base === "preview10:" && localStorage.getItem("preview9:initialized")
+          ? "preview9:" + (localStorage.getItem("preview9:stepup-active") || "")
+          : localStorage.getItem("preview8:initialized")
+            ? "preview8:"
+            : "";
       for (const key of keys) {
         const raw = localStorage.getItem(source + key);
         if (raw !== null && localStorage.getItem(prefix + key) === null)
@@ -205,7 +212,7 @@ StepUp.backup = (() => {
   return { prefix, migrate, mirror, snapshot, mount, restore, validate };
 })();
 if (
-  location.pathname.endsWith("/phase-9/") &&
+  /\/phase-(9|10)\/$/.test(location.pathname) &&
   !document.querySelector("#account") &&
   "serviceWorker" in navigator
 ) {

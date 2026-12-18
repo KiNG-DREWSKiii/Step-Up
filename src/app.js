@@ -11,6 +11,10 @@
     });
   }
   function render() {
+    if (view === "theory" && !active) {
+      StepUp.shell.nav("learn");
+      return StepUp.lessons.show(concept);
+    }
     if (active) {
       if (!reviewOnly) {
         const { p, save } = StepUp.semester;
@@ -65,7 +69,8 @@
       steps,
     });
   }
-  let view = "home",
+  let concept = "",
+    view = "home",
     major = "",
     path = "",
     course = "",
@@ -129,6 +134,14 @@
       v = rest.join(":");
     const { p } = StepUp.semester;
     switch (a) {
+      case "concept":
+        active = null;
+        view = "theory";
+        concept = v;
+        query = "";
+        render();
+        window.scrollTo(0, 0);
+        return;
       case "disciplines":
         $("#disciplines").focus();
         return;
@@ -290,5 +303,131 @@
     if (["home", "major", "path", "course", "unit", "nav", "close"].includes(a))
       window.scrollTo(0, 0);
   });
-  render();
+  function capture() {
+    const s = { view, major, path, course, unit, level, query, concept };
+    if (active)
+      s.fixed = {
+        id: active.id,
+        type: active.type,
+        idx,
+        selected,
+        hint,
+        think,
+        revealed,
+        choices,
+        feedback,
+        reviewOnly,
+        modelT,
+      };
+    else if (view === "practice") s.practice = StepUp.studio.capture();
+    else if (view === "pathway") s.ladder = StepUp.ladderState;
+    else if (view === "rush")
+      s.rush = StepUp.rushState || {
+        deck: $("#rush [name=deck]")?.value,
+        seconds: $("#rush [name=seconds]")?.value,
+      };
+    return s;
+  }
+  function restore(s) {
+    ({ view, major, path, course, unit, level, query, concept } = s);
+    active = null;
+    StepUp.shell.nav(view);
+    if (s.fixed) {
+      active = B.find((b) => b.id === s.fixed.id);
+      ({
+        idx,
+        selected,
+        hint,
+        think,
+        revealed,
+        choices,
+        feedback,
+        reviewOnly,
+        modelT,
+      } = s.fixed);
+    } else if (s.practice) return StepUp.studio.restore(s.practice);
+    else if (s.ladder) return StepUp.journey(s.ladder);
+    else if (s.rush) return StepUp.rush(s.rush);
+    render();
+  }
+  function enter(hash) {
+    active = null;
+    major = path = course = unit = query = concept = "";
+    level = "All";
+    const [page, a, b, f] = hash.slice(2).split("/").map(decodeURIComponent);
+    view = [
+      "learn",
+      "practice",
+      "rush",
+      "review",
+      "home",
+      "profile",
+      "pilot",
+      "progress",
+      "pathway",
+    ].includes(page)
+      ? page
+      : "home";
+    if (page === "exercise" && B.some((t) => t.id === Number(a))) {
+      view = "learn";
+      StepUp.shell.nav(view);
+      return open(+a);
+    }
+    if (page === "lesson" && StepUp.lessons.get(a)) {
+      view = "theory";
+      concept = a;
+    }
+    if (["major", "path"].includes(page) && Object.hasOwn(P, a)) {
+      view = "learn";
+      major = a;
+      if (Object.hasOwn(P[a], b)) path = b;
+    }
+    if (["course", "unit"].includes(page) && Object.hasOwn(C, a)) {
+      view = "learn";
+      course = a;
+      if (C[a].includes(b)) unit = b;
+    }
+    if (
+      page === "problem" &&
+      StepUp.training.find(a) &&
+      Number.isInteger(+b) &&
+      +b >= 0 &&
+      +b < 25
+    ) {
+      view = "practice";
+      StepUp.shell.nav(view);
+      const mode = [
+        "Independent Practice",
+        "Guided Practice",
+        "Technique Selection",
+        "Find the Error",
+      ].includes(f)
+        ? f
+        : "Guided Practice";
+      return StepUp.renderPractice(null, {
+        a: "lesson",
+        v: [a, b, mode].join(":"),
+      });
+    }
+    if (page === "map" || page === "pathway" || page === "check") {
+      view = "pathway";
+      StepUp.shell.nav(view);
+      return StepUp.journey({
+        id: page === "map" ? a : null,
+        c: a,
+        u: b,
+        title: page === "check" ? "Independent check" : "",
+      });
+    }
+    render();
+    if (
+      page === "practice" &&
+      ["Paths", "Tactics", "Rated", "Classroom"].includes(a)
+    ) {
+      const state = StepUp.studio.capture();
+      state.hub.page = a;
+      StepUp.studio.restore(state);
+    }
+  }
+  StepUp.history({ capture, restore, enter });
 })();

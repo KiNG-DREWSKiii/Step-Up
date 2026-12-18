@@ -82,7 +82,7 @@ StepUp.hub = (() => {
      .join(", "),
  )}</p>
  <div class="actions">${btn("Retry unrated", "train", t.id)}${btn("View progress", "standings", "", "primary")}</div>`
-     : `<form id="rated-form"><label>Final answer ${E(s.unit)}<input name="answer" required maxlength="150" autocomplete="off"></label><p>${s.constant ? "Include +C." : s.exact ? "Enter an exact integer." : "Value only. Use an expression or at least seven significant digits."} First verified submission counts.</p><p role="status">${E(feedback)}</p><button class="primary">Submit rated answer</button></form>${btn("Pass · counts as missed", "pass")}`
+     : `<form id="rated-form"><label>Final answer ${E(s.unit)}<input name="answer" required maxlength="150" autocomplete="off"></label><p>${s.constant ? "Include +C." : s.exact ? "Enter an exact integer." : "Value only. Use an expression or at least seven significant digits."} First verified submission counts. Lessons and hints are off during rated work. Switching to practice retires this variant without changing your rating.</p><p role="status">${E(feedback)}</p><button class="primary">Submit rated answer</button></form>${btn("Pass · counts as missed", "pass")} ${btn("Continue unranked", "unranked")}`
  }
  </section></div>`;
     }
@@ -249,6 +249,11 @@ StepUp.hub = (() => {
           "No eligible item. Try another course or return after the daily limit.";
     }
     if (p === "pass") result("", true);
+    if (p === "unranked" && exercise && !event) {
+      const { template, seed } = exercise;
+      exercise = null;
+      start(template, seed, "Guided Practice");
+    }
     if (p === "assigned") {
       const [i, j] = v.split("-"),
         item = C.tasks[i].items[j];
@@ -272,6 +277,25 @@ StepUp.hub = (() => {
     change,
     handle,
     submit,
+    capture: () => ({
+      page,
+      motif,
+      course,
+      path,
+      exercise: exercise && { id: exercise.id, seed: exercise.seed },
+      feedback,
+      event,
+      draft: { ...draft },
+    }),
+    restore(state) {
+      ({ page, motif, course, path, feedback, event } = state);
+      Object.assign(draft, state.draft);
+      const q = state.exercise;
+      exercise =
+        q && (event || rated.active === q.id + "/" + q.seed)
+          ? generate(q.id, q.seed)
+          : null;
+    },
     placement: (c) => {
       page = "Rated";
       course = courses.includes(c) ? c : "Calculus II";
