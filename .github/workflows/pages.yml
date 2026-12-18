@@ -23,6 +23,7 @@ jobs:
       - run: python tests/symbolic.py
       - run: python tests/practice/independent.py
       - run: python tests/practice/branches.py
+      - run: python tests/practice/capstones.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/browser.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/staging.py
       - run: npm install --prefix "$RUNNER_TEMP/audit" --ignore-scripts --no-audit --no-fund axe-core@4.10.3

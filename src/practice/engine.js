@@ -9,7 +9,9 @@ StepUp.practice = (() => {
   const templates = [];
   // Seed is a stable index into the Cartesian product. No hidden random draws.
   function generate(id, seed) {
-    const template = templates.find((t) => t.id === id);
+    const template =
+      templates.find((t) => t.id === id) ??
+      StepUp.capstones?.find((t) => t.id === id);
     if (!template || !Number.isInteger(seed) || seed < 0 || seed >= 25)
       throw RangeError("Unknown exercise");
     const a = 2 + (seed % 5),

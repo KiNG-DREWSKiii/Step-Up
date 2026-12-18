@@ -13,6 +13,7 @@ for (const name of [
   "practice/pilot",
   "practice/mastery",
   "practice/tactics",
+  "practice/capstones",
   "practice/study",
   "practice/coaching",
   "practice/ratings",

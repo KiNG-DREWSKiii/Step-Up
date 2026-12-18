@@ -1,6 +1,8 @@
 StepUp.training = (() => {
   const { templates } = StepUp.practice;
-  const find = (id) => templates.find((t) => t.id === id);
+  const find = (id) =>
+    templates.find((t) => t.id === id) ??
+    StepUp.capstones?.find((t) => t.id === id);
   const motifs = [];
   function tactic(name, cue, trap, identity, ids) {
     const items = ids.split(" ").map(find);
@@ -205,6 +207,11 @@ StepUp.training = (() => {
     ["fifo", "probing", "tree", "amortized"],
     ["inversions", "prefix", "routing", "greedy", "knapsack"],
   ].map((ids) => ids.map(find));
-  const tags = (t) => motifs.filter((m) => m.items.includes(t));
+  const tags = (t) =>
+    motifs.filter(
+      (m) =>
+        m.items.includes(t) ||
+        t?.skills?.some((id) => m.items.includes(find(id))),
+    );
   return { find, motifs, tags, sequences };
 })();
