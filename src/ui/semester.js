@@ -101,8 +101,8 @@ StepUp.shell = (() => {
       `<div class="heading"><div><div class="eyebrow">${p.major ? E(p.major) + " · " + E(p.year) : "Your study space"}</div><h1>${p.major ? "My semester" : "Welcome to Step Up"}</h1></div><input id="search" aria-label="Search curriculum" placeholder="Search courses, units, identities…" /></div>
 <section class="feature"><div><div class="eyebrow">${current || library ? "Continue learning" : p.major ? "Recommended practice" : "Guided mathematics"}</div>
 <h2>${current ? E(current.topic) : library ? E(library.type) : p.major ? E(t.topic) : "Think one move<br>at a time."}</h2>
-<p>${current ? E(current.course) + " · " + E(p.practice.format) : library ? E(library.course) + " · Move " + (p.library.idx + 1) : p.major ? E(reason) : "Choose a strategy, justify each step and see the mathematics behind it."}</p>
-<div class="actions">${current ? btn("Resume practice →", "resume", "primary") : library ? btn("Resume lesson →", "continue", "primary") : p.major ? btn("Start practice →", `lesson:${t.id}:${StepUp.mastery.nextSeed(t.id)}:${mode || "Guided Practice"}`, "primary") : btn("Set up semester →", "nav:profile", "primary")}${current && library ? btn("Resume lesson", "continue") : btn("Explore courses", "nav:learn")}</div></div>
+<p>${current ? E(current.course) + " · " + E(p.practice.format) : library ? E(library.course) + " · Move " + (p.library.idx + 1) : p.major ? E(reason) : "Pick a strategy, then justify each move. Try a calculus example or choose your courses."}</p>
+<div class="actions">${current ? btn("Resume practice →", "resume", "primary") : library ? btn("Resume lesson →", "continue", "primary") : p.major ? btn("Start practice →", `lesson:${t.id}:${StepUp.mastery.nextSeed(t.id)}:${mode || "Guided Practice"}`, "primary") : btn("Try a guided problem →", "lesson:substitution:0", "primary")}${current && library ? btn("Resume lesson", "continue") : !p.major ? btn("Set up semester", "nav:profile") : btn("Explore courses", "nav:learn")}</div></div>
 <div class="plotbox"><div id="sum"></div><label><output id="estimate"></output><input type="range" min="2" max="32" value="8" aria-label="Number of midpoint rectangles" id="slices"></label><small>Midpoint sum · Slide to approach the exact area of 2</small></div></section>
 <div class="columns"><section><div class="heading"><h2>${p.courses.length ? "My courses" : "Suggested courses"}</h2>${btn(p.courses.length ? "Edit semester" : "Choose courses", "nav:profile", "link")}</div>
 <div class="panel rows">${cards}</div>
@@ -117,7 +117,7 @@ StepUp.shell = (() => {
     const select = (label, k, items) =>
       `<label>${label}<select name="${k}">${items.map((x) => `<option ${p[k] == x ? "selected" : ""}>${E(x)}</option>`).join("")}</select></label>`;
     $("#app").innerHTML =
-      `<h1>Profile</h1><div class="columns"><form class="panel form" id="semester"><h2>Set up your semester</h2>
+      `<h1>Profile</h1><div class="columns"><form class="panel form" id="semester"><h2>Set up your semester</h2><p>Choose your courses to personalize Home. You can change these choices anytime.</p>
 ${select("Discipline", "major", Object.keys(paths))}<label>Specialization or career path<input name="career" list="paths" placeholder="e.g. Embedded systems" maxlength="80" value="${E(p.career || "")}"></label><datalist id="paths"></datalist>
 ${select("Academic year", "year", ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5+", "Independent study"])}
 ${select("Learning goal", "aim", ["Build intuition", "Practice independently", "Prepare for exams"])}

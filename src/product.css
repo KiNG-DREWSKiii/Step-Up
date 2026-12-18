@@ -428,3 +428,45 @@ aside h3 {
   font-weight: 650;
   font-size: 14px;
 }
+.launch {
+  border-left: 5px solid var(--mint);
+  border-radius: 16px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--soft);
+  padding: 22px;
+  margin: 20px 0;
+}
+.launch h2,
+.milestones h2 {
+  margin: 6px 0;
+}
+.launch p {
+  margin: 0;
+}
+#studio .launch button.primary {
+  width: auto;
+  flex-shrink: 0;
+}
+.milestones {
+  margin-block: 18px;
+}
+#disciplines {
+  scroll-margin-top: 100px;
+}
+#studio .practice-nav button {
+  min-height: 44px;
+}
+[data-theme="light"] .progress {
+  background: #dce8e5;
+}
+@media (max-width: 720px) {
+  .launch {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+  }
+}

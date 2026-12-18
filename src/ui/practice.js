@@ -57,10 +57,14 @@ StepUp.renderPractice = (() => {
       .sort((a, b) => stats(b.id).last - stats(a.id).last);
     const percent = (n) => Math.round(n * 100) + "%";
     const metric = (n, f) => (n ? percent(f) : "—");
-    return `<div class="eyebrow">Practice · ${templates.length} skills</div>
- <h1>Practice</h1>
+    return `<h1>Practice</h1>
+ <section class="launch"><div><div class="eyebrow">${list.length ? "Recommended next" : "Outside your filters"}</div>
+ <h2>${E(label(suggestion))}</h2>
+ <p>${E(suggestion.course)} · ${E(reason)}</p></div>
+ ${button(suggestedMode + " →", "suggest", suggestion.id, "primary")}
+ </section>
  <div class="studio">
- <section class="panel">
+ <section class="panel"><h3>Build a session</h3>
  ${select(
    "mode",
    "Practice mode",
@@ -76,7 +80,7 @@ StepUp.renderPractice = (() => {
      ? ""
      : select(
          "seed",
-         "Seed",
+         "Variant (seed)",
          Array.from({ length: 25 }, (_, i) => [String(i), String(i)]),
          String(seed),
        )
@@ -84,12 +88,7 @@ StepUp.renderPractice = (() => {
  ${mode === "Exam Mode" && !topic && StepUp.coaching.paper(course, list) ? "<p>Three linked questions. Write your justification on paper before entering each result. Only the submitted decisions are checked.</p>" : ""}
  ${list.length ? button(mode === "Review" ? "Retry missed move" : "Start practice", "begin", "", "primary") : '<p role="status">No matches. Try all courses and levels or a different mode.</p>'}
  </section>
- <aside><section class="panel"><div class="eyebrow">Recommended next</div>
- <h2>${E(suggestion.course)} · ${E(label(suggestion))}</h2>
- <p>${E(reason)}</p><p>Prerequisite · ${E(suggestion.prerequisite)}</p>
- ${button(suggestedMode, "suggest", suggestion.id)}
- </section>
- <section class="panel"><div class="eyebrow">Review queue</div>
+ <aside> <section class="panel"><h3>Review queue</h3>
  ${
    rows
      .filter((t) => stats(t.id).review)
@@ -98,7 +97,8 @@ StepUp.renderPractice = (() => {
          `<p>${E(stats(t.id).review.error)}</p>${button("Retry · " + label(t), "retry", t.id)}`,
      )
      .join("") || "<p>Missed moves will appear here.</p>"
- }</section></aside></div>
+ }</section>
+ <section class="panel"><h3>Working toward an exam?</h3><p>Choose Exam Mode and a course. Write out the steps on paper. Hints disappear after the first question.</p></section></aside></div>
  <h2>Skill evidence</h2><p>These practice scores include repeats. They are provisional and cannot predict exam grades.</p>
  <details><summary>How is mastery estimated?</summary><p>First tries contribute 40%, unassisted typed accuracy 20%, technique recognition 20%, delayed recall 10% and hint-free attempts 10%. Missing evidence contributes zero. The score scales up over the first five decisions. Each day away reduces the estimate by 5%. Decision recall counts the first decision after at least 24 hours away. XP has no effect.</p></details>
  ${

@@ -21,17 +21,39 @@ StepUp.renderLibrary = function ({
   const app = $("#app");
   if (view === "practice") return StepUp.renderPractice();
   if (view === "progress") {
-    app.innerHTML = `<div class="eyebrow">Your progress</div><h1>Every move counts.</h1><div class="stats"><div class="panel"><b>${Object.keys(S.done).length * 10}</b>XP</div><div class="panel"><b>${B.filter(completed).length}</b>Problems</div><div class="panel"><b>${Object.keys(S.review).length}</b>To review</div></div><h2>Today's goal</h2><div class="panel"><div class="progress"><i style="width:${Math.min(100, (StepUp.semester.activity(day()) * 100) / StepUp.semester.p.goal)}%"></i></div><p>${StepUp.semester.activity(day())} / ${StepUp.semester.p.goal} moves</p></div><h2>Library completion</h2>${Object.keys(
-      C,
-    )
-      .filter((c) => count(c))
-      .map((c) => {
-        let list = B.filter((b) => b.course === c),
-          n = list.filter(completed).length;
-        return `<div class="panel" style="margin:8px 0"><strong>${E(c)}</strong><p>${n} of ${list.length} problems</p><div class="progress"><i style="width:${(n / list.length) * 100}%"></i></div></div>`;
+    const latest = StepUp.semester.p.sessions
+      .filter((s) => s.moves)
+      .slice(-3)
+      .reverse();
+    const recent = latest
+      .map((s) => {
+        const t = StepUp.training.find(s.id);
+        if (!t) return "";
+        return tile(
+          t.topic,
+          s.correct +
+            " / " +
+            s.moves +
+            " first decisions correct · " +
+            s.hints +
+            " with hints",
+          "practice:" + t.id,
+          s.done ? "Practice again" : "Choose practice",
+        );
       })
-      .join("")}`;
-    app.insertAdjacentHTML("afterbegin", StepUp.shell.milestones());
+      .join("");
+    app.innerHTML = `<h1>Progress</h1>
+      <h2>Recent practice</h2>${recent ? '<div class="grid">' + recent + "</div>" : `<p>Try a guided problem, then solve a different version without hints.</p>${btn("Try substitution", "lesson:substitution:0", "primary")}`}
+      <h2>Fixed lesson library</h2><div class="stats"><div class="panel"><b>${Object.keys(S.done).length * 10}</b>XP</div><div class="panel"><b>${B.filter(completed).length}</b>Problems</div><div class="panel"><b>${Object.keys(S.review).length}</b>To review</div></div><h2>Today's goal</h2><div class="panel"><div class="progress"><i style="width:${Math.min(100, (StepUp.semester.activity(day()) * 100) / StepUp.semester.p.goal)}%"></i></div><p>${StepUp.semester.activity(day())} / ${StepUp.semester.p.goal} moves</p></div><div class="milestones">${StepUp.shell.milestones()}</div><details><summary>Library completion by course</summary>${Object.keys(
+        C,
+      )
+        .filter((c) => count(c))
+        .map((c) => {
+          let list = B.filter((b) => b.course === c),
+            n = list.filter(completed).length;
+          return `<div class="panel" style="margin:8px 0"><strong>${E(c)}</strong><p>${n} of ${list.length} problems</p><div class="progress"><i style="width:${(n / list.length) * 100}%"></i></div></div>`;
+        })
+        .join("")}</details>`;
     return;
   }
   if (view === "review") {
@@ -152,7 +174,7 @@ StepUp.renderLibrary = function ({
     const sequence = StepUp.sequence;
     const resume = sequence.find((b) => !completed(b)) ?? sequence[0];
     const finished = sequence.filter(completed).length;
-    html += `<div class="hero"><div><div class="eyebrow">The science of the next move</div><h1>Big ideas.<br>One step at a time.</h1><p>Build intuition in mathematics, physics, computing and engineering. Choose a course, then work through real problems one justified move at a time.</p><div class="actions">${btn("Practice integration by parts", "course:Calculus II", "primary")}</div></div><svg viewBox="0 0 220 175" aria-hidden="true"><path d="M15 150H205M20 15V150" stroke="#39495e" fill="none"/><path d="M20 140H65V110H110V75H155V35H200" stroke="#70e0bd" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M20 145 Q105 145 200 20" stroke="#78a9ff" stroke-dasharray="5 6" fill="none"/><circle cx="155" cy="75" r="6" fill="#ffd083"/></svg></div><div class="stats"><div class="panel"><b>${Object.keys(P).length}</b>Disciplines</div><div class="panel"><b>${Object.keys(C).length}</b>Courses</div><div class="panel"><b>${B.length}</b>Problems</div></div><section class="panel sequence"><div class="eyebrow">Guided sequence · ${finished} of ${sequence.length} complete</div><h2>How does error shrink?</h2><p>Start with three sensor readings. Fit a model, prove convergence and follow a heat wave as it fades.</p><div class="actions">${btn((finished === sequence.length ? "Repeat" : finished ? "Continue" : "Start") + " · " + resume.course, "start:" + resume.id, "primary")}</div><details><summary>Explore all six lessons</summary><div class="grid">${sequence.map((b, i) => tile(i + 1 + ". " + b.course, b.type, "start:" + b.id, completed(b) ? "✓ Complete" : b.level)).join("")}</div></details></section><h2>Choose your discipline</h2><div class="grid">${Object.entries(
+    html += `<h1>Courses</h1><p>Browse ${Object.keys(P).length} disciplines. Mapped units without exercises are marked.</p><div class="actions">${btn("Integration by parts", "jump:Calculus II:Integration by parts")}${btn("Linear systems", "jump:Linear Algebra:Linear systems")}${btn("Browse disciplines", "disciplines")}</div><section class="panel sequence"><div class="eyebrow">Guided sequence · ${finished} of ${sequence.length} complete</div><h2>How does error shrink?</h2><p>Start with three sensor readings. Fit a model, prove convergence and follow a heat wave as it fades.</p><div class="actions">${btn((finished === sequence.length ? "Repeat" : finished ? "Continue" : "Start") + " · " + resume.course, "start:" + resume.id, "primary")}</div><details><summary>Explore all six lessons</summary><div class="grid">${sequence.map((b, i) => tile(i + 1 + ". " + b.course, b.type, "start:" + b.id, completed(b) ? "✓ Complete" : b.level)).join("")}</div></details></section><h2 id="disciplines" tabindex="-1">Choose your discipline</h2><div class="grid">${Object.entries(
       P,
     )
       .map(([m, ps]) =>

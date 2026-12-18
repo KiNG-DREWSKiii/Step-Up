@@ -25,6 +25,8 @@ jobs:
       - run: python tests/practice/branches.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/browser.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/staging.py
+      - run: npm install --prefix "$RUNNER_TEMP/audit" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+      - run: AXE="$RUNNER_TEMP/audit/node_modules/axe-core/axe.min.js" CHROMIUM="$(command -v google-chrome)" python tests/accessibility.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/product.py
       - run: python -m playwright install --with-deps firefox webkit
       - run: ENGINE=firefox python tests/product.py

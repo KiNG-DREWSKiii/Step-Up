@@ -129,6 +129,10 @@
       v = rest.join(":");
     const { p } = StepUp.semester;
     switch (a) {
+      case "disciplines":
+        $("#disciplines").focus();
+        return;
+
       case "continue": {
         const l = p.library;
         active = B.find((b) => b.id === l.id);
@@ -265,6 +269,18 @@
         break;
     }
     render();
+    if (button.classList.contains("demoBanner")) {
+      $("#accounts").scrollIntoView({ block: "center" });
+      $("#accounts button")?.focus({ preventScroll: true });
+      return;
+    }
+    if (a === "nav") {
+      const heading = $("#app h1");
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    }
     if (["home", "major", "path", "course", "unit", "nav", "close"].includes(a))
       window.scrollTo(0, 0);
   });

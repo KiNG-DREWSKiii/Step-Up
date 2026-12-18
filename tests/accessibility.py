@@ -1,0 +1,57 @@
+"""Focused WCAG scan of the static Pages layout. No network-loaded scripts."""
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import os
+import threading
+from playwright.sync_api import sync_playwright
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+with ThreadingHTTPServer(("127.0.0.1", 0), Quiet) as server, sync_playwright() as pw:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+    page = browser.new_page(reduced_motion="reduce")
+    page.goto(f"http://127.0.0.1:{server.server_port}/")
+    page.add_script_tag(path=Path(os.environ["AXE"]))
+    violations = []
+
+    def check(name):
+        issues = page.evaluate("""async()=> (await axe.run(document,{
+          runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}
+        })).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary])""")
+        if issues:
+            violations.append((theme, name, issues))
+        for width in [320, 375, 600, 768, 820, 1024, 1440]:
+            page.set_viewport_size({"width":width,"height":820})
+            if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+                violations.append((theme, name, width))
+        page.set_viewport_size({"width":375,"height":820})
+
+    page.set_viewport_size({"width":375,"height":820})
+    for theme in ["light","dark"]:
+        for view in ["home","learn","practice","progress","profile"]:
+            page.locator(f'nav [data-act="nav:{view}"]').press("Enter")
+            assert page.locator("#app h1").evaluate("h=>h===document.activeElement")
+            check(view)
+        page.locator('[data-act="nav:pilot"]').click()
+        check("pilot")
+        page.locator('nav [data-act="nav:practice"]').click()
+        page.locator('[data-act="nav:rush"]').click()
+        check("rush")
+        page.locator('nav [data-act="nav:home"]').click()
+        page.locator("#search").fill("IBP")
+        page.locator('[data-act="start:1"]').click()
+        check("fixed lesson")
+        page.locator('nav [data-act="nav:practice"]').click()
+        page.select_option("[data-filter=course]", "Calculus II")
+        page.select_option("[data-filter=mode]", "Exam Mode")
+        page.locator("[data-p=begin]").click()
+        page.locator("[data-p=hint]").click()
+        check("exam hint")
+        page.locator("#theme").click()
+    browser.close()
+    server.shutdown()
+    assert not violations, violations
+    print("Nine views, two themes, seven widths passed")
