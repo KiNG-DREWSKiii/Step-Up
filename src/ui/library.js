@@ -37,7 +37,9 @@ StepUp.renderLibrary = function ({
             " first decisions correct · " +
             s.hints +
             " with hints",
-          "practice:" + t.id,
+          t.skills
+            ? "lesson:" + t.id + ":" + s.seed + ":Independent Practice"
+            : "practice:" + t.id,
           s.done ? "Practice again" : "Choose practice",
         );
       })

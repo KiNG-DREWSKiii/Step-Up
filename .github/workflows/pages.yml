@@ -36,7 +36,7 @@ jobs:
       - name: Stage only public assets
         run: |
           mkdir public
-          cp -R index.html src public/
+          cp -R index.html offline.js src public/
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/development/reasoning'
         with:

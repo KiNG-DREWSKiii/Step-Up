@@ -14,6 +14,11 @@ StepUp.account = () => {
     <form><button value="student">Open student demo</button><button value="instructor">Open instructor demo</button>${a.id ? '<button value="logout">Return to guest mode</button>' : ""}</form>
     ${a.id ? `<p>Viewing as ${E(a.role)}</p><div id="classes"></div>` : ""}<p role="status"></p><button id="export">Export data</button>`;
   }
+  if (!a?.id) {
+    const backup = document.createElement("section");
+    root.after(backup);
+    StepUp.backup.mount(backup);
+  }
   const status = root.querySelector("[role=status]");
   const teacher = a?.role === "instructor";
   function task(j) {
