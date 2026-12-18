@@ -11,7 +11,7 @@ StepUp.practice=(()=>{
  const paths=routes.map(route=>route.moves.map(([q,answer,wrong,why,unit=''])=>{
  const constant=String(answer).endsWith('+C')
  const step={q,answer:String(answer).replace(/\+C$/,''),constant,why,unit}
- const choices=[answer,wrong,...(constant?[step.answer]:[-Number(answer),Number(answer)*2,Number(answer)/2,Number(answer)+1])]
+ const choices=[answer,wrong,...(constant?[step.answer]:[-Number(answer),Number(answer)*2,Number(answer)/2,Number(answer)+1,Number(answer)-1,Number(answer)+2])]
  step.options=[]
  for(const item of choices){
  const option=String(item)

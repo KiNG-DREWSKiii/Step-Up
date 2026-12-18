@@ -67,7 +67,7 @@ StepUp.answers=(()=>{
  const input=String(value).trim()
  if(step.constant!==/\+\s*c$/i.test(input))return false
  const p=parse(input.replace(/\+\s*c$/i,'')),q=parse(step.answer)
- return Array.from({length:Math.max(p.length,q.length)},(_,k)=>Math.abs((p[k]??0)-(q[k]??0))<=1e-8+1e-6*Math.abs(q[k]??0)).every(Boolean)
+ return Array.from({length:Math.max(p.length,q.length)},(_,k)=>Math.abs((p[k]??0)-(q[k]??0))<=1e-13+1e-6*Math.abs(q[k]??0)).every(Boolean)
  }catch{return false}
  }
  return {parse,match}
