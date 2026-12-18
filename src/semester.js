@@ -51,6 +51,7 @@ StepUp.semester = (() => {
       seed: ex.seed,
       mode: s.format,
       done: s.done,
+      finishedAt: s.done ? (prev?.finishedAt ?? Date.now()) : undefined,
       moves: log.length,
       correct: log.filter((x) => x.right).length,
       hints: log.filter((x) => x.hints).length,

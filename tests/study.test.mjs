@@ -35,6 +35,8 @@ test("Check both forms by polynomial expansion, source current and momentum", ()
 test("First decisions, recognition and delayed solves have separate denominators", () => {
   const row = {
     time: 0,
+    seed: 0,
+    finishedAt: 0,
     id: "parts",
     mode: "Independent Practice",
     moves: 3,
@@ -48,7 +50,14 @@ test("First decisions, recognition and delayed solves have separate denominators
   const result = Object.values(
     measures([
       row,
-      { ...row, time: 86400000, correct: 2, hints: 1, unassisted: false },
+      {
+        ...row,
+        seed: 1,
+        time: 86400000,
+        correct: 2,
+        hints: 1,
+        unassisted: false,
+      },
       { ...row, time: 3, id: "dot", done: false },
     ]),
   );
@@ -80,5 +89,38 @@ test("Discrete orthogonality and energy balance across all signal and impact see
       ) < 1e-10,
     );
     assert.ok(Math.abs((a + 1) * x * x - (a * b) ** 2 / (a + 1)) < 1e-10);
+  }
+});
+test("Delayed recall requires a distinct seed and a full day since the latest finish", () => {
+  const first = {
+    id: "parts",
+    mode: "Independent Practice",
+    time: 0,
+    finishedAt: 5000,
+    done: true,
+    seed: 24,
+  };
+  const day = 86400000;
+  const { followUps } = S.study;
+  const next = {
+    ...first,
+    time: day + 5000,
+    seed: 0,
+    done: false,
+    finishedAt: undefined,
+  };
+  assert.equal(followUps([first], day).ready.length, 0);
+  assert.equal(followUps([first], next.time).ready.length, 1);
+  assert.equal(followUps([first, next]).delayed.length, 1);
+  for (const bad of [
+    { time: next.time - 1 },
+    { seed: 24 },
+    { id: "ohm" },
+    { mode: "Guided Practice" },
+  ])
+    assert.equal(followUps([first, { ...next, ...bad }]).delayed.length, 0);
+  for (const finishedAt of [undefined, null, day]) {
+    const recent = { ...first, time: 1000, finishedAt };
+    assert.equal(followUps([first, recent, next]).delayed.length, 0);
   }
 });

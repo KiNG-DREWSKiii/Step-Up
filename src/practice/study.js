@@ -84,14 +84,36 @@ StepUp.study = (() => {
       ),
     ],
   ];
+  // A seed change reduces simple answer recall. It cannot guarantee novelty.
+  function followUps(rows, now = Date.now()) {
+    const latest = new Map(),
+      delayed = [];
+    const due = (row, time) =>
+      row &&
+      Number.isInteger(row.seed) &&
+      Number.isFinite(row.finishedAt) &&
+      row.finishedAt >= row.time &&
+      time - row.finishedAt >= 86400000;
+    for (const row of rows) {
+      if (row.mode !== "Independent Practice") continue;
+      const previous = latest.get(row.id);
+      if (
+        due(previous, row.time) &&
+        Number.isInteger(row.seed) &&
+        previous.seed !== row.seed
+      )
+        delayed.push(row);
+      if (row.done) latest.set(row.id, row);
+    }
+    return {
+      delayed,
+      ready: [...latest.values()].filter((row) => due(row, now)),
+    };
+  }
   function measures(rows) {
     const sum = (k, list = rows) => list.reduce((n, r) => n + r[k], 0);
     const independent = rows.filter((r) => r.mode === "Independent Practice");
-    const delayed = independent.filter((r) =>
-      independent.some(
-        (x) => x.id === r.id && x.done && r.time - x.time >= 86400000,
-      ),
-    );
+    const { delayed } = followUps(independent);
     const success = (list) => [
       list.filter((r) => r.done && r.unassisted).length,
       list.length,
@@ -105,5 +127,5 @@ StepUp.study = (() => {
       "Completed sessions": [rows.filter((r) => r.done).length, rows.length],
     };
   }
-  return { decks, round, forms, measures };
+  return { decks, round, forms, measures, followUps };
 })();
