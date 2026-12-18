@@ -177,3 +177,14 @@ Started from 5e86e9e. Review [the audit](AUDIT.md), [the decision checklist](REL
 - c956c4a recorded evidence and supplied a printable student guide and feedback sheet.
 
 Local verification passed 25 Node tests, 61 symbolic fixed cases, 24 symbolic families across 25 seeds, physical residuals, branching checks, all 531 fixed moves, the synthetic role test, Chromium and Firefox product journeys, and both the original and expanded accessibility checks. WebKit is covered by GitHub Actions. The personal staging listener returned the demo bootstrap, accepted a synthetic role request with the configured origin and returned 404 for backend source. This does not verify the external proxy path on a participant's device.
+
+## Phase 8 · Academic progression review
+
+Branched from the Phase 7 work at 5cadbb9 with the subsequent deployment checks at e0c6500. The stable site remains at the root. [Open the review build](https://king-drewskiii.github.io/Step-Up/phase-8/).
+
+- Added the editable Academic Passport with degree, specialization, year, course status, topic familiarity and a separate independent evidence record. Recommendations consider current courses first. Prior study and advanced preference allow immediate exam-level practice where available.
+- Added optional course, unit and individual checks. Students can resume, leave, reassess on fresh variants, skip a passed sequence or restore skipped skills. The existing rated placement remains separate.
+- Connected generated skills through existing prerequisites, named transfer relationships and the tactic catalog. The keyboard-accessible map keeps application evidence separate. The ladder leads from guided choices through typed steps to hidden intermediate work and eight unranked capstones.
+- Kept daily puzzles, Rush, practice milestones and rated stretch challenges. Added a course rating record and capstone completion and clean-solution goals. No new runtime services or dependencies.
+
+The review build copies existing guest learning keys on first visit and keeps subsequent writes in a separate browser namespace. It does not migrate classroom assignments or synchronize back to Phase 7. Test guest flows on the same browser and origin to check migration. No changes to main are needed for review.

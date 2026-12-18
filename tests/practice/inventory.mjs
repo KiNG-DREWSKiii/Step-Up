@@ -82,3 +82,8 @@ for (const e of examples) {
       " |",
   );
 }
+
+console.log("\n## Phase 8 unranked capstones\n");
+console.log("The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 127 structures and 3,175 seeded prompts. Checks sample the original bank.\n");
+console.log("| Course | Unit | Challenge | Skill IDs | ID |\n| --- | --- | --- | --- | --- |");
+for (const t of app.capstones)console.log("| "+[t.course,t.unit,t.topic,t.skills.join(", "),t.id].join(" | ")+" |");

@@ -110,3 +110,11 @@ AXE="$audit_dir/node_modules/axe-core/axe.min.js" python tests/accessibility.py
 ```
 
 The axe dependency is test-only. The new Node checks compare integration limits and scale factors, the initial response and slope, impulse jump conditions and the phase obtained by Cartesian reconstruction. The staged classroom test checks role switching within one browser and separation across isolated profiles. These checks supplement the original regression suites.
+
+## Phase 8 · Independent checks
+
+Run `python tests/practice/capstones.py` with the same Python environment as the symbolic suite. For each of 25 seeds, compare four checkpoints on each of two routes across eight applications (1,600 comparisons). The reference calculations are separate from the JS solution builders. They include improper quadrature, a forced-response integral, repeated matrix multiplication, time-sampled mean square, a Runge–Kutta circuit simulation, spherical shell integration, a mechanical energy balance and enumeration of all path and coupon placements. This is computational verification by the development team. Instructor review of wording and educational validity remains open.
+
+`node --test --test-isolation=none tests/*.test.mjs` includes migration, context separation, graph resolution, adaptive movement, sequence skipping, fresh reassessment, duplicate rejection and typed grading. `tests/product.py` exercises an experienced guest, persistence, check resumption, a cross-course keyboard link and an alternate capstone solution. `tests/accessibility.py` checks 13 views, both themes and seven widths from 320 to 1440. See the workflow for dependencies and browser matrix.
+
+For public verification, run `python tests/public_pages.py https://king-drewskiii.github.io/Step-Up/phase-8/` with CHROMIUM set. Verify the root separately. Confirm the preview reads an existing guest semester and saves passport edits without changing the original key. Publication contains only index.html and src under the versioned path. Keep test fixtures, databases, credentials and private server files outside Pages.

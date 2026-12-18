@@ -28,3 +28,18 @@ See the [Phase 7 checklist](RELEASE.md), [audit](AUDIT.md) and [student session 
 - [ ] Review real-device touch behavior, screen readers, keyboard order, zoom, contrast in every model and non-English input. Headless tests alone cannot establish accessibility conformance.
 - [ ] Approve the privacy and retention plan, production identity service, backups, rate limits, incident response and independent security review before collecting student records.
 - [ ] Review the final CI artifact and approve a merge separately. Confirm the published Pages URL and roll back if post-deploy smoke checks fail.
+
+## Phase 8 · Founder review guide
+
+[Review as a guest](https://king-drewskiii.github.io/Step-Up/phase-8/) · [Stable Phase 7](https://king-drewskiii.github.io/Step-Up/)
+
+1. In Profile, select Year 4. Mark Linear Algebra completed, Calculus II current and Algorithms planned. Report familiarity with integration by parts and save. Home should offer an independent problem without requiring a check.
+2. Open Challenge ladder. Start directly at any unit, or check a course, unit or skill. Follow partial fractions on the skill map into a signals application. Verify the new context retains its own evidence.
+3. Attempt the infusion challenge. Compare both worked routes after finishing. Ask the student which mathematical decision carried over to a new setting and whether the starting level felt appropriate.
+
+**Interpretation and limits**
+
+- Two distinct successful variants from independent unassisted practice, rated wins or independent final-answer checks support a demonstrated label. Self-report alone never qualifies. A correct result cannot establish which technique was used. These labels are local learning indicators and do not confer academic credit.
+- Checks sample up to five fresh items from the 119 original generated structures. Correct responses target a higher level and misses target a lower level, with setup prompts where appropriate. One-template scopes offer less variety. At least two responses, 75% correct and a correct final permit optional bypass. Uncertainty is high below four responses or three structures, moderate otherwise. These thresholds are provisional. Checks consume seen variants without changing Elo. A finite pool can run out. Browser state can be edited or cleared.
+- The interactive graph covers generated practice and capstones. Fixed lessons and mapped-only units remain in Courses. Transfer links describe mathematical connections, not complete degree requirements. Some disciplines have few generated structures. Human pilot evidence, assistive technology trials and placement calibration remain outstanding.
+- Use the review path on a personal browser. Its one-time copy of guest progress diverges from the stable site. Keep the existing pilot privacy restrictions. This public review includes no account service or classroom data.

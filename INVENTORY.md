@@ -141,3 +141,18 @@ Rebuild with `node tests/practice/inventory.mjs > INVENTORY.md` after running th
 | Electromagnetics | Vector calculus | Circulation on a tilted loop | Exam | Cross products | — | 1 | 1315 | Coordinate transformations, Projection and orientation | `stokes` |
 | Algorithms | Greedy algorithms | A counterexample to largest-first change | Exam | Optimal substructure | — | 1 | 1310 | Verification, Comparing feasible solutions | `greedy` |
 | Data Structures | Stacks and queues | Accounting for stack operations | Exam | Loop invariants | — | 1 | 1315 | Invariants, Counting work | `amortized` |
+
+## Phase 8 unranked capstones
+
+The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 127 structures and 3,175 seeded prompts. Checks sample the original bank.
+
+| Course | Unit | Challenge | Skill IDs | ID |
+| --- | --- | --- | --- | --- |
+| Calculus II | Improper integrals | Total dose from a decaying infusion | fractions, substitution, improper | summit-dose |
+| Differential Equations | Linear first-order equations | Thermal response to a ramp | forcing, parts, modes | summit-ramp |
+| Linear Algebra | Eigenvalues | Three rounds of coupled mixing | elimination, projection, basis | summit-mix |
+| Signals and Systems | Fourier series | Power after a low-pass filter | harmonics, phase, impedance | summit-filter |
+| Circuits I | RC circuits | Energy in a loaded RC sensor | node, loading, discharge | summit-charge |
+| Electromagnetics | Electrostatics | Potential inside a graded sphere | flux, sphere, primitive | summit-field |
+| Physics I: Mechanics | Momentum | Impact at a cliff edge | collision, trajectory, impact | summit-cart |
+| Algorithms | Graph algorithms | Routing with a one-use discount | routing, knapsack, greedy | summit-network |
