@@ -175,7 +175,9 @@ CREATE TABLE IF NOT EXISTS results(job INTEGER REFERENCES jobs ON DELETE CASCADE
           );
         } else
           check(
-            row && timingSafeEqual(row.digest, digest),
+            row &&
+              timingSafeEqual(row.digest, digest) &&
+              one("SELECT id FROM users WHERE name=?", name)?.id === row.id,
             401,
             "Check your credentials",
           );

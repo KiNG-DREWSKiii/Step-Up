@@ -24,11 +24,20 @@ jobs:
       - run: python tests/practice/independent.py
       - run: python tests/practice/branches.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/browser.py
+      - run: CHROMIUM="$(command -v google-chrome)" python tests/product.py
+      - run: python -m playwright install --with-deps firefox webkit
+      - run: ENGINE=firefox python tests/product.py
+      - run: ENGINE=webkit python tests/product.py
       - name: Stage only public assets
-        if: github.ref == 'refs/heads/main'
         run: |
           mkdir public
           cp -R index.html src public/
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/development/reasoning'
+        with:
+          name: step-up-static-preview
+          path: public
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

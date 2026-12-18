@@ -120,7 +120,10 @@ StepUp.renderPractice = (() => {
     }
     StepUp.ratings.local.seen(ex);
     session = {
-      time: Date.now(),
+      time: exam ? (exam.started ??= Date.now()) : Date.now(),
+      assignmentIndex: StepUp.classroom.tasks.findIndex((t) =>
+        t.items.includes(assignment),
+      ),
       assignment,
       retry,
       log: exam?.log ?? [],
@@ -327,7 +330,7 @@ StepUp.renderPractice = (() => {
             .join("");
     return `<div class="bar">${button("← Practice", "back")}<span class="tag">${t.level}</span><small>${E(t.course)} · seed ${ex.seed}</small></div>
  <div class="progress"><i style="width:${(100 * (current - Number(!s.accepted))) / total}%"></i></div>
- <p>${format} · ${exam ? "problem " + (exam.round + 1) + " of 3 · " : ""}move ${current} of ${total}</p>
+ <p>${E(format)} · ${exam ? "problem " + (exam.round + 1) + " of 3 · " : ""}move ${current} of ${total}</p>
  <div class="lesson"><section class="panel"><div class="eyebrow">Problem</div><div class="math">${E(ex.problem)}</div>
  ${s.trail.length ? '<h2>Solution trail</h2><div class="trail">' + s.trail.map((x) => "<article>" + E(x) + "</article>").join("") + "</div>" : ""}</section>
  <section class="panel">${
@@ -525,16 +528,13 @@ StepUp.renderPractice = (() => {
       if (a === "resume") {
         const r = StepUp.semester.p.practice;
         session = { ...r, ex: generate(r.id, r.seed) };
-        if(session.exam)session.exam.log=session.log;
+        if (session.exam) session.exam.log = session.log;
         if (r.assignment)
-          session.assignment = StepUp.classroom.tasks
-            .flatMap((t) => t.items)
-            .find(
-              (x) =>
-                x.id === r.assignment.id &&
-                x.seed === r.assignment.seed &&
-                !x.completed,
-            );
+          session.assignment = StepUp.classroom.tasks[
+            r.assignmentIndex
+          ]?.items.find(
+            (x) => x.id === r.assignment.id && x.seed === r.assignment.seed,
+          );
       } else if (a === "placement") hub.placement(v);
       else {
         const [id, n, format] = v.split(":");

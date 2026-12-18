@@ -63,6 +63,7 @@ StepUp.store = (() => {
     }
     try {
       localStorage.setItem(k, v);
+      delete data[k];
     } catch (e) {
       status.textContent =
         "Device storage unavailable. Export your progress before leaving.";
@@ -102,7 +103,7 @@ StepUp.store = (() => {
     account,
     download,
     get busy() {
-      return pending || saving;
+      return !failed && (pending || saving);
     },
   };
 })();
