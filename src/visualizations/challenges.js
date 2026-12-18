@@ -21,6 +21,132 @@ StepUp.challenge = ({ template, a, b }, k) => {
     max = 12;
   const series = (n) => Array.from({ length: n }, (_, i) => i);
   switch (template.model) {
+    case "phasor": {
+      max = 36;
+      const angle = ((k - 18) * Math.PI) / 18,
+        r = a / Math.hypot(a, b);
+      target = 18 - Math.round((Math.atan(b / a) * 18) / Math.PI);
+      art =
+        line(0, 0.5, 1, 0.5, blue) +
+        line(0.5, 0, 0.5, 1, blue) +
+        line(
+          0.5,
+          0.5,
+          0.5 + 0.21 * r * Math.cos(angle),
+          0.5 + 0.49 * r * Math.sin(angle),
+        ) +
+        dot(0.5 + 0.21 * r * Math.cos(angle), 0.5 + 0.49 * r * Math.sin(angle));
+      q = "Rotate the output to the nearest 10° for an input at 0°.";
+      read =
+        (k - 18) * 10 +
+        "° · " +
+        angle.toFixed(3) +
+        " rad · gain " +
+        r.toFixed(3);
+      why = "Subtract the denominator angle. The output lags.";
+      break;
+    }
+    case "gaussian": {
+      max = b;
+      const ring = (r, c) =>
+        `<circle cx="160" cy="80" r="${(r * 60) / b}" stroke="${c}" fill="none" stroke-width="2"/>`;
+      art = ring(b, blue) + ring(k, gold) + dot(0.5 + (a * 60) / b / 280, 0.5);
+      q =
+        "Choose the concentric Gaussian sphere through the probe inside the blue charge boundary.";
+      target = a;
+      read =
+        "Radius " + k + " m · enclosed fraction " + ((k / b) ** 3).toFixed(3);
+      why = "Only charge inside the gold surface contributes to its net flux.";
+      break;
+    }
+    case "bounds": {
+      max = 35;
+      target = a * a - 1;
+      k++;
+      art +=
+        curve((x) => Math.log(1 + 35 * x) / Math.log(36), blue) +
+        line(
+          (k - 1) / 35,
+          0,
+          (k - 1) / 35,
+          Math.log(Math.max(k, 1)) / Math.log(36),
+          gold,
+        );
+      q =
+        "After u=x², move the upper bound to keep the same integration interval.";
+      read = "Upper u = " + k + " · original x = " + Math.sqrt(k).toFixed(3);
+      why =
+        "Square the positive endpoint. The integrand in u is proportional to ln u.";
+      break;
+    }
+    case "project": {
+      max = 60;
+      target = Math.round((10 * (a + 2 * b)) / 5);
+      const x = k / 10;
+      art +=
+        line(0, 0, 6 / 28, 1, blue) +
+        line(0, 0, a / 28, b / 12) +
+        line(a / 28, b / 12, x / 28, x / 6, gold) +
+        dot(x / 28, x / 6);
+      read =
+        "Coefficient " +
+        x.toFixed(1) +
+        " · residual dot (1,2) = " +
+        (a + 2 * b - 5 * x).toFixed(1);
+      q =
+        "Slide the projection along span(1,2) until the residual is orthogonal.";
+      why = "At the closest point the residual dot product vanishes.";
+      break;
+    }
+    case "apex": {
+      max = 2 * b;
+      target = b;
+      const height = (t) => a + b * t - 5 * t * t;
+      const y = (t) => height(t) / height(b / 10);
+      art += curve((x) => y((x * b) / 5)) + dot(k / max, y(k / 10));
+      q = "Move to the apex on the height versus time graph.";
+      read = "t = " + k / 10 + " s · velocity " + (b - k) + " m/s";
+      why = "At the apex the velocity vanishes while gravity still acts.";
+      break;
+    }
+    case "flight": {
+      max = 12;
+      target = 6;
+      const amp = (a * b) / (a + 1);
+      art +=
+        curve((x) => Math.sin(Math.PI * x)) +
+        dot(k / 12, Math.sin((Math.PI * k) / 12));
+      q = "Locate the first turning point after impact.";
+      read =
+        "Time " +
+        ((k * Math.PI) / 12).toFixed(2) +
+        " s · speed " +
+        Math.abs(amp * Math.cos((k * Math.PI) / 12)).toFixed(2) +
+        " m/s";
+      why =
+        "At maximum compression the velocity is zero and the spring stores the remaining mechanical energy.";
+      break;
+    }
+    case "trace": {
+      max = b;
+      target = b;
+      const total = (n) => (a * n * (n + 1)) / 2;
+      art +=
+        series(b)
+          .map((i) =>
+            line(
+              i / b,
+              total(i) / total(b),
+              (i + 1) / b,
+              total(i + 1) / total(b),
+            ),
+          )
+          .join("") + dot(k / b, total(k) / total(b));
+      q = "Trace the loop to the first prefix that includes the last term.";
+      read = "k = " + k + " · total " + total(k) + " · shortcut " + a * k * k;
+      why = "Check the prefix sum against the shortcut after each new term.";
+      break;
+    }
     case "riemann": {
       const n = k + 1;
       art +=

@@ -93,6 +93,13 @@ test("first tries, repeats, assistance, delayed recall and remediation stay dist
 });
 test("every model has a reachable target and finite geometry at every slider position", () => {
   const targets = {
+    phasor: (a, b) => 18 - Math.round((Math.atan2(b, a) * 18) / Math.PI),
+    gaussian: (a) => a,
+    apex: (a, b) => b,
+    bounds: (a) => a * a - 1,
+    trace: (a, b) => b,
+    flight: () => 6,
+    project: (a, b) => 2 * a + 4 * b,
     polar: () => Math.round(10 * Math.pow(0.5, 0.25)),
     zero: (a) => 12 + a,
     riemann: (a, b) => b - 1,

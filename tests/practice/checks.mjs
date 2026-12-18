@@ -2,6 +2,68 @@ const { PI: pi, sqrt, exp, log, sin, cos, atan, hypot } = Math;
 const sum = (n, f) =>
   Array.from({ length: n }, (_, i) => f(i)).reduce((x, y) => x + y, 0);
 export default {
+  logparts: (a, b, r) => [
+    0,
+    ...(r ? [(a * a) / 2, (a * a - 1) / 2] : [a * a, b / 2]),
+    (b / 2) * (a * a * log(a * a) - a * a + 1),
+  ],
+  "odd-sine": (a, b, r) => [
+    0,
+    ...(r ? [(a - 1) / 2, b / 2] : [a + 2]),
+    b / (a + 1) - b / (a + 3),
+  ],
+  improper: (a, b, r) => [
+    a - 1,
+    ...(r ? [a - 1] : [0, 1 / (a - 1)]),
+    b / (a - 1) / (a - 1),
+  ],
+  reciprocal: (a, b, r) => [
+    1,
+    ...(r ? [b - 1] : [1 / (b - 1), exp(a) / (b - 1)]),
+    exp(a) / (exp(a) + b - 1),
+  ],
+  "double-root": (a, b, r) => [
+    -a,
+    ...(r ? [2 * a + b, b + a] : [b + a]),
+    (b + a + 1) / exp(a),
+  ],
+  modes: (a, b, r) => [
+    b - a,
+    ...(r ? [(exp(a - b) - 1) / (a - b)] : [1 / (a - b), 1 / (b - a)]),
+    ((1 - exp(a - b)) * exp(-a)) / (b - a),
+  ],
+  cascade: (a, b, r) => [
+    -a,
+    ...(r ? [1, b - a] : [1 / (b - a), 1 / (a - b)]),
+    (exp(-b) * Math.expm1(b - a)) / (b - a),
+  ],
+  phase: (a, b, r) => [
+    1 / sqrt(1 + (b / a) ** 2),
+    ...(r
+      ? [1 / (1 + (b / a) ** 2), (-a * b) / (a * a + b * b)]
+      : [Math.atan2(b, a)]),
+    Math.atan2(-b, a),
+  ],
+  shift: (a, b, r) => [
+    2,
+    ...(r ? [b - (a + 2), b - a] : [a, a + 2]),
+    b - a + (b - a - 2),
+  ],
+  sphere: (a, b, r) => [
+    a / b,
+    ...(r ? [0] : [(4 * pi * a * a * a) / 3, (4 * pi * a * a * a * a) / 3]),
+    a ** 2 / 3,
+  ],
+  impact: (a, b, r) => [
+    a * b,
+    ...(r ? [1, b / (1 + 1 / a)] : [((a + 1) * ((a * b) / (a + 1)) ** 2) / 2]),
+    b / (1 + 1 / a),
+  ],
+  prefix: (a, b, r) => [
+    2,
+    ...(r ? [a + a * b] : [0, a * 3]),
+    sum(b, (i) => a * (i + 1)),
+  ],
   polar: (a, b, r) =>
     r
       ? [pi, a * a, pi * a * a * ((b * a * a) / 2)]
@@ -12,10 +74,13 @@ export default {
   chain: (a, b, r) => [a * b * b + b * a * b + b * b * a],
   tangent: (a, b, r) => [3 * a ** 2, a ** 3 + b - 3 * a ** 3],
   primitive: (a, b, r) => [b, a],
-  rectangles: (a, b, r) => [
-    sum(b, (i) => (a * (i + 1)) / b),
-    sum(b, (i) => (a * (i + 1)) / b ** 2),
-  ],
+  rectangles: (a, b, r) =>
+    r
+      ? [a / 2, a / 2 / b, sum(b, (i) => (a * (i + 1)) / b ** 2)]
+      : [
+          sum(b, (i) => (a * (i + 1)) / b),
+          sum(b, (i) => (a * (i + 1)) / b ** 2),
+        ],
   substitution: (a, b, r) =>
     r
       ? [
@@ -24,7 +89,10 @@ export default {
           ((a + 1) ** (b + 1) - a ** (b + 1)) / (b + 1),
         ]
       : [1 + a, ((a + 1) ** (1 + b) - a ** (1 + b)) / (1 + b)],
-  parts: (a, b, r) => [log(a ** a), b * (log(a ** a) - (a - 1))],
+  parts: (a, b, r) =>
+    r
+      ? [a - 1, a, b * (log(a ** a) - a + 1)]
+      : [log(a ** a), b * (log(a ** a) - (a - 1))],
   repeated: (a, b, r) => [1 / a, 1 / (a * a), (2 * b) / (a * a * a)],
   cyclic: (a, b, r) => [
     1 / a,
@@ -73,15 +141,23 @@ export default {
     r ? [b - 2 * a, a - (a + b) / 3] : [(a + b) / 3, a - (a + b) / 3],
   area: (a, b, r) => [Math.abs(1 - b * a)],
   eigendirection: (a, b, r) => [b, 1 / (b - a)],
-  projection: (a, b, r) => [(a + 2 * b) / 5, b - (b - 2 * a) / 5],
-  singular: (a, b, r) => [a ** 2 + b ** 2, sqrt(a ** 2 + b ** 2)],
+  projection: (a, b, r) =>
+    r
+      ? [(b - 2 * a) / 5, (2 * (a + 2 * b)) / 5]
+      : [(a + 2 * b) / 5, b - (b - 2 * a) / 5],
+  singular: (a, b, r) =>
+    r
+      ? [1 / sqrt(1 + (b / a) ** 2), sqrt(a * a + b * b)]
+      : [a ** 2 + b ** 2, sqrt(a ** 2 + b ** 2)],
   blowup: (a, b, r) => [-a, 1 / b / a],
-  forcing: (a, b, r) => [(a * b) / a, exp(-a) + b * (1 - exp(-a))],
-  oscillator: (a, b, r) => [
-    sqrt(a * a),
-    b / a,
-    (b * sin((a * pi) / (2 * a))) / a,
-  ],
+  forcing: (a, b, r) =>
+    r
+      ? [exp(a), b * exp(a) - b, b + (1 - b) * exp(-a)]
+      : [(a * b) / a, exp(-a) + b * (1 - exp(-a))],
+  oscillator: (a, b, r) =>
+    r
+      ? [b, (b * sin(pi / 2)) / a]
+      : [sqrt(a * a), b / a, (b * sin((a * pi) / (2 * a))) / a],
   laplace: (a, b, r) => [-a, b * (1 / a)],
   ordered: (a, b, r) => [
     1 + b - a,
@@ -111,11 +187,14 @@ export default {
   posterior: (a, b, r) => [a + 2, 1 - (b + 3) / (a + b + 5)],
   union: (a, b, r) => [a - 1 + (b - 1) + 1],
   bipartite: (a, b, r) => [b, (a * b + b * a) / 2],
-  recurrence: (a, b, r) => [
-    1,
-    a + 1,
-    Array.from({ length: b }).reduce((v) => 2 * v + 1, a),
-  ],
+  recurrence: (a, b, r) =>
+    r
+      ? [
+          2 ** b,
+          sum(b, (i) => 2 ** i),
+          Array.from({ length: b }).reduce((x) => 2 * x + 1, a),
+        ]
+      : [1, a + 1, Array.from({ length: b }).reduce((v) => 2 * v + 1, a)],
   newton: (a, b, r) => [a + a, a - (a * a - b - 0.5) / (2 * a)],
   interpolation: (a, b, r) => [-a / b, (a * (b - 1)) / b],
   quadrature: (a, b, r) => [
@@ -134,13 +213,17 @@ export default {
     r
       ? [b / (a + 1), b - b / (a + 1), b / (a + 1)]
       : [a + 1, b - (b * a) / (a + 1)],
-  loading: (a, b, r) => [a, (b / (2 * a)) ** 2 * a],
+  loading: (a, b, r) =>
+    r ? [b / (a + a), a * (b / (a + a)) ** 2] : [a, (b / (2 * a)) ** 2 * a],
   discharge: (a, b, r) => [
     a * 1000 * 1e-6 * 1000,
     b / exp(0.001 / (a * 1000 * 1e-6)),
   ],
   inductive: (a, b, r) => [b, b / a],
-  impedance: (a, b, r) => [sqrt(a * a + b * b), sqrt(144 / (a * a + b * b))],
+  impedance: (a, b, r) =>
+    r
+      ? [a / (a * a + b * b), -b / (a * a + b * b), sqrt(144 / (a * a + b * b))]
+      : [sqrt(a * a + b * b), sqrt(144 / (a * a + b * b))],
   resonance: (a, b, r) => [a * (1 / b), 1 / sqrt(a / b)],
   diode: (a, b, r) => [(10 * b - 7) / 10, (10 * b - 7) / (10 * a)],
   saturation: (a, b, r) => [a - 1, b - (a - 1), a * a - 2 * a + 1],
@@ -168,11 +251,20 @@ export default {
   capacity: (a, b, r) => [log(1 + b) / log(2), log((b + 1) ** a) / log(2)],
   flux: (a, b, r) => [2 * pi * a, (b * 2 * pi) / (2 * pi * a)],
   propagation: (a, b, r) => [sqrt(a * a), 3e8 / (a * b * 1e6)],
-  trajectory: (a, b, r) => [b / 10, a + b * (b / 10) - 5 * (b / 10) ** 2],
-  collision: (a, b, r) => [
-    (a * b) / (a + 1),
-    (a * b * b) / 2 - ((a + 1) * ((a * b) / (a + 1)) ** 2) / 2,
-  ],
+  trajectory: (a, b, r) =>
+    r
+      ? [b ** 2 / 2, a + (b * b) / 20]
+      : [b / 10, a + b * (b / 10) - 5 * (b / 10) ** 2],
+  collision: (a, b, r) =>
+    r
+      ? [
+          1 / (1 + 1 / a),
+          (a * b * b) / 2 - ((a + 1) * ((a * b) / (a + 1)) ** 2) / 2,
+        ]
+      : [
+          (a * b) / (a + 1),
+          (a * b * b) / 2 - ((a + 1) * ((a * b) / (a + 1)) ** 2) / 2,
+        ],
   torque: (a, b, r) => [a * b, (b * a) / 2],
   lagrange: (a, b, r) => [a, -b, -(b / a)],
   stored: (a, b, r) => [a * b, (a * b) ** 2 / (2 * a)],

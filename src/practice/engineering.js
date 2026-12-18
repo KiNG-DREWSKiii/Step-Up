@@ -711,6 +711,7 @@ StepUp.practice.register(
       ],
     ],
   ],
+  "apex",
 );
 StepUp.practice.register(
   "collision",

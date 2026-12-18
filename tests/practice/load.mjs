@@ -8,6 +8,9 @@ for (const name of [
   "practice/math",
   "practice/engineering",
   "practice/computing",
+  "practice/graph",
+  "practice/alternatives",
+  "practice/pilot",
   "practice/mastery",
   "visualizations/challenges",
 ]) {

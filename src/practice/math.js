@@ -783,6 +783,7 @@ StepUp.practice.register(
       ],
     ],
   ],
+  "project",
 );
 StepUp.practice.register(
   "singular",

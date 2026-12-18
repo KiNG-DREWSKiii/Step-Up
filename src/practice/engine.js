@@ -18,7 +18,8 @@ StepUp.practice = (() => {
       a,
       b,
     );
-    const routes = [{ method, moves }, ...(alternate ? [alternate] : [])];
+    const other = alternate ?? StepUp.alternatives[id]?.(a, b, moves);
+    const routes = [{ method, moves }, ...(other ? [other] : [])];
     const paths = routes.map((route) =>
       route.moves.map(([q, answer, wrong, why, unit = ""]) => {
         const constant = String(answer).endsWith("+C");
@@ -91,6 +92,7 @@ StepUp.practice = (() => {
       }),
     );
     return {
+      graph: StepUp.graph(routes, paths),
       template,
       id,
       seed,
