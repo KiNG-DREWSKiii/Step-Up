@@ -154,6 +154,8 @@ StepUp.ratings = (() => {
       profile,
       start,
       seen,
+      available: (id, n) =>
+        !state.seen[id + "/" + n] && state.active !== id + "/" + n,
       submit,
       get active() {
         return state.active;

@@ -17,6 +17,7 @@ for (const name of [
   "practice/study",
   "practice/coaching",
   "practice/ratings",
+  "practice/academic",
   "practice/classroom",
   "visualizations/challenges",
 ]) {

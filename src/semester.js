@@ -12,6 +12,7 @@ StepUp.semester = (() => {
   try {
     Object.assign(p, JSON.parse(StepUp.store.getItem(key)));
   } catch {}
+  StepUp.academic.migrate(p);
   function save() {
     try {
       StepUp.store.setItem(key, JSON.stringify(p));

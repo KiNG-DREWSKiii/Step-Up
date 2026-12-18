@@ -56,10 +56,31 @@ StepUp.store = (() => {
   window.addEventListener("pageshow", (e) => {
     if (e.persisted && state) location.reload();
   });
+  // Snapshot guest learning progress once. Preview writes never change the stable release.
+  const prefix = location.pathname.includes("/phase-8/") ? "preview8:" : "";
+  if (prefix && !signed) {
+    try {
+      if (!localStorage.getItem(prefix + "initialized")) {
+        for (const key of [
+          "stepup-rebuild-v3",
+          "stepup-practice-v1",
+          "stepup-assessment-v1",
+          "stepup-semester-v1",
+        ]) {
+          const value = localStorage.getItem(key);
+          if (value && !localStorage.getItem(prefix + key))
+            localStorage.setItem(prefix + key, value);
+        }
+        localStorage.setItem(prefix + "initialized", "1");
+      }
+    } catch {
+      status.textContent = "Preview could not copy saved progress.";
+    }
+  }
   function getItem(k) {
     if (signed) return data[k];
     try {
-      return data[k] ?? localStorage.getItem(k);
+      return data[k] ?? localStorage.getItem(prefix + k);
     } catch {
       return null;
     }
@@ -72,7 +93,7 @@ StepUp.store = (() => {
       return;
     }
     try {
-      localStorage.setItem(k, v);
+      localStorage.setItem(prefix + k, v);
       delete data[k];
     } catch (e) {
       status.textContent =
