@@ -172,12 +172,13 @@ StepUp.academic = (() => {
       !start &&
       !experienced &&
       remaining.length &&
-      !Object.keys(a.skipped).length
+      !pool.some((t) => a.skipped[t.id])
     ) {
       const result = StepUp.mastery.recommend(choices);
       if (
         !choices.includes(result[0]) &&
-        (known(result[0].id) === "Demonstrated" ||
+        (a.skipped[result[0].id] ||
+          known(result[0].id) === "Demonstrated" ||
           a.status[result[0].course] === "Completed")
       )
         return [
@@ -194,6 +195,10 @@ StepUp.academic = (() => {
       (transfer(t) ? 0.75 : 0);
     const next = group.sort((x, y) => score(x) - score(y))[0];
     if (!remaining.length) {
+      const later = coursePool(c).filter(
+        (t) => !a.skipped[t.id] && known(t.id) !== "Demonstrated",
+      );
+      if (later.length) return plan(p, later);
       const boss = StepUp.capstones.find((t) => t.course === c);
       if (boss)
         return [
@@ -201,6 +206,27 @@ StepUp.academic = (() => {
           "Combine several techniques in a single application.",
           "Independent Practice",
         ];
+      const outside = [
+        ...group.flatMap((t) => children(t.id)),
+        ...group.flatMap((t) => related(t.id)),
+        ...templates,
+      ].filter(
+        (t) =>
+          !a.skipped[t.id] && known(t.id) !== "Demonstrated" && t.course !== c,
+      );
+      if (outside.length) {
+        const extension = outside.find((t) => rank(t) >= target) || outside[0];
+        return [
+          extension,
+          "Sequence complete. Explore " + extension.course + " next.",
+          "Independent Practice",
+        ];
+      }
+      return [
+        next,
+        "All sequences covered. Optional review.",
+        "Independent Practice",
+      ];
     }
     return [
       next,

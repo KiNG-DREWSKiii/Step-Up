@@ -77,3 +77,19 @@ test("Every graph edge resolves to a canonical skill without cycles", () => {
   for (const l of A.links) l.items.forEach((id) => visit(id));
   assert.ok(A.children("projection").some((t) => t.id === "flux"));
 });
+test("Completed sequences point outside skipped material, including courses without bosses", () => {
+  const p = profile();
+  for (const t of A.coursePool("Calculus I")) p.passport.skipped[t.id] = true;
+  const [t] = A.plan(p, A.coursePool("Calculus I"));
+  assert.ok(!p.passport.skipped[t.id]);
+});
+test("All capstone variants support typed grading and alternative strategies", () => {
+  for (const t of S.capstones)
+    for (let i = 0; i < 25; i++) {
+      const ex = S.practice.generate(t.id, i);
+      assert.equal(new Set(ex.methods).size >= 2, true);
+      assert.equal(ex.paths.length, 2);
+      for (const path of ex.paths)
+        for (const step of path) assert.ok(S.answers.match(step.answer, step));
+    }
+});

@@ -47,6 +47,7 @@ StepUp.journey = function () {
         return result(a.last);
       }
       if (j === "pass") return submit(null);
+      if (j === "end") delete a.run;
       if (j === "skip") {
         A.bypass(p, a.last);
         u = "";
@@ -143,7 +144,7 @@ StepUp.journey = function () {
       "Skill map",
       `${back}<p>Follow a branch to explore it. Evidence transfers with the foundation. Each application has its own record.</p><div class="tree">
    ${group("Optional foundations", parents)}
-   <section class="panel core"><div class="eyebrow">${E(t.course)} · ${known(id)}</div><h2>${E(A.title(id))}</h2><p>${E(t.topic)} · ${E(t.unit)}</p>${links.map((l) => `<p>${E(l.why)}</p>`).join("")}
+   <section class="panel core"><div class="eyebrow">${E(t.course)} · ${known(id)}</div><h2>${E(A.title(id))}</h2><p>${E([...new Set([t.topic, t.unit])].join(" · "))}</p>${links.map((l) => `<p>${E(l.why)}</p>`).join("")}
    <div class="actions">${lesson(t)}${t.skills ? "" : test("Check skill", id)}</div></section>
    ${group("Applications", children)}</div>
    <h2>Transferable tactics</h2>${tags(t)
@@ -176,7 +177,7 @@ StepUp.journey = function () {
       `${back}<p>${E(scope(r))} · ${r.log.length + 1} of up to ${r.limit} · ${q.final ? ex.template.level : "Setup"} · Unrated</p>
    <section class="panel"><div class="math">${E(ex.problem)}</div><form id="probeForm" class="form"><label>${q.final ? "Final answer" : E(ex.methods[q.route] + " · " + s.q)} ${E(s.unit)}<input name="answer" required maxlength="150" autocomplete="off"></label>
    <p>${s.constant ? "Include +C." : s.exact ? "Enter an exact integer." : "Enter an expression or at least seven significant digits."} Passing counts as missed. A viewed variant leaves the rated pool.</p>
-   <p role="status"></p><div class="actions"><button class="primary">Submit answer</button>${action("Pass", "pass")}</div></form></section>`,
+   <p role="status"></p><div class="actions"><button class="primary">Submit answer</button>${action("Pass", "pass")}${action("End without placement", "end")}</div></form></section>`,
     );
     $("#probeForm").onsubmit = (e) => {
       e.preventDefault();
@@ -218,7 +219,7 @@ StepUp.journey = function () {
    <h2>Review your check</h2>${r.log
      .map((x) => {
        const ex = generate(x.id, x.seed);
-       return `<details><summary>${x.right ? "Correct" : "Review"} · ${E(ex.template.topic)}${x.final ? "" : " · Setup"}</summary><p>${E(ex.problem)}</p>${ex.paths[x.route].map((v) => `<p>${E(v.q)} <strong>${E(v.answer + " " + v.unit)}</strong> · ${E(v.why)}</p>`).join("")}</details>`;
+       return `<details><summary>${x.right ? "Correct" : "Review"} · ${E(ex.template.topic)}${x.final ? "" : " · Setup"}</summary><p>${E(ex.problem)}</p>${ex.paths[x.route].map((v) => `<p>${E(v.q)} <strong>${E(v.answer + (v.constant ? " + C" : "") + " " + v.unit)}</strong> · ${E(v.why)}</p>`).join("")}</details>`;
      })
      .join("")}`,
     );
