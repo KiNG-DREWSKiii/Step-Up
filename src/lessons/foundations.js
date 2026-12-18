@@ -8,7 +8,11 @@
     "Matching the first two derivatives of A + Bx + Cx² gives B = f′(0) and 2C = f″(0). Each additional derivative produces another factorial factor.",
     "For a continuous third derivative bounded by M between 0 and x, Taylor’s theorem bounds the error by M|x|³/6.",
     "Approximate ln(1+x) at x = 0.1.",
-    "At zero the value, slope and second derivative are 0, 1 and −1.|The polynomial gives 0.1 − 0.01/2 = 0.095.|On this interval the third derivative 2/(1+x)³ is at most 2. The error is at most 1/3000.",
+    [
+      "At zero the value, slope and second derivative are 0, 1 and −1.",
+      "The polynomial gives 0.1 − 0.01/2 = 0.095.",
+      "On this interval the third derivative 2/(1+x)³ is at most 2. The error is at most 1/3000.",
+    ],
     "A local approximation is not a global equality.",
     "Linearizing a physical system uses the first-order version of this idea.",
   );
@@ -21,7 +25,11 @@
     "For a > 0 choose −π/2 ≤ θ ≤ π/2. Cosine is nonnegative here. The factor a cos θ in dx cancels the radical inside the interval.",
     "Use |x| < a for the reciprocal radical. At an endpoint evaluate a one-sided limit.",
     "Integrate 1/√(25−x²) from 0 to 5/√2.",
-    "Set x = 5 sin θ. The upper bound corresponds to π/4.|Inside this range dx = 5 cos θ dθ and the radical is 5 cos θ.|Only ∫₀^(π/4) dθ remains, giving π/4.",
+    [
+      "Set x = 5 sin θ. The upper bound corresponds to π/4.",
+      "Inside this range dx = 5 cos θ dθ and the radical is 5 cos θ.",
+      "Only ∫₀^(π/4) dθ remains, giving π/4.",
+    ],
     "Without a branch restriction the square root gives an absolute value.",
     "Choosing a coordinate adapted to the geometry also simplifies polar integrals.",
   );
@@ -34,7 +42,11 @@
     "Keeping the first equation makes the operation reversible. Subtract k times the unchanged row to recover the original system.",
     "Apply the same operation to the right-hand side. Division by a pivot requires a nonzero pivot.",
     "Solve 2x + y = 9 and x − y = 3.",
-    "Add the equations to get 3x = 12.|Then x = 4 and the second equation gives y = 1.|Both original equations hold, so this point lies on both lines.",
+    [
+      "Add the equations to get 3x = 12.",
+      "Then x = 4 and the second equation gives y = 1.",
+      "Both original equations hold, so this point lies on both lines.",
+    ],
     "A row of zeros on the left can mean redundancy or inconsistency. Check the right side.",
     "Nodal equations in a network are a linear system when branch laws are linear.",
   );
@@ -47,7 +59,11 @@
     "Rotate u by 90° to get (−u₂,u₁). Dotting with v multiplies the signed height by the base length, giving the determinant.",
     "For Euclidean planar coordinates use an orthonormal basis. Parallel vectors span zero area.",
     "Find the area spanned by (1,3) and (4,2).",
-    "The rotated first vector is (−3,1).|The signed dot product is −12 + 2 = −10.|The orientation reverses the sign. The area is 10 square units.",
+    [
+      "The rotated first vector is (−3,1).",
+      "The signed dot product is −12 + 2 = −10.",
+      "The orientation reverses the sign. The area is 10 square units.",
+    ],
     "A negative determinant describes orientation, not negative physical area.",
     "A Jacobian determinant gives local area scaling under a change of variables.",
   );
@@ -60,7 +76,11 @@
     "When only one row r is nonzero the output length is |r·v|. Cauchy–Schwarz bounds this by ‖r‖, attained along r for a nonzero row.",
     "The shortcut needs one nonzero row. In general use the square root of the largest eigenvalue of AᵀA for a real matrix.",
     "Find the largest singular value for rows (3,4) and (0,0).",
-    "The row length is √(9+16) = 5.|The unit vector (3/5,4/5) maps to (5,0).|This attains the bound, so the largest stretch is 5.",
+    [
+      "The row length is √(9+16) = 5.",
+      "The unit vector (3/5,4/5) maps to (5,0).",
+      "This attains the bound, so the largest stretch is 5.",
+    ],
     "An eigenvalue of A can miss the strongest stretch.",
     "Signal amplification and numerical conditioning both depend on singular values.",
   );
@@ -73,7 +93,11 @@
     "A delayed impulse produces a delayed copy of h. Superposition turns a sum of weighted impulse responses into this integral.",
     "For a linear time-invariant system at rest use the impulse response h. Restrict integration to the overlap of the supports and check convergence.",
     "Let x be 1 on [1,4] and h be 1 on [0,2], zero elsewhere. Evaluate at t = 2.",
-    "The input requires 1 ≤ τ ≤ 4.|The shifted response requires 0 ≤ 2−τ ≤ 2, so 0 ≤ τ ≤ 2.|The intersection is [1,2]. Its length is 1, the convolution value.",
+    [
+      "The input requires 1 ≤ τ ≤ 4.",
+      "The shifted response requires 0 ≤ 2−τ ≤ 2, so 0 ≤ τ ≤ 2.",
+      "The intersection is [1,2]. Its length is 1, the convolution value.",
+    ],
     "Overlap length alone works for unit rectangles. A ramp still needs integration.",
     "Convolution becomes multiplication under the Laplace transform when both transforms converge.",
   );
@@ -86,7 +110,11 @@
     "The phase difference 2πkn is a whole number of turns. Cosine is also even, so mirrored frequencies agree on the sample grid.",
     "For a zero-phase real cosine and positive sample rate, choose the representative between 0 and fₛ/2. General signals also require phase information.",
     "Sample a 13 Hz cosine at 10 Hz.",
-    "Subtract one sample rate to get 3 Hz.|This falls in [0,5] Hz. At tick n, the extra phase is 2πn.|Thus both frequencies give exactly the same samples.",
+    [
+      "Subtract one sample rate to get 3 Hz.",
+      "This falls in [0,5] Hz. At tick n, the extra phase is 2πn.",
+      "Thus both frequencies give exactly the same samples.",
+    ],
     "A smooth reconstructed wave need not be the original wave.",
     "Anti-alias filtering removes high-frequency content before sampling.",
   );
@@ -99,7 +127,11 @@
     "The homogeneous wave equation has coefficient με multiplying the second time derivative. Comparing with 1/v² gives the speed.",
     "Use a homogeneous lossless medium. For relative permeability one, v = c/√εᵣ. In dispersive media use phase velocity at the specified frequency.",
     "Take εᵣ = 9, f = 20 MHz and c = 300 Mm/s in a nonmagnetic medium.",
-    "The refractive index is √9 = 3.|The speed is 100 Mm/s.|Dividing by 20 MHz gives 5 m per cycle.",
+    [
+      "The refractive index is √9 = 3.",
+      "The speed is 100 Mm/s.",
+      "Dividing by 20 MHz gives 5 m per cycle.",
+    ],
     "Frequency stays fixed across a stationary interface. Wavelength changes.",
     "A propagation delay becomes a phase shift in sinusoidal steady state.",
   );
@@ -112,7 +144,11 @@
     "Partition the surface into small patches. Interior edge traversals cancel in oppositely oriented pairs, leaving the outer boundary. Curl measures the limiting circulation per unit area.",
     "Use a consistently oriented piecewise smooth surface and a continuously differentiable field in its neighborhood. Match the boundary using the right hand.",
     "Find the counterclockwise circulation of (−y,x,0) around the unit circle viewed from above.",
-    "The upward curl component is 1 − (−1) = 2.|The disk has area π and upward normal.|The flux of curl is 2π. Reversing traversal reverses its sign.",
+    [
+      "The upward curl component is 1 − (−1) = 2.",
+      "The disk has area π and upward normal.",
+      "The flux of curl is 2π. Reversing traversal reverses its sign.",
+    ],
     "For a tilted disk, use the dot product with its unit normal.",
     "Faraday’s law relates electric circulation to changing magnetic flux.",
   );
@@ -125,7 +161,11 @@
     "A small rotation dθ moves the contact point a distance r dθ tangentially. The work Fₜ r dθ identifies rFₜ as the turning effect.",
     "Use a rigid body about a fixed axis with constant moment of inertia. Give opposing torques opposite signs.",
     "A force of 12 N acts at 30° to a 0.5 m arm. The inertia is 1.5 kg·m² and no other torque acts.",
-    "The transverse force is 12 sin 30° = 6 N.|The torque magnitude is 3 N·m.|Divide by the inertia to obtain 2 rad/s².",
+    [
+      "The transverse force is 12 sin 30° = 6 N.",
+      "The torque magnitude is 3 N·m.",
+      "Divide by the inertia to obtain 2 rad/s².",
+    ],
     "A radial force can be large yet produce no torque about the pivot.",
     "The cross product gives the full torque direction in three dimensions.",
   );
@@ -138,7 +178,11 @@
     "An adjacent swap reverses the relative order of just that pair. Each useful swap removes one inversion. Repeatedly swapping adjacent inverted pairs attains the lower bound.",
     "This minimum assumes adjacent swaps and ascending order. Equal entries are not inversions.",
     "How many adjacent swaps sort [3,1,4,2]?",
-    "The inverted pairs by value are (3,1), (3,2) and (4,2).|Swap 3 with 1 and then 4 with 2 to reach [1,3,2,4].|One more swap sorts the array. The lower bound of 3 is attained.",
+    [
+      "The inverted pairs by value are (3,1), (3,2) and (4,2).",
+      "Swap 3 with 1 and then 4 with 2 to reach [1,3,2,4].",
+      "One more swap sorts the array. The lower bound of 3 is attained.",
+    ],
     "One unrestricted swap may fix several inversions.",
     "Insertion sort can be efficient when the initial inversion count is small.",
   );
@@ -151,7 +195,11 @@
     "Induction checks both initialization and preservation. If the claimed formula has the same starting value and increments as the algorithm, all totals agree.",
     "Fix whether the index starts at zero or one. Assume exact arithmetic without overflow.",
     "Sum the first five positive odd numbers.",
-    "Claim Sₖ = k². At k = 0 the sum is zero.|Adding the next odd number gives k² + 2k + 1 = (k+1)².|At k = 5 the total is 25.",
+    [
+      "Claim Sₖ = k². At k = 0 the sum is zero.",
+      "Adding the next odd number gives k² + 2k + 1 = (k+1)².",
+      "At k = 5 the total is 25.",
+    ],
     "One mismatch disproves a proposed formula. Agreement on a few inputs does not prove it.",
     "Loop invariants also prove why shortest-path updates preserve valid bounds.",
   );

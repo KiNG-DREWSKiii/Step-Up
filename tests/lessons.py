@@ -15,7 +15,7 @@ import assert from 'node:assert/strict'
 const modules=S.library.modules
 assert.equal(new Set(modules.map(m=>m.id)).size,modules.length)
 for(const m of modules){
-  assert.ok(m.version && m.steps.length>=3 && m.skills.length)
+  assert.ok(m.version && Array.isArray(m.steps) && m.steps.every(step=>step.trim().length>5) && m.steps.length>=3 && m.skills.length)
   for(const id of m.skills)assert.ok(S.training.find(id),id)
   for(const field of ["title","notice","formula","why","condition","example","connections","warning"])
     assert.ok(m[field]?.trim(),m.id+field)

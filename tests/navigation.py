@@ -95,6 +95,8 @@ def exercise(browser,url):
     back("Integration by parts")
     expect(p.locator(".tracks")).to_be_visible()
     p.goto(url+"#/lesson/fractions")
+    expect(p.locator(".reader li")).to_have_count(3)
+    expect(p.locator(".reader li").nth(1)).to_contain_text("2 ln|x+1| − 2 ln|x+4|")
     expect(p.locator(".reader")).to_be_visible()
     back("Courses")
     expect(p.locator("#search")).to_be_visible()

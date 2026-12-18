@@ -26,13 +26,13 @@
   "fractions": {
     "version": 1,
     "reference": "2*log(16/7)",
-    "sha256": "40d7131e30247e1d0c0cbcd434f384f943339e464e5a73314ffea0b0690e88b2",
+    "sha256": "557f9a537a850164869a495f133b00b7b98ea44097a9f002dd8448d437da6d9f",
     "pedagogy": "human review pending"
   },
   "division": {
     "version": 1,
     "reference": "(x**2 + 3*x + 5)/(x + 1)",
-    "sha256": "3f18eab43c5d86ea0737a43356d81e9b223689374e7151a10c6754a8db30dd29",
+    "sha256": "b77bbcc0a0728bcf56bc41df6a9aaccfb5521cf61455159acd593e8b39665760",
     "pedagogy": "human review pending"
   },
   "identity": {

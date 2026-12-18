@@ -8,7 +8,11 @@
     "Stop at R first. For p ≠ 1 the integral is (R^(1−p) − 1)/(1−p). The power vanishes only if p > 1. At p = 1 the logarithm grows without bound.",
     "This test concerns infinity. Near zero the power test reverses. Check each improper endpoint separately.",
     "Does ∫₁^∞ ln(x)/x³ dx converge?",
-    "Integrate by parts with u = ln x and v = −1/(2x²).|The boundary term −ln(R)/(2R²) tends to zero since any positive power eventually dominates the log.|The remaining integral is half the p = 3 tail. The result is 1/4.",
+    [
+      "Integrate by parts with u = ln x and v = −1/(2x²).",
+      "The boundary term −ln(R)/(2R²) tends to zero since any positive power eventually dominates the log.",
+      "The remaining integral is half the p = 3 tail. The result is 1/4.",
+    ],
     "Do not subtract two divergent integrals. Use a common finite cutoff.",
     "A pump with a decaying flow rate may still deliver an infinite total dose.",
   );
@@ -21,7 +25,11 @@
     "At equilibrium y′ vanishes. Subtract b/k to get z′ = −kz. Solving for z and inserting the initial condition determines the amplitude.",
     "This equilibrium formula assumes constant b and k ≠ 0. Decay needs k > 0. For a moving target a(t), the lag a − y satisfies lag′ + k lag = a′ when the input is ka.",
     "A sensor obeys y′ + 3y = 12 and y(0) = 10. When does it reach 7?",
-    "Its equilibrium is 4. The initial excess is 6.|The target excess is 3, so e^(−3t) = 1/2.|Taking logarithms gives t = ln(2)/3. The sensor approaches 4 from above.",
+    [
+      "Its equilibrium is 4. The initial excess is 6.",
+      "The target excess is 3, so e^(−3t) = 1/2.",
+      "Taking logarithms gives t = ln(2)/3. The sensor approaches 4 from above.",
+    ],
     "A particular solution alone need not satisfy the initial condition.",
     "The same argument describes temperature, RC voltage and a first-order filter.",
   );
@@ -34,7 +42,11 @@
     "The chain rule applied to a primitive of 1/g gives f(t). An initial value picks a branch and fixes the constant.",
     "Work on an interval where g is continuous and nonzero. First check any zeros of g as constant solutions.",
     "Solve y′ = −y², y(0) = 3.",
-    "The zero equilibrium misses the given initial value.|Integrate dy/y² = −dt to get −1/y = −t − 1/3.|Thus y = 3/(1+3t) on t > −1/3. Differentiation gives −9/(1+3t)².",
+    [
+      "The zero equilibrium misses the given initial value.",
+      "Integrate dy/y² = −dt to get −1/y = −t − 1/3.",
+      "Thus y = 3/(1+3t) on t > −1/3. Differentiation gives −9/(1+3t)².",
+    ],
     "A formula may be defined beyond a pole without describing the same initial-value solution there.",
     "For a logistic model, partial fractions handle 1/[y(1−y)].",
   );
@@ -47,7 +59,11 @@
     "Substitute y = e^(rt) and divide by the nonzero exponential. When the root repeats, substituting y = v e^(rt) leaves v″ = 0, so the second solution needs a factor of t.",
     "This characteristic equation applies to a homogeneous constant-coefficient model. A forcing term also needs a particular solution.",
     "Solve y″ + 2y′ + y = 0 with y(0) = 2 and y′(0) = 0.",
-    "The root −1 occurs twice. Write (A + Bt)e^(−t).|At zero the value is A and the slope is B − A.|Both coefficients equal 2. The solution 2(1+t)e^(−t) has slope −2t e^(−t).",
+    [
+      "The root −1 occurs twice. Write (A + Bt)e^(−t).",
+      "At zero the value is A and the slope is B − A.",
+      "Both coefficients equal 2. The solution 2(1+t)e^(−t) has slope −2t e^(−t).",
+    ],
     "Two copies of the same exponential cannot fit two independent conditions.",
     "Repeated poles in a Laplace transform give the same time multiplier.",
   );
@@ -60,7 +76,11 @@
     "Integrate by parts, differentiating the weight. For sufficiently large real part of s, the term at infinity vanishes and the lower endpoint gives the initial value.",
     "Use a causal, piecewise smooth signal of exponential order, with the derivative formula taken on t > 0. Treat an impulse at zero through jump conditions.",
     "Invert 3/[(s+1)(s+4)] for a causal system.",
-    "Split the transform into 1/(s+1) − 1/(s+4).|Integrating e^(−st)e^(−at) gives 1/(s+a) for Re(s) > −a.|The response is e^(−t) − e^(−4t) for t ≥ 0. Its initial value is zero and its initial slope is 3.",
+    [
+      "Split the transform into 1/(s+1) − 1/(s+4).",
+      "Integrating e^(−st)e^(−at) gives 1/(s+a) for Re(s) > −a.",
+      "The response is e^(−t) − e^(−4t) for t ≥ 0. Its initial value is zero and its initial slope is 3.",
+    ],
     "A transfer function describes zero-state behavior. Initial energy may add another term.",
     "The same poles determine the transient modes of a circuit and its control model.",
   );
@@ -73,7 +93,11 @@
     "Linearity lets each multiplication pull out one more factor λ. If a basis of eigenvectors exists, decompose the input once and scale each component separately.",
     "Use a nonzero vector. A negative eigenvalue reverses direction. A mode decays precisely when |λ| < 1. A defective matrix may have too few eigenvectors for a basis.",
     "Apply A = [[2,1],[1,2]] three times to (2,0).",
-    "The vectors (1,1) and (1,−1) scale by 3 and 1. Their sum is (2,0).|After three applications the pieces are 27(1,1) and (1,−1).|Adding yields (28,26). Their coordinate difference remains 2 because the second mode persists.",
+    [
+      "The vectors (1,1) and (1,−1) scale by 3 and 1. Their sum is (2,0).",
+      "After three applications the pieces are 27(1,1) and (1,−1).",
+      "Adding yields (28,26). Their coordinate difference remains 2 because the second mode persists.",
+    ],
     "Cubing entries is not matrix multiplication.",
     "Repeated mixing, vibration and linear systems share the idea of independent modes.",
   );
@@ -86,7 +110,11 @@
     "For the candidate cu, require (v − cu) · u = 0. Solving gives the coefficient. Moving along the line only adds a perpendicular squared distance.",
     "This is Euclidean projection onto a line through the origin with u ≠ 0.",
     "Project (3,4) onto the line through (1,1).",
-    "The dot product is 7 and the squared length is 2.|Multiply (1,1) by 7/2 to get (3.5,3.5).|The residual (−0.5,0.5) has zero dot product with the line direction.",
+    [
+      "The dot product is 7 and the squared length is 2.",
+      "Multiply (1,1) by 7/2 to get (3.5,3.5).",
+      "The residual (−0.5,0.5) has zero dot product with the line direction.",
+    ],
     "The coefficient is not the projected vector. Multiply by the direction.",
     "Fourier coefficients are projections onto waves. A rank-one matrix stretches most along its nonzero row direction.",
   );
@@ -99,7 +127,11 @@
     "Charge conservation balances currents at an ideal junction. Ohm’s law converts each outward current into a voltage difference divided by resistance.",
     "This form assumes finite positive resistances and no other branches. Add independent sources explicitly. A capacitor contributes C dV/dt.",
     "A node connects to 12 V through 3 Ω and to ground through two 6 Ω resistors. Find V.",
-    "Write (V−12)/3 + V/6 + V/6 = 0.|Multiply by 6 to get 4V = 24, hence V = 6 V.|The source contributes 2 A and the two loads take 1 A each.",
+    [
+      "Write (V−12)/3 + V/6 + V/6 = 0.",
+      "Multiply by 6 to get 4V = 24, hence V = 6 V.",
+      "The source contributes 2 A and the two loads take 1 A each.",
+    ],
     "An unloaded voltage divider fails when the new load draws appreciable current.",
     "Replacing the source network by its open-circuit voltage and equivalent resistance gives a Thévenin model.",
   );
@@ -112,7 +144,11 @@
     "Combine i = C dv/dt with (V∞−v)/R. The voltage deficit decays at rate 1/(RC). Integrate v dq with q = Cv for stored energy.",
     "Use a linear first-order Thévenin network with constant input after switching and R,C > 0. An RL circuit instead has time constant L/R from v = L di/dt.",
     "A 4 μF capacitor discharges from 12 V through 3 kΩ. Find the energy when voltage halves.",
-    "The time constant is 12 ms. The voltage halves at 12 ln(2) ms.|At 6 V the energy is 4 × 6² / 2 = 72 μJ.|That is one quarter of the initial energy because voltage is squared.",
+    [
+      "The time constant is 12 ms. The voltage halves at 12 ln(2) ms.",
+      "At 6 V the energy is 4 × 6² / 2 = 72 μJ.",
+      "That is one quarter of the initial energy because voltage is squared.",
+    ],
     "Use the resistance seen at the storage element, including parallel paths.",
     "A reciprocal time constant is the magnitude of a stable first-order pole.",
   );
@@ -125,7 +161,11 @@
     "Products of distinct integer harmonics split into sum and difference frequencies. Both integrate to zero over the common period. Squaring one sinusoid instead leaves a constant half.",
     "Average over complete common periods. Equal frequencies can reinforce or cancel. Combine their phases before adding powers.",
     "Find the mean square of 1 + 4 cos t − 2 sin 3t over 2π.",
-    "Expand the square. The oscillatory cross terms average to zero.|The constant contributes 1. The two wave terms contribute 16/2 and 4/2.|Mean square is 11. The root mean square is √11.",
+    [
+      "Expand the square. The oscillatory cross terms average to zero.",
+      "The constant contributes 1. The two wave terms contribute 16/2 and 4/2.",
+      "Mean square is 11. The root mean square is √11.",
+    ],
     "A constant is not a sinusoid of nonzero frequency. Its square does not get halved.",
     "Phasors tell you how each frequency changes before you combine output powers.",
   );
@@ -138,7 +178,11 @@
     "A complex exponential survives differentiation up to multiplication by jω. Linear equations then become algebraic, and multiplication by H scales and rotates the input.",
     "Use the sinusoidal steady state of a stable linear time-invariant system. Switch-on transients need separate treatment.",
     "Find the response to 6 cos(3t) for H(s) = 3/(s+3).",
-    "At ω = 3 the gain is 1/(1+j) = (1−j)/2.|Its length is 1/√2 and angle is −π/4.|The output is 3√2 cos(3t−π/4).",
+    [
+      "At ω = 3 the gain is 1/(1+j) = (1−j)/2.",
+      "Its length is 1/√2 and angle is −π/4.",
+      "The output is 3√2 cos(3t−π/4).",
+    ],
     "A positive denominator angle is subtracted in a quotient.",
     "Frequency response links RC circuits to harmonic power and feedback analysis.",
   );
@@ -151,7 +195,11 @@
     "Gauss’s law counts enclosed charge. For a spherical distribution the field is radial and constant in magnitude at fixed radius, so the integral becomes Eᵣ 4πr².",
     "Vacuum permittivity is used here. The law holds without symmetry, but the simple division by area usually does not. An infinite line calls for a coaxial cylinder.",
     "A uniform sphere in vacuum has radius 4 m and ρ/ε₀ = 9 V/m². Find E at r = 1 m.",
-    "Enclose only the smaller ball. Its charge divided by ε₀ is 9 × 4π/3 in SI units.|Divide by the area 4π to find 3 V/m outward.|More generally Eᵣ = ρr/(3ε₀) inside. It vanishes at the center.",
+    [
+      "Enclose only the smaller ball. Its charge divided by ε₀ is 9 × 4π/3 in SI units.",
+      "Divide by the area 4π to find 3 V/m outward.",
+      "More generally Eᵣ = ρr/(3ε₀) inside. It vanishes at the center.",
+    ],
     "Using the full sphere’s charge at an interior point gives the wrong radial dependence.",
     "Integrating the radial field gives potential differences. Fluid flux uses the same normal component.",
   );
@@ -164,7 +212,11 @@
     "The contact impulses cancel in the two-body system. With negligible external impulse the total momentum change is zero. Sticking forces one common velocity.",
     "Use signed components in an inertial frame. After contact, include gravity or spring forces in the next stage. Without drag, vertical acceleration is −g.",
     "A 3 kg cart at 8 m/s sticks to a 5 kg cart at rest. How high could they coast up a frictionless ramp with g = 10 m/s²?",
-    "Conserve momentum during impact to get u = 24/8 = 3 m/s.|On the ramp, kinetic energy converts to gravitational potential energy.|The mass cancels. The height is u²/(2g) = 0.45 m.",
+    [
+      "Conserve momentum during impact to get u = 24/8 = 3 m/s.",
+      "On the ramp, kinetic energy converts to gravitational potential energy.",
+      "The mass cancels. The height is u²/(2g) = 0.45 m.",
+    ],
     "Using energy conservation across the sticking event includes energy already lost to deformation.",
     "Separating time intervals also helps with switching circuits and impulse responses.",
   );
@@ -177,7 +229,11 @@
     "Relaxing an edge compares arriving through u with the best previous arrival. Dijkstra can settle the smallest tentative distance because further nonnegative edges cannot undercut it.",
     "Use nonnegative edge weights for Dijkstra. When a coupon changes future costs, track two states per vertex, one for each availability status.",
     "Edges are S→A 5, S→B 2, B→A 1, A→T 3 and B→T 9. Find the cheapest route.",
-    "Start with d(A)=5 and d(B)=2. Settle B first.|Going via B improves A to 3 and reaches T at 11.|Now settle A. The route S→B→A→T costs 6, improving T.",
+    [
+      "Start with d(A)=5 and d(B)=2. Settle B first.",
+      "Going via B improves A to 3 and reaches T at 11.",
+      "Now settle A. The route S→B→A→T costs 6, improving T.",
+    ],
     "A discovered vertex is not necessarily settled. A cheaper arrival may appear later.",
     "Dynamic programming uses a related idea of keeping only the best value for an equivalent state.",
   );
@@ -190,7 +246,11 @@
     "Every optimal subset either includes item i or leaves it out. After fixing that choice, the remaining subset must be optimal for its smaller state or we could improve the total.",
     "Use distinct items at most once, integer capacities and positive integer weights. Omit the include branch if the item does not fit. Set V(0,c)=0.",
     "Capacity is 5. Items (weight,value) are (3,5), (2,3) and (4,7).",
-    "With two items, taking both gives 8 at capacity 5.|Including the last item leaves capacity 1. Neither earlier item fits.|Excluding it keeps 8, beating 7 despite its larger individual value.",
+    [
+      "With two items, taking both gives 8 at capacity 5.",
+      "Including the last item leaves capacity 1. Neither earlier item fits.",
+      "Excluding it keeps 8, beating 7 despite its larger individual value.",
+    ],
     "Reading the current row instead of the previous row can reuse the same item.",
     "The include/exclude split is a proof technique for recurrence relations.",
   );
