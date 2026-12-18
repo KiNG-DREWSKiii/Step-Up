@@ -12,7 +12,9 @@ const derive = (pass, salt) =>
 function check(ok, status = 400, message = "Invalid request") {
   if (!ok) throw Object.assign(Error(message), { status });
 }
-export function app(file, base) {
+export function app(file, base, demoFactory) {
+  if (demoFactory && file !== ":memory:")
+    throw Error("Demonstration requires an isolated in-memory database");
   const db = new DatabaseSync(file);
   db.exec(`PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,name TEXT UNIQUE,role TEXT,salt TEXT,digest BLOB,revision INTEGER DEFAULT 0,data TEXT DEFAULT '{}');
@@ -27,6 +29,7 @@ CREATE TABLE IF NOT EXISTS results(job INTEGER REFERENCES jobs ON DELETE CASCADE
   const run = (sql, ...args) => statement(sql).run(...args);
   const seed = (job, user) =>
     parseInt(hash(job + ":" + user).slice(0, 8), 16) % 25;
+  const demo = demoFactory?.(db, seed);
   function classes(u) {
     const teacher = u.role === "instructor";
     const rooms = teacher
@@ -103,6 +106,7 @@ CREATE TABLE IF NOT EXISTS results(job INTEGER REFERENCES jobs ON DELETE CASCADE
                 data: JSON.parse(u.data),
               }
             : {};
+          if (demo) state.demo = true;
           res.setHeader("Content-Type", "text/html; charset=utf-8");
           return res.end(
             readFileSync("index.html", "utf8").replace(
@@ -141,6 +145,39 @@ CREATE TABLE IF NOT EXISTS results(job INTEGER REFERENCES jobs ON DELETE CASCADE
       } catch {}
       check(b && typeof b === "object");
       const u = user();
+      function issue(id, cookies = []) {
+        const key = random();
+        run(
+          "DELETE FROM sessions WHERE token=? OR expires<=?",
+          token,
+          Date.now(),
+        );
+        run(
+          "INSERT INTO sessions VALUES(?,?,?)",
+          hash(key),
+          id,
+          Date.now() + 86400000,
+        );
+        res.setHeader("Set-Cookie", [
+          ...cookies,
+          `stepup=${key}; Path=/; HttpOnly; SameSite=Strict; Max-Age=86400${origin.startsWith("https:") ? "; Secure" : ""}`,
+        ]);
+      }
+      if (demo && path === "/demo") {
+        check(["student", "instructor"].includes(b.role));
+        const selected = demo(req.headers.cookie || "", b.role);
+        check(selected, 429, "Demo capacity reached.");
+        issue(selected.id, [
+          `sandbox=${selected.key}; Path=/; HttpOnly; SameSite=Strict${origin.startsWith("https:") ? "; Secure" : ""}`,
+        ]);
+        return send({});
+      }
+      if (demo)
+        check(
+          ["/save", "/logout", "/classes", "/submit", "/assign"].includes(path),
+          403,
+          "This action is disabled in the demonstration.",
+        );
       if (["/login", "/signup", "/delete"].includes(path)) {
         const addr = req.socket.remoteAddress;
         let l = limits.get(addr);
@@ -188,22 +225,7 @@ CREATE TABLE IF NOT EXISTS results(job INTEGER REFERENCES jobs ON DELETE CASCADE
           check(u && user()?.id === b.id && u.id === b.id, 403);
           run("DELETE FROM users WHERE id=?", u.id);
         } else {
-          const key = random();
-          run(
-            "DELETE FROM sessions WHERE token=? OR expires<=?",
-            token,
-            Date.now(),
-          );
-          run(
-            "INSERT INTO sessions VALUES(?,?,?)",
-            hash(key),
-            one("SELECT id FROM users WHERE name=?", name).id,
-            Date.now() + 86400000,
-          );
-          res.setHeader(
-            "Set-Cookie",
-            `stepup=${key}; Path=/; HttpOnly; SameSite=Strict; Max-Age=86400${origin.startsWith("https:") ? "; Secure" : ""}`,
-          );
+          issue(one("SELECT id FROM users WHERE name=?", name).id);
         }
         return send({});
       }
@@ -216,6 +238,10 @@ CREATE TABLE IF NOT EXISTS results(job INTEGER REFERENCES jobs ON DELETE CASCADE
       switch (path) {
         case "/logout":
           run("DELETE FROM sessions WHERE token=?", token);
+          res.setHeader(
+            "Set-Cookie",
+            "stepup=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0",
+          );
           return send({});
         case "/save": {
           check(b.data && typeof b.data === "object" && !Array.isArray(b.data));

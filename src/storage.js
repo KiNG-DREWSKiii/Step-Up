@@ -4,6 +4,16 @@ StepUp.store = (() => {
   const signed = !!account?.id;
   const data = account?.data || {};
   const status = document.querySelector("#sync");
+  if (account?.demo) {
+    const banner = document.createElement("button");
+    banner.className = "demoBanner";
+    banner.dataset.act = "nav:profile";
+    banner.textContent =
+      "Demo · " +
+      (account.role || "Guest") +
+      " · Synthetic data only · Switch role →";
+    status.before(banner);
+  }
   let pending = false,
     saving = false,
     failed = false;

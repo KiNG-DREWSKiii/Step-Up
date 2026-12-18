@@ -24,6 +24,7 @@ jobs:
       - run: python tests/practice/independent.py
       - run: python tests/practice/branches.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/browser.py
+      - run: CHROMIUM="$(command -v google-chrome)" python tests/staging.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/product.py
       - run: python -m playwright install --with-deps firefox webkit
       - run: ENGINE=firefox python tests/product.py

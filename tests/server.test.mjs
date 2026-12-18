@@ -38,6 +38,7 @@ test("Private classrooms, revisions, exports and deletion", async (t) => {
   const a = await client("student"),
     b = await client("peer"),
     c = await client("teacher");
+  await a("demo", { role: "instructor" }, 404);
   await a("room", { title: "Fake" }, 403);
   await a("classes", {}, 403, "https://other.invalid");
   const db = new DatabaseSync(file);

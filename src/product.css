@@ -420,3 +420,11 @@ aside h3 {
 #courses [hidden] {
   display: none;
 }
+.demoBanner {
+  background: var(--soft);
+  color: var(--mint);
+  width: 100%;
+  border-radius: 0;
+  font-weight: 650;
+  font-size: 14px;
+}

@@ -9,6 +9,11 @@ StepUp.account = () => {
       ? `<h2>${E(a.name)}</h2><p>${a.role} · Connected</p><form><button value="logout">Sign out</button></form><div id="classes"></div><details><summary>Delete account</summary><form>${password}<label><input required type="checkbox"> Permanently erase my records and any classes I own</label><button value="delete">Delete forever</button></form></details>`
       : `<h2>Guest mode</h2><p>Progress stays in this browser.${a ? " Accounts start separately." : " Accounts require the optional Step Up server."}</p>${a ? `<form><label>Username<input required autocomplete="username" name="name" pattern="[a-z0-9_\\-]{3,32}"></label>${password}<p>Use a pseudonym and at least 12 password characters.</p><button value="login">Sign in</button> <button value="signup">Register</button></form>` : ""}`) +
     '<p role="status"></p><button type="button" id="export">Export data</button>';
+  if (a?.demo) {
+    root.innerHTML = `<h2>Try the classroom</h2><p>Use synthetic data only. This browser’s class resets when staging restarts.</p>
+    <form><button value="student">Open student demo</button><button value="instructor">Open instructor demo</button>${a.id ? '<button value="logout">Return to guest mode</button>' : ""}</form>
+    ${a.id ? `<p>Viewing as ${E(a.role)}</p><div id="classes"></div>` : ""}<p role="status"></p><button id="export">Export data</button>`;
+  }
   const status = root.querySelector("[role=status]");
   const teacher = a?.role === "instructor";
   function task(j) {
@@ -28,7 +33,7 @@ StepUp.account = () => {
   }
   function render(rows) {
     root.querySelector("#classes").innerHTML =
-      `<h2>Private classes</h2><form><label>${teacher ? "Class title" : "Invitation code"}<input name="${teacher ? "title" : "room"}" required maxlength="80"></label><button value="${teacher ? "room" : "join"}">${teacher ? "Create" : "Join"}</button><button value="classes" formnovalidate>Refresh</button></form>${rows.map((r) => `<hr><h2>${E(r.title)}</h2>${teacher ? summary(r) : r.jobs.map(task).join("")}`).join("")}`;
+      `<h2>Private classes</h2><form ${a.demo ? "hidden" : ""}><label>${teacher ? "Class title" : "Invitation code"}<input name="${teacher ? "title" : "room"}" required maxlength="80"></label><button value="${teacher ? "room" : "join"}">${teacher ? "Create" : "Join"}</button><button value="classes" formnovalidate>Refresh</button></form>${rows.map((r) => `<hr><h2>${E(r.title)}</h2>${teacher ? summary(r) : r.jobs.map(task).join("")}`).join("")}`;
   }
   const error = (e) => (status.textContent = e.message);
   if (a?.id) api("classes").then(render).catch(error);
@@ -47,7 +52,10 @@ StepUp.account = () => {
     const fields = Object.fromEntries(new FormData(e.target));
     e.submitter.disabled = true;
     try {
-      const reply = await api(action, fields);
+      const switching = a?.demo && ["student", "instructor"].includes(action);
+      const reply = switching
+        ? await api("demo", { role: action })
+        : await api(action, fields);
       if (Array.isArray(reply)) {
         render(reply);
         status.textContent = "Class records updated.";
