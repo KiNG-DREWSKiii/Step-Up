@@ -5,6 +5,9 @@ const counts = (rows) => [
   new Set(rows.map((t) => t.course)).size,
   new Set(rows.map((t) => t.course + " / " + t.unit)).size,
 ];
+console.log(
+  "Phase 6 adds seven recognition decks, a daily selection and private assignments drawn from the existing bank. The two supervised forms contain three paired tasks each on integration, circuits and momentum. These six assessment prompts and the Home midpoint-sum demonstration are excluded from curriculum counts.\n",
+);
 const examples = templates.map((t) => generate(t.id, 0));
 console.log("# Generated exercise inventory\n");
 console.log(

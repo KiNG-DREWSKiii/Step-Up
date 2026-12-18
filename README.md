@@ -4,21 +4,23 @@ Practice undergraduate STEM by choosing and justifying one move at a time. Each 
 
 ## Try it
 
-Open `index.html` with the adjacent `src/` directory intact, or run `python -m http.server 8000` from the repository root and visit http://localhost:8000/. The app needs no build, account, third-party scripts or backend. Progress stays in local storage for the current browser and origin. Switching from a file to a hosted URL starts a separate history.
+Open `index.html` with the adjacent `src/` directory intact or follow the [preview and server instructions](DEPLOYMENT.md). Guest progress stays in the current browser and origin. Changing origins starts a separate history.
 
-Choose **How does error shrink?** on Learn for a six-lesson sequence. Start with three sensor readings, fit a constant predictor, and explore how a step size changes the error. Use **Think first** to attempt each move before revealing choices. Try a step of 0.75 in the Euler lesson and compare the first two numerical temperatures with the blue reference curve.
+On **Home**, explore the midpoint sum or set up a semester. **Profile** includes course preferences, optional placement and data export. **Practice → Rush** trains recognition separately from course ratings. See [release scope](MVP.md), [architecture](ARCHITECTURE.md) and [pilot protocol](PILOT.md).
+
+Choose **How does error shrink?** on Courses for a six-lesson sequence. Start with three sensor readings, fit a constant predictor, and explore how a step size changes the error. Use **Think first** to attempt each move before revealing choices. Try a step of 0.75 in the Euler lesson and compare the first two numerical temperatures with the blue reference curve.
 
 ## Phase 5 · Practice
 
 Choose **Practice → Paths** for a course sequence or **Practice → Tactics** for examples across courses. Try **Calculus II → A logarithm inside a substitution**. After picking a method, expand **Other valid next moves** at the shared opening calculation. Complete the problem to compare routes, replay your decisions or retry one move.
 
-**Rated** is an optional, independent final-answer assessment. Read the rules before placement. **Classroom** is a local assignment prototype. Use anonymous codes. There is no server, student authentication or shared roster. Leaving a lesson ends its replay, but stored progress and rating history remain on this browser.
+**Rated** is an optional, independent final-answer assessment. Read the rules before placement. **Classroom** is a local assignment prototype. Use anonymous codes. The optional account server provides separate shared classes under Profile.
 
 There are 119 generated structures with 2,975 seeds plus 156 preserved exercises. Across both libraries, 43 courses and 119 course-unit pairs have exercises. See [Phase 5 results and pilot procedure](PROGRESS.md#phase-5), [verification and limits](VERIFY.md#phase-5) and [the full inventory](INVENTORY.md).
 
 ### Unrated practice
 
-Choose **Practice** in the header. Try **Calculus II → Substitution with bounds** to compare two solution routes, or **Visual Challenges → Control Systems → Inverse response from a right-half-plane zero** to place a zero relative to a double pole. Choose a specific skill and seed from 0 through 24 to reproduce a prompt. Practice uses browser-local skill evidence separately from library XP.
+Choose **Practice** in the header. Try **Calculus II → Substitution with bounds** to compare two solution routes, or **Visual Challenges → Control Systems → Inverse response from a right-half-plane zero** to place a zero relative to a double pole. Choose a specific skill and seed from 0 through 24 to reproduce a prompt. Practice uses skill evidence separately from library XP.
 
 ## Preserved library coverage
 
@@ -73,6 +75,10 @@ python tests/practice/independent.py
 python tests/practice/branches.py
 python -m playwright install chromium
 python tests/browser.py
+python tests/product.py
+python -m playwright install --with-deps firefox webkit
+ENGINE=firefox python tests/product.py
+ENGINE=webkit python tests/product.py
 ```
 
 For an installed browser, skip the download and set CHROMIUM to the Chrome or Chromium executable path. Run from the repository root. Browser tests use a temporary loopback server and an isolated profile.

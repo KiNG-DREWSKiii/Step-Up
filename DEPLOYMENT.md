@@ -1,0 +1,42 @@
+# Deployment and preview
+
+## Review without publishing
+
+The branch is `development/reasoning`. In GitHub Actions open the successful **Test and publish Step Up** push for the desired commit. Download **step-up-static-preview** within 14 days and unpack it into an empty directory. Run the following from that directory, or use the same steps with a fresh copy of just index.html and src.
+
+```sh
+python -m http.server 3000 --bind 127.0.0.1
+```
+
+Visit http://127.0.0.1:3000/ and follow [the walkthrough](MVP.md). A personal Cloud preview can serve this same isolated directory through its authenticated port 3000. It is a snapshot. Restage files after changes. Never serve the repository root or a database directory with a generic file server.
+
+## GitHub Pages
+
+The workflow runs the Node, Python and browser suites first. The development branch creates a downloadable guest artifact only. After explicit review and approval, select **Settings → Pages → Source → GitHub Actions** and merge to main. A main push or manual main run uploads index.html and src and deploys using the github-pages environment. Relative assets support the project subpath. Inspect the deployment job URL and test search, a generated lesson, reload, a slider and mobile navigation. Verify the optional server is absent. On regression, revert the reviewed change and redeploy the last good static version. Preserve student storage keys.
+
+## Optional account server on a development machine
+
+From the repository root with Node 24.22 or a compatible Node 24 release, use a separate directory on a private disk. No npm packages, API keys or hosted tenant are needed.
+
+```sh
+mkdir -p "$HOME/.step-up"
+chmod 700 "$HOME/.step-up"
+export DATABASE="$HOME/.step-up/pilot.sqlite"
+export PORT=3100
+export ORIGIN=http://127.0.0.1:3100
+node server/start.mjs
+```
+
+Open http://127.0.0.1:3100/ using that exact hostname. The server binds IPv4 loopback. The default database without DATABASE is stepup.sqlite in the working directory. Tables are created on first start. Stop with Ctrl+C. Restart with the same variables to retain accounts. File protection depends on host permissions and disk encryption.
+
+1. Register a synthetic instructor account through Profile using the lowercase username `instructor_demo`. Use a unique password. Verify ownership before granting privileges.
+2. In a second shell from the same project directory run `DATABASE="$HOME/.step-up/pilot.sqlite" node server/start.mjs promote instructor_demo`. Refresh the instructor session, create a class and select an assignment skill.
+3. In a separate browser profile register a student. Enter the private invitation code in Profile, solve the variant and submit once. In the instructor browser refresh the class records, expand the skill and compare the seed with Practice.
+4. To test concurrent saves, sign in as the student in two separate browser profiles. Change a theme in one, then save a semester preference in the stale profile. Expect a conflict notice. Export unsaved work through Profile and reload. Never share the export publicly.
+5. Test password-confirmed deletion on disposable accounts. Stop the service and retire the test database under your data retention procedure.
+
+## Production gates for accounts
+
+GitHub Pages cannot run this server. A separate HTTPS origin serving both the app and API is required. Use the exact public origin with no trailing slash in ORIGIN. Run a single process as an unprivileged user on loopback behind a TLS reverse proxy that preserves Host, Origin and cookies. Forward requests to the configured PORT at the root path. Disable response caching and request-body logging. Set a 4 MiB request limit and per-client throttles. Keep DATABASE on persistent encrypted storage outside public assets. Configure encrypted backups, restore testing, expiry and deletion propagation. Rehearse upgrades against a copy before changing schema or generator semantics.
+
+The localhost implementation has no password recovery, MFA, institutional identity verification, invitation rotation, audit trail or horizontally distributed lockout service. The in-process authentication throttle is shared behind a proxy. Require managed identity or a reviewed equivalent, access review, abuse controls and an approved privacy agreement before external enrollment. Run the same-origin, cookie, conflict, membership and deletion tests against staging over HTTPS. No production backend or cloud synchronization endpoint has been provisioned or certified.

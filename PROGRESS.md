@@ -145,3 +145,19 @@ Practice → Classroom filters generated skills by course, optional unit and inc
 5. Before institutional deployment, establish consent, privacy controls, secure identity and data separation, instructor review and appeal workflows, durable synchronization and a validated assessment model. Calibrate item estimates, divisions and uncertainty with representative data. Broaden intermediate graph choices and proof feedback.
 
 Remaining constraints include 82 courses without practice, limited deep material per unit, a finite seed pool, local data loss if storage is cleared, a bounded grammar, and authored step sequences. Numeric checkpoints do not certify a student's reasoning or free-form proof. A student's independent performance remains self-reported outside the in-app assistance rules.
+
+## Phase 6
+
+Started from d6e5437 on `development/reasoning`. The [release checklist](MVP.md) tracks readiness and remaining review. No main deployment was requested for this phase.
+
+| Commit | Review focus |
+| --- | --- |
+| ce98c50 | Separate guest and account storage, optional Node/SQLite service, teacher and student authorization, conflict and deletion tests |
+| 727ea9d | Step-function logo, theme switch, interactive midpoint sum, five destinations, semester preferences, search, resumable practice and private classes |
+| a98473e | Seven Rush decks, parallel assessment forms, practice measures and independent mathematical checks |
+| d706634 | End-to-end product journeys, three browser engines and a downloadable branch artifact |
+| 57a4422 | Legacy counter migration, same-class privacy, course filtering and current-unit recommendations |
+
+The [first three-engine CI run](https://github.com/KiNG-DREWSKiii/Step-Up/actions/runs/50328015668) passed on d706634. After the migration refinements, all 21 Node tests and the Chromium product journey passed locally. The local WebKit runtime lacked system libraries, so WebKit verification used the Actions environment. The guest snapshot was served through a private Cloud preview on port 3000. Its server returned the Step Up HTML and rejected the backend source path with HTTP 404.
+
+See [deployment](DEPLOYMENT.md) for local setup, [architecture](ARCHITECTURE.md) for storage and trust boundaries, and [pilot protocol](PILOT.md) for interpretation and consent. No real student outcome data, public account service or institutional approval is claimed.

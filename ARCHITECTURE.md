@@ -1,0 +1,38 @@
+# Architecture
+
+## Static application
+
+`index.html` loads classic scripts into the StepUp namespace, retaining relative paths for project Pages and offline guest use. The existing curriculum and original banks supply stable problem IDs. The practice engine builds a deterministic prompt and graph from a skill ID and seed. Validation, generated models, analytics and views stay separate. A branch choice follows a graph edge without changing the solution target.
+
+- `src/app.js` routes delegated navigation and fixed lessons. The semester shell renders Home and Profile, searches techniques, and opens existing lessons. `src/product.css` layers theme tokens, touch layouts and reduced motion over the original components.
+- `src/semester.js` stores preferences, goals, daily activity, resumable state and a rolling window of 1,000 generated session summaries. Reopening a checkpoint reconstructs the exercise from ID and seed. Exam rounds share a log and start time. Library checkpoints keep the current move and shuffled options.
+- `src/practice/study.js` supplies recognition decks, parallel assessment forms and descriptive measures. `src/ui/study.js` handles timers, review, self-report and assessment flow. A Rush item samples one valid method and one authored trap. A class submission uses the final graph answer. Neither writes a rating.
+- `src/storage.js` chooses the backing store. The static page has no account bootstrap and makes no account requests. The optional server injects an escaped JSON bootstrap into the document and uses the same assets and validators.
+
+## Storage and migration
+
+| Key | Contents |
+| --- | --- |
+| stepup-rebuild-v3 | Completed moves, library review queue, per-day activity |
+| stepup-practice-v1 | Skill counts, unassisted attempts, retention and pending decisions |
+| stepup-assessment-v1 | Provisional rating history, exposed variants, pending challenge |
+| stepup-assignments-v1 | Private classroom simulations |
+| stepup-semester-v1 | Preferences, enrollments, checkpoints, Rush records, practice summaries and optional pilot responses |
+
+Existing keys remain readable in place. Missing counters receive zero defaults. A single legacy review becomes a pending decision keyed by kind, route and index. The upgrade is persisted on the next write. The new semester record is additive. No previous daily counts or assessment events are synthesized. Deleting browser data removes guest progress. Avoid concurrent guest writes to the same key.
+
+Account pages keep progress in memory and serialize saves to the server. Each request carries the bootstrapped user ID and revision. SQL conditionally increments the revision for that owner. A stale revision returns 409 and stops writes. Export the local copy before reloading the winning revision. Compare copies manually. There is no last-writer overwrite, automatic merge or import. Reload another device to see new changes. Requests over 4 MiB are refused. Guest data remains separate when signing in or out.
+
+## Service choice
+
+Node 24 and built-in SQLite give a reproducible, single-process development service with no dependencies or secrets. A local server can be run and tested without provisioning hosted accounts. SQLite's single-writer model and synchronous queries limit concurrency. The revisioned snapshot keeps existing stores intact at the cost of whole-record writes and limited reporting.
+
+For a university rollout, evaluate institutional OIDC with a managed PostgreSQL service. Supabase Auth and Postgres would offer managed sessions, recovery and row-level policies but require a tenant, identity approval, tested policies and residency and deletion agreements. A migration would split attempts and skill history into append-only rows, keep the same skill and seed identifiers and test owner, membership and instructor rules against direct database access. Never ship a service-role credential to the client. No managed provider is configured.
+
+## Authorization and trust
+
+`server/app.mjs` serves the HTML and an allowlist of source JS and CSS, with no-store and a same-origin CSP. JSON writes require an exact origin and Host. Passwords use asynchronous scrypt with a random 256-bit salt, N=32768, r=8, p=1. A random session token is returned only in an HttpOnly, SameSite=Strict cookie with a 24-hour lifetime and Secure on HTTPS. SQLite stores its SHA-256 digest. Authentication requests are limited per socket address per minute. A reverse proxy needs its own client-aware limits.
+
+Users own their progress. Registration creates students only. An operator promotes instructors. Instructors own rooms and jobs. An 80-bit invitation enrolls a student into a room, including its existing assignments. The server checks membership and derives a seed from the assignment ID and internal student ID. Collisions are possible among the 25 variants. The trusted catalog reloads the generator and grades a single verified submission. The job and user form a unique key. Only the instructor receives class submissions, and each student sees their own. Instructors never receive personal progress snapshots. Any client can inspect public exercise code, so the service cannot enforce exam integrity.
+
+Exports include the current stores and authorized class records. Password-confirmed deletion cascades to sessions, memberships and results. Deleting an instructor also removes their classes, tasks and associated submissions. Backups and copies already exported require separate retention controls.
