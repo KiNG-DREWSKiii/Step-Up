@@ -16,22 +16,12 @@ StepUp.renderLibrary = function ({
 }) {
   const { $, E, btn, tile } = StepUp.ui;
   const { S, day } = StepUp.progress;
-  function nav() {
-    $("#nav").innerHTML = ["Learn", "Practice", "Review", "Progress"]
-      .map((n) =>
-        btn(
-          n,
-          "nav:" + n.toLowerCase(),
-          view === n.toLowerCase() ? "active" : "",
-        ),
-      )
-      .join("");
-  }
-  nav();
+  StepUp.shell.nav(view);
+  if (StepUp.shell.show(view)) return;
   const app = $("#app");
   if (view === "practice") return StepUp.renderPractice();
   if (view === "progress") {
-    app.innerHTML = `<div class="eyebrow">Your progress</div><h1>Every move counts.</h1><div class="stats"><div class="panel"><b>${Object.keys(S.done).length * 10}</b>XP</div><div class="panel"><b>${B.filter(completed).length}</b>Problems</div><div class="panel"><b>${Object.keys(S.review).length}</b>To review</div></div><h2>Today's goal</h2><div class="panel"><div class="progress"><i style="width:${Math.min(100, (S.days[day()] || 0) * 20)}%"></i></div><p>${S.days[day()] || 0} / 5 moves</p></div><h2>Library completion</h2>${Object.keys(
+    app.innerHTML = `<div class="eyebrow">Your progress</div><h1>Every move counts.</h1><div class="stats"><div class="panel"><b>${Object.keys(S.done).length * 10}</b>XP</div><div class="panel"><b>${B.filter(completed).length}</b>Problems</div><div class="panel"><b>${Object.keys(S.review).length}</b>To review</div></div><h2>Today's goal</h2><div class="panel"><div class="progress"><i style="width:${Math.min(100, (StepUp.semester.activity(day()) * 100) / StepUp.semester.p.goal)}%"></i></div><p>${StepUp.semester.activity(day())} / ${StepUp.semester.p.goal} moves</p></div><h2>Library completion</h2>${Object.keys(
       C,
     )
       .filter((c) => count(c))
@@ -41,6 +31,7 @@ StepUp.renderLibrary = function ({
         return `<div class="panel" style="margin:8px 0"><strong>${E(c)}</strong><p>${n} of ${list.length} problems</p><div class="progress"><i style="width:${(n / list.length) * 100}%"></i></div></div>`;
       })
       .join("")}`;
+    app.insertAdjacentHTML("afterbegin", StepUp.shell.milestones());
     return;
   }
   if (view === "review") {
@@ -81,6 +72,7 @@ StepUp.renderLibrary = function ({
     );
     html +=
       `<h2>Search results · ${list.length} problems</h2>` + problemList(list);
+    html += StepUp.shell.matches(q);
     const cs = Object.keys(C).filter(
       (c) =>
         c.toLowerCase().includes(q) ||

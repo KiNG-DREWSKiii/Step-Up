@@ -12,6 +12,25 @@
   }
   function render() {
     if (active) {
+      if (!reviewOnly) {
+        const { p, save } = StepUp.semester;
+        p.library =
+          idx < active.steps.length
+            ? {
+                id: active.id,
+                idx,
+                think,
+                selected,
+                hint,
+                revealed,
+                choices,
+                feedback,
+                modelT,
+              }
+            : null;
+        p.units[active.course] = active.unit;
+        save();
+      }
       const position = StepUp.sequence.indexOf(active);
       return StepUp.renderLesson(
         {
@@ -46,7 +65,7 @@
       steps,
     });
   }
-  let view = "learn",
+  let view = "home",
     major = "",
     path = "",
     course = "",
@@ -89,6 +108,7 @@
   }
   $("#app").addEventListener("input", (e) => {
     if (e.target.id === "search") {
+      view = "learn";
       query = e.target.value;
       let p = e.target.selectionStart;
       render();
@@ -107,7 +127,37 @@
     if (!button) return;
     let [a, ...rest] = button.dataset.act.split(":"),
       v = rest.join(":");
+    const { p } = StepUp.semester;
     switch (a) {
+      case "continue": {
+        const l = p.library;
+        active = B.find((b) => b.id === l.id);
+        ({ idx, think, selected, hint, revealed, choices, feedback, modelT } =
+          l);
+        reviewOnly = false;
+        render();
+        window.scrollTo(0, 0);
+        return;
+      }
+      case "lesson":
+      case "resume":
+      case "placement":
+        view = "practice";
+        active = null;
+        render();
+        StepUp.renderPractice(null, { a, v });
+        window.scrollTo(0, 0);
+        return;
+      case "jump":
+        view = "learn";
+        major = path = query = "";
+        [course, unit] =
+          rest.length > 1
+            ? [rest.slice(0, -1).join(":"), rest.at(-1)]
+            : [v, ""];
+        level = "All";
+        break;
+
       case "practice":
         view = "practice";
         render();
@@ -116,6 +166,10 @@
         return;
       case "nav":
         view = v;
+        if (["home", "learn"].includes(v)) {
+          major = path = course = unit = "";
+          level = "All";
+        }
         active = null;
         query = "";
         break;
@@ -131,6 +185,7 @@
         course = unit = query = "";
         break;
       case "course":
+        view = "learn";
         if (query) {
           major = path = "";
         }

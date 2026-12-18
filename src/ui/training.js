@@ -271,6 +271,10 @@ StepUp.hub = (() => {
     change,
     handle,
     submit,
+    placement: (c) => {
+      page = "Rated";
+      course = courses.includes(c) ? c : "Calculus II";
+    },
     home: () => {
       page = "Practice";
       exercise = null;

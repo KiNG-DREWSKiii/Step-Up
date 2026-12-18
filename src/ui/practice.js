@@ -120,6 +120,7 @@ StepUp.renderPractice = (() => {
     }
     StepUp.ratings.local.seen(ex);
     session = {
+      time: Date.now(),
       assignment,
       retry,
       log: exam?.log ?? [],
@@ -345,6 +346,7 @@ StepUp.renderPractice = (() => {
  }</section></div>${s.done ? analysis.review(s) : ""}`;
   }
   function render() {
+    StepUp.semester.track(session);
     const root = $("#app");
     root.innerHTML =
       '<div id="studio">' +
@@ -509,7 +511,7 @@ StepUp.renderPractice = (() => {
       focus?.scrollIntoView({ block: "nearest" });
     else window.scrollTo(0, 0);
   }
-  return (skill) => {
+  return (skill, request) => {
     hub.home();
     if (skill) {
       mode = "Guided Practice";
@@ -518,6 +520,27 @@ StepUp.renderPractice = (() => {
       level = "";
     }
     session = null;
+    if (request) {
+      const { a, v } = request;
+      if (a === "resume") {
+        const r = StepUp.semester.p.practice;
+        session = { ...r, ex: generate(r.id, r.seed) };
+        if(session.exam)session.exam.log=session.log;
+        if (r.assignment)
+          session.assignment = StepUp.classroom.tasks
+            .flatMap((t) => t.items)
+            .find(
+              (x) =>
+                x.id === r.assignment.id &&
+                x.seed === r.assignment.seed &&
+                !x.completed,
+            );
+      } else if (a === "placement") hub.placement(v);
+      else {
+        const [id, n, format] = v.split(":");
+        open(StepUp.training.find(id), Number(n), format || "Guided Practice");
+      }
+    }
     render();
   };
 })();
