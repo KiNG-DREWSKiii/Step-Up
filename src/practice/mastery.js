@@ -7,6 +7,21 @@ StepUp.mastery = (() => {
     skills = JSON.parse(localStorage.getItem(key)) || {};
   } catch {}
   const prerequisites = {
+    logparts: "substitution",
+    "odd-sine": "half-angle",
+    improper: "tail",
+    reciprocal: "fractions",
+    "double-root": "oscillator",
+    modes: "forcing",
+    cascade: "laplace",
+    phase: "impedance",
+    shift: "overlap",
+    sphere: "flux",
+    impact: "collision",
+    prefix: "recurrence",
+    basis: "eigendirection",
+    stokes: "circulation",
+    amortized: "fifo",
     repeated: "parts",
     cyclic: "parts",
     division: "fractions",

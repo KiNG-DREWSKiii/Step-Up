@@ -40,13 +40,22 @@ console.log(
     examples.reduce((n, e) => n + e.paths.flat().length, 0) * 25 +
     " worked moves counting both routes and excluding method selection.\n",
 );
+console.log(
+  "- " +
+    examples.filter((e) => e.template.model).length +
+    " generated visuals, " +
+    app.training.motifs.length +
+    " cross-course tactics and " +
+    app.training.sequences.length +
+    " pilot paths. Ratings are starting estimates shared by all seeds of a structure.\n",
+);
 console.log("| Difficulty | Structures | Exercises |\n| --- | ---: | ---: |");
 for (const level of levels) {
   const n = templates.filter((t) => t.level === level).length;
   console.log("| " + level + " | " + n + " | " + 25 * n + " |");
 }
 console.log(
-  "\n| Course | Unit | Skill | Level | Prerequisite | Model | Routes | Reference key |\n| --- | --- | --- | --- | --- | --- | ---: | --- |",
+  "\n| Course | Unit | Skill | Level | Prerequisite | Model | Routes | Item rating | Tactics | Reference key |\n| --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- |",
 );
 for (const e of examples) {
   const t = e.template;
@@ -60,6 +69,11 @@ for (const e of examples) {
         t.prerequisite,
         t.model || "—",
         e.paths.length,
+        app.ratings.difficulty(e),
+        app.training
+          .tags(t)
+          .map((m) => m.name)
+          .join(", "),
         "`" + e.id + "`",
       ].join(" | ") +
       " |",

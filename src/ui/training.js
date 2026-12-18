@@ -7,7 +7,7 @@ StepUp.hub = (() => {
     C = StepUp.classroom;
   const courses = [...new Set(templates.map((t) => t.course))].sort();
   const btn = (text, p, v = "", cls = "") =>
-    `<button type="button" data-p="${p}" data-value="${E(v)}" class="${cls}">${E(text)}</button>`;
+    `<button type="button" data-p="${p}" data-value="${E(v)}" class="${cls}" ${p === "page" ? `aria-pressed="${cls === "selected"}"` : ""}>${E(text)}</button>`;
   const picker = (name, title, values, v) =>
     `<label>${title}<select data-hub="${name}">${values.map(([key, l]) => `<option value="${E(key)}" ${String(key) === String(v) ? "selected" : ""}>${E(l)}</option>`).join("")}</select></label>`;
   let page = "Practice",
@@ -76,6 +76,11 @@ StepUp.hub = (() => {
    event
      ? `<h2>${event.score ? "Correct" : "Review this result"}</h2><p>Course ${event.courseBefore} → ${event.courseAfter} (${delta(event.courseAfter - event.courseBefore)}) · skill ${event.skillBefore} → ${event.skillAfter}</p><p>${E(feedback)}</p><p>${E(ex.rule)}</p>
  ${ex.paths.map((path, i) => `<details><summary>${E(ex.methods[i])}</summary>${path.map((v) => `<p>${E(v.q)} <strong>${E(v.options[0] + " " + v.unit)}</strong> · ${E(v.why)}</p>`).join("")}</details>`).join("")}
+ <p>Practice focus · ${E(
+   tags(t)
+     .map((m) => m.name)
+     .join(", "),
+ )}</p>
  <div class="actions">${btn("Retry unrated", "train", t.id)}${btn("View progress", "standings", "", "primary")}</div>`
      : `<form id="rated-form"><label>Final answer ${E(s.unit)}<input name="answer" required maxlength="150" autocomplete="off"></label><p>${s.constant ? "Include +C." : s.exact ? "Enter an exact integer." : "Value only. Use an expression or at least seven significant digits."} First verified submission counts.</p><p role="status">${E(feedback)}</p><button class="primary">Submit rated answer</button></form>${btn("Pass · counts as missed", "pass")}`
  }
@@ -105,7 +110,7 @@ StepUp.hub = (() => {
  <details><summary>How proficiency works</summary><p>${R.divisions.join(" → ")}. Divisions begin at 1050, 1150, 1250, 1350 and 1500 after Foundation. The course and skill each start at 1000 and update separately. A larger uncertainty index means fewer observations. Neither estimate is calibrated.</p></details>
  </section><section class="panel"><div class="eyebrow">Assessment rules</div>
  <p>Three submissions place you in each course. Use your own reasoning without hints. The first gradeable answer or pass affects your rating. Unsupported input can be reformatted. Leaving saves the pending question.</p>
- <p>Each seed counts once per skill. Previously opened practice items are excluded. Up to three submissions per skill in 24 hours. Practice, XP and assignments never change ratings.</p>
+ <p>Each seed counts once per skill. Opening the same item in practice removes it from assessment, including a pending challenge. Up to three submissions per skill in 24 hours. Practice, XP and assignments never change ratings.</p>
  ${rated.active ? btn("Resume pending challenge", "rank", "", "primary") : btn(p.placed ? "Start rated challenge" : "Start placement · " + (p.n + 1) + " of 3", "rank", "", "primary")}
  ${stretch && !rated.active ? btn("Stretch challenge · higher target", "stretch") : "<p>After placement, reach 1050 for a higher difficulty target.</p>"}
  <p role="status">${E(feedback)}</p>
@@ -145,6 +150,14 @@ StepUp.hub = (() => {
  <fieldset><legend>Assign skills</legend>${list.map((t) => `<label class="check"><input type="checkbox" name="skills" value="${E(t.id)}">${E(t.topic)} · ${t.level}</label>`).join("") || "<p>No matching skills. Adjust the range or unit.</p>"}</fieldset>
  <div class="lesson"><label>Student code<input required maxlength="40" name="code" value="${E(draft.code)}"></label><label>Due date<input required type="date" name="due" value="${E(draft.due)}"></label></div>
  <button class="primary">Save local assignment</button><p role="status">${E(feedback)}</p></form>
+ <details><summary>Performance by assigned skill</summary>${
+   C.summaries()
+     .map(
+       (r) =>
+         `<p><strong>${E(find(r.id).topic)}</strong> · ${r.finished}/${r.assigned} completed · ${r.correct}/${r.decisions} correct first decisions · ${r.assisted} assisted</p>`,
+     )
+     .join("") || "<p>No assignments yet.</p>"
+ }</details>
  <h2>Assignments</h2>${
    C.tasks
      .map(
@@ -186,6 +199,8 @@ StepUp.hub = (() => {
   function submit(form) {
     const data = new FormData(form);
     if (form.id === "assignment") {
+      draft.code = data.get("code");
+      draft.due = data.get("due");
       try {
         C.assign({
           ...draft,
@@ -209,7 +224,7 @@ StepUp.hub = (() => {
     event = r.event;
     feedback = event
       ? pass
-        ? "Passed."
+        ? "Marked as missed."
         : "Your submission · " + value
       : "Unable to verify. Check the domain or enter a supported expression. No rating change.";
   }

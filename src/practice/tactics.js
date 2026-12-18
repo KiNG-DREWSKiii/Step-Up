@@ -26,14 +26,14 @@ StepUp.training = (() => {
     "Look for paired squares, conjugates or harmonics.",
     "Squaring a sum term by term.",
     "sin² x + cos² x = 1",
-    "half-angle odd-sine harmonics conjugate removable",
+    "half-angle odd-sine harmonics conjugate removable sidebands",
   );
   tactic(
     "Decomposition",
     "Several poles or modes contribute independently.",
     "Dropping a repeated pole or the polynomial part.",
     "1/((s+a)(s+b)) = (1/(s+a)−1/(s+b))/(b−a) for a≠b",
-    "fractions division cascade modes double-root zero",
+    "fractions division cascade modes double-root zero residue",
   );
   tactic(
     "Symmetry",
@@ -61,7 +61,7 @@ StepUp.training = (() => {
     "Differentiation in time can become multiplication in frequency.",
     "Losing initial terms or ignoring the region of convergence.",
     "ℒ{y′}=sY−y(0) for a one-sided transform with regular initial data.",
-    "laplace cascade phase oscillator double-root gain",
+    "laplace cascade phase oscillator double-root gain impedance closed-loop",
   );
   tactic(
     "Invariants",
@@ -89,7 +89,7 @@ StepUp.training = (() => {
     "Check scales and prefixes before substituting numbers.",
     "Squaring a quantity without squaring its unit conversion.",
     "Ω·F=s and V/Ω=A.",
-    "discharge ohm stored per-unit interference flux bernoulli",
+    "discharge ohm stored per-unit interference flux bernoulli propagation wye entropy",
   );
   tactic(
     "Verification",
@@ -104,6 +104,76 @@ StepUp.training = (() => {
     "Exchanging a divergent limit and an algebraic operation.",
     "For p>1, ∫₁^∞ x^(−p) dx=1/(p−1).",
     "tail improper repeated cyclic rectangles taylor newton quadrature gain",
+  );
+  tactic(
+    "Local linearization",
+    "Follow how a small change propagates through a slope, a nested function or an update.",
+    "Using the outer derivative without the inner rate.",
+    "(f∘g)′(x)=f′(g(x))g′(x).",
+    "chain tangent interpolation gradient backprop newton",
+  );
+  tactic(
+    "Product rule and its inverse",
+    "A product changes through both factors. In integrals, shifting a derivative can simplify the expression.",
+    "Losing the boundary term or the minus sign.",
+    "∫u dv = uv − ∫v du.",
+    "parts repeated cyclic logparts improper forcing",
+  );
+  tactic(
+    "Projection and orientation",
+    "Resolve a vector onto a direction or orient a surface before integrating.",
+    "Substituting total magnitude for the relevant component.",
+    "The signed component along a unit vector u is v·u.",
+    "dot projection directional work torque stokes induction area singular",
+  );
+  tactic(
+    "Balance and constraints",
+    "Write a balance law, identify what enters and leaves, then solve for the unknown.",
+    "Assuming a term vanishes without checking the physical regime.",
+    "At a node in a lumped circuit, the signed sum of currents is zero.",
+    "node diode inverter resonance lagrange carnot collision divergence circulation",
+  );
+  tactic(
+    "Conditional counting",
+    "Decide which outcomes remain possible after conditioning or assigning earlier choices.",
+    "Using the original denominator after the sample space changes.",
+    "P(A∩B)=P(A)P(B given A) for P(A)>0.",
+    "ordered draws waiting binomial posterior fscore union bipartite",
+  );
+  tactic(
+    "Normalization and rates",
+    "Rescale to a reference level or compare measurements on a common scale.",
+    "Confusing a ratio with its logarithm or a variance with a standard deviation.",
+    "Standardization gives (x−μ)/σ when σ>0.",
+    "variance z-score logit capacity wavefunction per-unit",
+  );
+  tactic(
+    "Quotients and remainders",
+    "Identify full blocks and the offset that remains.",
+    "Confusing the block number with the location inside a block.",
+    "For positive d, n=d⌊n/d⌋+r with 0≤r<d.",
+    "remainder stride indexing cache probing signed counter alias",
+  );
+  tactic(
+    "Counting work",
+    "Track the cost of each layer, repeated call or operation.",
+    "Counting the final index as the number of iterations.",
+    "For a nonempty ideal pipeline, cycles = depth + instruction count − 1.",
+    "recursive fifo tree pipeline adder prefix amortized",
+  );
+  tactic(
+    "Comparing feasible solutions",
+    "Compare legal decompositions into smaller problems before choosing one.",
+    "Assuming a locally cheap step gives the best complete answer.",
+    "For a reachable non-source vertex, shortest distance is the minimum predecessor distance plus the connecting edge cost over all incoming edges.",
+    "knapsack routing greedy loading",
+  );
+  tactic(
+    "Support and integration bounds",
+    "Draw where both factors are nonzero before choosing the limits.",
+    "Using the full interval when the second function cuts it short.",
+    "The common interval runs from the larger lower bound to the smaller upper bound, if these bounds are ordered.",
+    "triangle shift overlap polar logparts",
   );
   const sequences = [
     [

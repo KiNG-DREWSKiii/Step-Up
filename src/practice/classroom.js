@@ -32,6 +32,11 @@ StepUp.classroom = (() => {
   function assign({ course, unit, min, max, skills, due, code }) {
     const available = eligible(course, unit, min, max);
     if (
+      !Number.isInteger(min) ||
+      !Number.isInteger(max) ||
+      min < 0 ||
+      max >= levels.length ||
+      min > max ||
       !code.trim() ||
       !/^\d{4}-\d\d-\d\d$/.test(due) ||
       !Number.isFinite(Date.parse(due)) ||
@@ -67,7 +72,31 @@ StepUp.classroom = (() => {
     };
     save();
   }
+  function summaries() {
+    const rows = new Map();
+    for (const task of tasks)
+      for (const item of task.items) {
+        if (!rows.has(item.id))
+          rows.set(item.id, {
+            id: item.id,
+            assigned: 0,
+            finished: 0,
+            correct: 0,
+            decisions: 0,
+            assisted: 0,
+          });
+        const row = rows.get(item.id);
+        row.assigned++;
+        if (item.completed) {
+          row.finished++;
+          for (const key of ["correct", "decisions", "assisted"])
+            row[key] += item.summary[key];
+        }
+      }
+    return [...rows.values()];
+  }
   return {
+    summaries,
     tasks,
     variant,
     eligible,

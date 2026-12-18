@@ -100,7 +100,8 @@ test("ratings use first independent submissions only, resume on reload and limit
 });
 test("tactics, sequences, assessment levels and assignments use mapped skills", () => {
   const { motifs, sequences } = app.training;
-  assert.equal(motifs.length, 14);
+  assert.ok(motifs.length >= 14);
+  for (const t of templates) assert.ok(app.training.tags(t).length, t.id);
   for (const t of motifs) {
     assert.ok(t.cue && t.trap && t.identity);
     assert.ok(new Set(t.items.map((x) => x.course)).size >= 2, t.name);
@@ -129,4 +130,27 @@ test("tactics, sequences, assessment levels and assignments use mapped skills", 
   assert.throws(() => c.assign({ ...params, max: 0 }));
   assert.throws(() => c.assign({ ...params, due: "2027-02-31" }));
   assert.throws(() => c.assign({ ...params, skills: ["cascade"] }));
+});
+test("assignment summaries count completed first decisions only once", () => {
+  const c = app.classroom;
+  const params = {
+    course: "Linear Algebra",
+    unit: "Eigenvalues",
+    min: 0,
+    max: 4,
+    skills: ["basis"],
+    due: "2028-02-29",
+    code: "trial",
+  };
+  const { items } = c.assign(params);
+  assert.throws(() => c.assign({ ...params, min: -1 }));
+  c.finish(items[0], [
+    { first: true, right: false, help: true },
+    { first: false, right: true },
+  ]);
+  c.finish(items[0], [{ first: true, right: true }]);
+  const row = c.summaries().find((r) => r.id === "basis");
+  assert.equal(row.correct, 0);
+  assert.equal(row.assisted, 1);
+  assert.equal(row.finished, 1);
 });
