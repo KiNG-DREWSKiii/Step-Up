@@ -85,7 +85,8 @@ StepUp.mastery = (() => {
     const accuracy = n ? s.first / n : 0;
     const independence = s.typed ? s.unassisted / s.typed : 0;
     const recognition = s.methods ? s.recognized / s.methods : 0;
-    const age = n ? Math.max(0, (now - s.last) / day) : 0;
+    const age =
+      n && Number.isFinite(s.last) ? Math.max(0, (now - s.last) / day) : 0;
     const retention = s.retakes ? s.retained / s.retakes : 0;
     const score = n
       ? Math.round(
@@ -122,6 +123,7 @@ StepUp.mastery = (() => {
     }
     s.n++;
     s.last = now;
+    s.lastSeed = ex.seed;
     s.first += Number(right);
     s.hints += Number(help);
     if (kind === "method") {
@@ -168,6 +170,12 @@ StepUp.mastery = (() => {
     const recent = tried.sort(
       (x, y) => skills[y.id].last - skills[x.id].last,
     )[0];
+    if (recent && !stats(recent.id).typed && stats(recent.id).n >= 3)
+      return [
+        recent,
+        "Try solving with typed answers after choosing a strategy.",
+        "Independent Practice",
+      ];
     if (recent && stats(recent.id).score < 55)
       return [
         recent,
@@ -180,12 +188,37 @@ StepUp.mastery = (() => {
         "Independent Practice",
       ];
     const rank = recent ? Math.min(4, levels.indexOf(recent.level) + 1) : 0;
-    return [
+    const next =
       pool.find((t) => t.level === levels[rank] && !skills[t.id]) ||
-        pool.find((t) => !skills[t.id]) ||
-        pool[0],
-      "Practice a new structure at the next available level.",
-    ];
+      pool.find((t) => !skills[t.id]);
+    return next
+      ? [next, "Practice a new structure at the next available level."]
+      : [
+          tried.at(-1),
+          "Revisit the least recently practiced skill with different values.",
+          "Independent Practice",
+        ];
   }
-  return { stats, record, recommend, prerequisites };
+  function nextSeed(id) {
+    const s = stats(id);
+    return Number.isInteger(s.lastSeed) ? (s.lastSeed + 1) % 25 : s.n % 25;
+  }
+  function milestones(rows) {
+    const evidence = new Map();
+    for (const r of rows) {
+      if (
+        r.mode !== "Independent Practice" ||
+        !r.done ||
+        !r.unassisted ||
+        !r.moves
+      )
+        continue;
+      if (!evidence.has(r.id)) evidence.set(r.id, new Set());
+      evidence.get(r.id).add(r.seed);
+    }
+    return templates.filter(
+      (t) => evidence.get(t.id)?.size >= 2 && stats(t.id).score >= 70,
+    );
+  }
+  return { stats, record, recommend, prerequisites, nextSeed, milestones };
 })();

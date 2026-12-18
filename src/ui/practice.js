@@ -39,7 +39,13 @@ StepUp.renderPractice = (() => {
   }
   function suggestionForFilters() {
     const list = pool();
-    return recommend(list.length ? list : templates);
+    return recommend(
+      topic && list.some((t) => t.id === topic)
+        ? list.filter((t) => t.id === topic)
+        : list.length
+          ? list
+          : templates,
+    );
   }
   function dashboard() {
     const list = pool();
@@ -52,7 +58,7 @@ StepUp.renderPractice = (() => {
     const percent = (n) => Math.round(n * 100) + "%";
     const metric = (n, f) => (n ? percent(f) : "—");
     return `<div class="eyebrow">Practice · ${templates.length} skills</div>
- <h1>Choose your next move.</h1>
+ <h1>Practice</h1>
  <div class="studio">
  <section class="panel">
  ${select(
@@ -93,14 +99,14 @@ StepUp.renderPractice = (() => {
      )
      .join("") || "<p>Missed moves will appear here.</p>"
  }</section></aside></div>
- <h2>Skill evidence</h2>
- <details><summary>How is mastery estimated?</summary><p>First tries contribute 40%, unassisted typed accuracy 20%, technique recognition 20%, delayed recall 10% and hint-free attempts 10%. Missing evidence contributes zero. Confidence grows over five decisions. Each day away reduces the estimate by 5%. Recall counts the first decision after at least 24 hours away. XP has no effect.</p></details>
+ <h2>Skill evidence</h2><p>These practice scores include repeats. They are provisional and cannot predict exam grades.</p>
+ <details><summary>How is mastery estimated?</summary><p>First tries contribute 40%, unassisted typed accuracy 20%, technique recognition 20%, delayed recall 10% and hint-free attempts 10%. Missing evidence contributes zero. The score scales up over the first five decisions. Each day away reduces the estimate by 5%. Decision recall counts the first decision after at least 24 hours away. XP has no effect.</p></details>
  ${
    rows
      .map((t) => {
        const s = stats(t.id),
          base = prerequisites[t.id];
-       return `<section class="panel evidence"><strong>${E(label(t))} · ${s.score}%</strong><progress max="100" value="${s.score}" aria-label="Estimated mastery"></progress><p>${s.n} decisions · first try ${percent(s.accuracy)} · hints ${s.hints} · repeated misses ${s.repeats} · methods ${metric(s.methods, s.recognition)} · typed ${metric(s.typed, s.independence)} · recall ${metric(s.retakes, s.retention)}</p>${base ? button("Prerequisite · " + templates.find((t) => t.id === base).topic + " (" + stats(base).score + "%)", "suggest", base) : ""}</section>`;
+       return `<section class="panel evidence"><strong>${E(label(t))} · ${s.score}%</strong><progress max="100" value="${s.score}" aria-label="Estimated mastery"></progress><p>${s.n} decisions · first try ${percent(s.accuracy)} · hints ${s.hints} · repeated misses ${s.repeats} · methods ${metric(s.methods, s.recognition)} · typed ${metric(s.typed, s.independence)} · decision recall ${metric(s.retakes, s.retention)}</p>${base ? button("Prerequisite · " + templates.find((t) => t.id === base).topic + " (" + stats(base).score + "%)", "suggest", base) : ""}</section>`;
      })
      .join("") || "<p>Complete a decision to start tracking your skills.</p>"
  }`;
@@ -476,7 +482,7 @@ StepUp.renderPractice = (() => {
         const t = templates.find((x) => x.id === value);
         open(
           t,
-          stats(t.id).n % 25,
+          StepUp.mastery.nextSeed(t.id),
           p === "retry"
             ? "Review"
             : suggestionForFilters()[0] === t

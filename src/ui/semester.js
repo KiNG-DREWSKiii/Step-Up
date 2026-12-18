@@ -102,11 +102,11 @@ StepUp.shell = (() => {
 <section class="feature"><div><div class="eyebrow">${current || library ? "Continue learning" : p.major ? "Recommended practice" : "Guided mathematics"}</div>
 <h2>${current ? E(current.topic) : library ? E(library.type) : p.major ? E(t.topic) : "Think one move<br>at a time."}</h2>
 <p>${current ? E(current.course) + " · " + E(p.practice.format) : library ? E(library.course) + " · Move " + (p.library.idx + 1) : p.major ? E(reason) : "Choose a strategy, justify each step and see the mathematics behind it."}</p>
-<div class="actions">${current ? btn("Resume practice →", "resume", "primary") : library ? btn("Resume lesson →", "continue", "primary") : p.major ? btn("Start practice →", `lesson:${t.id}:${stats(t.id).n % 25}:${mode || "Guided Practice"}`, "primary") : btn("Set up semester →", "nav:profile", "primary")}${current && library ? btn("Resume lesson", "continue") : btn("Explore courses", "nav:learn")}</div></div>
+<div class="actions">${current ? btn("Resume practice →", "resume", "primary") : library ? btn("Resume lesson →", "continue", "primary") : p.major ? btn("Start practice →", `lesson:${t.id}:${StepUp.mastery.nextSeed(t.id)}:${mode || "Guided Practice"}`, "primary") : btn("Set up semester →", "nav:profile", "primary")}${current && library ? btn("Resume lesson", "continue") : btn("Explore courses", "nav:learn")}</div></div>
 <div class="plotbox"><div id="sum"></div><label><output id="estimate"></output><input type="range" min="2" max="32" value="8" aria-label="Number of midpoint rectangles" id="slices"></label><small>Midpoint sum · Slide to approach the exact area of 2</small></div></section>
 <div class="columns"><section><div class="heading"><h2>${p.courses.length ? "My courses" : "Suggested courses"}</h2>${btn(p.courses.length ? "Edit semester" : "Choose courses", "nav:profile", "link")}</div>
 <div class="panel rows">${cards}</div>
-<h2>Next steps</h2>${tile(t.topic, reason, "lesson:" + t.id + ":" + (stats(t.id).n % 25) + ":" + (mode || "Guided Practice"), "Recommended")}${weak.map((x) => tile(x.topic, x.unit, "practice:" + x.id, "Needs review")).join("")}
+<h2>Next steps</h2>${tile(t.topic, reason, "lesson:" + t.id + ":" + StepUp.mastery.nextSeed(t.id) + ":" + (mode || "Guided Practice"), "Recommended")}${weak.map((x) => tile(x.topic, x.unit, "practice:" + x.id, "Needs review")).join("")}
 </section><aside><h2>Today’s practice</h2><section class="panel"><div class="goal"><b style="--done:${Math.min(100, (count * 100) / p.goal)}%"><span>${count}/${p.goal}</span></b><div><strong>Daily goal</strong><p>Correct moves${p.streak ? " · " + streak() + " active days in a row" : ""}</p></div></div><hr>
 <div class="eyebrow">Daily challenge</div><h3>${E(StepUp.training.find(id).topic)}</h3>${btn(p.sessions.some((s) => s.id === id && s.seed === n && s.done && new Date(s.time).toLocaleDateString("en-CA") === today) ? "Completed · Try again" : "Start challenge →", "lesson:" + id + ":" + n, "link")}</section>
 <div class="actions">${btn("Tactic Rush", "nav:rush")}${btn("Review moves", "nav:review")}${StepUp.ratings.local.active ? btn("Pending rating", "placement") : ""}</div></aside></div>`;
@@ -183,13 +183,11 @@ ${select("Correct moves per day", "goal", [5, 3, 10, 15, 20])}
     StepUp.account();
   }
   function milestones() {
-    const strong = templates.filter(
-      (t) => stats(t.id).score >= 70 && stats(t.id).n >= 3,
-    );
+    const strong = StepUp.mastery.milestones(p.sessions);
     const completed = [...new Set(strong.map((t) => t.course))].filter((c) =>
       templates.filter((t) => t.course === c).every((t) => strong.includes(t)),
     );
-    return `<section class="panel"><h2>Practice milestones</h2><p>${strong.length ? strong.map((t) => E(t.topic)).join(" · ") : "Reach a practice score of 70 with at least three decisions in a skill."}</p><p>Courses with all generated skills at this milestone · ${completed.map(E).join(", ") || "None yet"}</p>${btn("Review moves", "nav:review")} ${btn("Pilot measures", "nav:pilot")}</section>`;
+    return `<section class="panel"><h2>Practice milestones</h2><p>${strong.length ? strong.map((t) => E(t.topic)).join(" · ") : "Solve two different variants independently without hints or retries and reach a practice score of 70."}</p><p>Courses with all generated skills at this milestone · ${completed.map(E).join(", ") || "None yet"}</p>${btn("Review moves", "nav:review")} ${btn("Pilot measures", "nav:pilot")}</section>`;
   }
   function show(view) {
     if (view === "profile") profile();

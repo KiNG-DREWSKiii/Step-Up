@@ -90,7 +90,8 @@ StepUp.hub = (() => {
       stretch = p.placed && p.rating >= 1050;
     const wins = p.entries.filter((h) => h.score);
     const skillList = templates.filter((t) => t.course === course);
-    const suggested = skillList
+    const observed = skillList.filter((t) => rated.profile(course, t.id).n);
+    const suggested = (observed.length ? observed : skillList)
       .slice()
       .sort(
         (a, b) =>
@@ -109,14 +110,14 @@ StepUp.hub = (() => {
  <p>Achievements · ${[p.placed && "Placed", wins.length && "First win", wins.some((h) => h.item > h.courseBefore) && "Upset", p.entries.some((e) => e.courseAfter >= 1150) && "Advanced"].filter(Boolean).join(" · ") || "Complete a rated challenge to begin."}</p>
  <details><summary>How proficiency works</summary><p>${R.divisions.join(" → ")}. Divisions begin at 1050, 1150, 1250, 1350 and 1500 after Foundation. The course and skill each start at 1000 and update separately. A larger uncertainty index means fewer observations. Neither estimate is calibrated.</p></details>
  </section><section class="panel"><div class="eyebrow">Assessment rules</div>
- <p>Three submissions place you in each course. Use your own reasoning without hints. The first gradeable answer or pass affects your rating. Unsupported input can be reformatted. Leaving saves the pending question.</p>
+ <p>Practice estimate only. A single answer can move it substantially. Do not use it for grades or comparisons between students.</p><p>Three submissions place you in each course. Use your own reasoning without hints. The first gradeable answer or pass affects your rating. Unsupported input can be reformatted. Leaving saves the pending question.</p>
  <p>Each seed counts once per skill. Opening the same item in practice removes it from assessment, including a pending challenge. Up to three submissions per skill in 24 hours. Practice, XP and assignments never change ratings.</p>
  ${rated.active ? btn("Resume pending challenge", "rank", "", "primary") : btn(p.placed ? "Start rated challenge" : "Start placement · " + (p.n + 1) + " of 3", "rank", "", "primary")}
  ${stretch && !rated.active ? btn("Stretch challenge · higher target", "stretch") : "<p>After placement, reach 1050 for a higher difficulty target.</p>"}
  <p role="status">${E(feedback)}</p>
  ${rated.temporary ? "<p>Storage unavailable. Results may disappear after reload.</p>" : ""}
  </section></div>
- <h2>Recommended training</h2><p>${E(suggested.topic)} · ${stretch ? "work independently" : "start with guidance"}</p>${btn("Practice unrated", stretch ? "independent" : "train", suggested.id)}
+ <h2>${observed.length ? "Lowest observed rating" : "Suggested starting point"}</h2><p>${E(suggested.topic)} · ${stretch ? "work independently" : "start with guidance"}</p>${btn("Practice unrated", stretch ? "independent" : "train", suggested.id)}
  <h2>Individual skills</h2>${skillList
    .map((t) => {
      const s = rated.profile(course, t.id);
@@ -257,7 +258,7 @@ StepUp.hub = (() => {
       const t = find(v);
       start(
         t,
-        event?.id === v ? event.seed : StepUp.mastery.stats(v).n % 25,
+        event?.id === v ? event.seed : StepUp.mastery.nextSeed(v),
         p === "visual"
           ? "Visual Challenges"
           : p === "train"

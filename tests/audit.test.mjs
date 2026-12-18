@@ -54,3 +54,33 @@ test("Initial conditions, pole residues and endpoint changes agree across exam r
     close(Math.atan2(im, re), angle);
   }
 });
+test("Recognition and identical replays cannot earn independent milestones", () => {
+  const id = "ohm",
+    m = S.mastery,
+    ex = generate(id, 24);
+  for (let i = 0; i < 6; i++)
+    m.record(ex, {
+      kind: "method",
+      index: -1,
+      right: true,
+      help: false,
+      route: 0,
+    });
+  assert.equal(m.nextSeed(id), 0);
+  assert.equal(m.recommend([ex.template])[2], "Independent Practice");
+  const row = {
+    id,
+    seed: 24,
+    mode: "Independent Practice",
+    unassisted: true,
+    done: true,
+    moves: 3,
+  };
+  assert.equal(m.milestones([row, row]).length, 0);
+  assert.equal(
+    m.milestones([row, { ...row, seed: 2, unassisted: false }]).length,
+    0,
+  );
+  m.record(ex, { kind: "typed", index: 0, right: true, help: false, route: 0 });
+  assert.equal(m.milestones([row, { ...row, seed: 2 }])[0].id, id);
+});
