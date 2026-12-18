@@ -34,3 +34,7 @@ DFT bins off the tone cancel as a full sum of roots of unity. At the tone all ei
 | 93–94 | Unwind from f(1)=1 through 2,6,24. Doubling reaches n in ceil(log₂ n) steps for each of n iterations. |
 
 Clarifications specify steady flow, beam supports, energy assumptions, time units, midpoint convention and the general duty law. At D=0.5 the complementary duty formula coincides numerically with D Vin. No accepted answer changed.
+
+## Independent symbolic pass
+
+The SymPy suite reads the displayed formulas for 61 problems, including 59 originals. It differentiates antiderivatives, checks ODE residuals and initial conditions, verifies RC dynamics in milliseconds, integrates the quantum probability density, and checks derivatives, maxima and gradients. It also substitutes the new Euler reference solution and the rod solution into their respective equations. The parser handles the particular notation in these trusted fixtures only. Logarithmic derivatives apply on each interval excluding poles.
