@@ -1,5 +1,6 @@
 StepUp.practice.register(
   "remainder",
+  "Integer remainder",
   "Programming I",
   "Variables",
   1,
@@ -21,6 +22,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "stride",
+  "Loop iteration count",
   "Programming I",
   "Control flow",
   2,
@@ -48,6 +50,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "indexing",
+  "Row-major addressing",
   "Programming I",
   "Arrays",
   2,
@@ -76,6 +79,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "recursive",
+  "Recursive evaluation",
   "Programming I",
   "Recursion",
   3,
@@ -103,6 +107,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "fifo",
+  "FIFO queues",
   "Data Structures",
   "Stacks and queues",
   2,
@@ -130,6 +135,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "tree",
+  "Perfect trees",
   "Data Structures",
   "Trees",
   3,
@@ -152,6 +158,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "probing",
+  "Linear probing",
   "Data Structures",
   "Hash tables",
   3,
@@ -179,12 +186,13 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "inversions",
+  "Inversion count",
   "Algorithms",
   "Sorting",
   3,
   "Ordering",
   (a, b) => [
-    `Sort [${b},1,2,…,${a}] ascending using only adjacent swaps. Minimum swaps?`,
+    `Sort [${b},${Array.from({ length: a }, (_, i) => i + 1).join(", ")}] ascending using only adjacent swaps. Minimum swaps?`,
     `Count inversions`,
     `Count pairs regardless of order`,
     `An adjacent swap removes at most one inversion. Swapping adjacent inverted pairs attains that bound.`,
@@ -206,6 +214,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "knapsack",
+  "0/1 knapsack",
   "Algorithms",
   "Dynamic programming",
   4,
@@ -234,6 +243,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "routing",
+  "Shortest paths",
   "Algorithms",
   "Graph algorithms",
   4,
@@ -257,6 +267,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "signed",
+  "Two’s complement",
   "Computer Architecture",
   "Binary arithmetic",
   2,
@@ -279,6 +290,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "pipeline",
+  "Pipeline latency",
   "Computer Architecture",
   "Pipelines",
   2,
@@ -308,6 +320,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "cache",
+  "Cache indexing",
   "Computer Architecture",
   "Caches",
   3,
@@ -330,6 +343,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "logit",
+  "Log odds",
   "Machine Learning",
   "Classification",
   3,
@@ -357,6 +371,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "backprop",
+  "Backpropagation",
   "Machine Learning",
   "Neural networks",
   4,
@@ -390,6 +405,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "fscore",
+  "F1 score",
   "Machine Learning",
   "Evaluation",
   2,
@@ -417,6 +433,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "bernoulli",
+  "Bernoulli pressure",
   "Fluid Mechanics",
   "Bernoulli equation",
   4,

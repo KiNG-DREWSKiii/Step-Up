@@ -125,7 +125,7 @@ StepUp.answers = (() => {
         { length: Math.max(p.length, q.length) },
         (_, k) =>
           Math.abs((p[k] ?? 0) - (q[k] ?? 0)) <=
-          1e-13 + 1e-6 * Math.abs(q[k] ?? 0),
+          (step.exact ? 0 : 1e-13 + 1e-6 * Math.abs(q[k] ?? 0)),
       ).every(Boolean);
     } catch {
       return false;

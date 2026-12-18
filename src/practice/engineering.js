@@ -1,5 +1,6 @@
 StepUp.practice.register(
   "ohm",
+  "Ohm’s law",
   "Circuits I",
   "Ohm law",
   1,
@@ -14,6 +15,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "node",
+  "Node voltage",
   "Circuits I",
   "Nodal analysis",
   2,
@@ -38,10 +40,37 @@ StepUp.practice.register(
         `V`,
       ],
     ],
+    {
+      method: "Treat both resistors as one series path",
+      moves: [
+        [
+          "Current through the series path?",
+          b / (a + 1),
+          b / a,
+          "Divide the source voltage by the total resistance.",
+          "A",
+        ],
+        [
+          "Voltage across the source-side resistor?",
+          (a * b) / (a + 1),
+          b,
+          "Multiply branch current by its resistance.",
+          "V",
+        ],
+        [
+          "Node voltage?",
+          b / (a + 1),
+          (a * b) / (a + 1),
+          "Subtract the source-side drop from the supply.",
+          "V",
+        ],
+      ],
+    },
   ],
 );
 StepUp.practice.register(
   "loading",
+  "Maximum power transfer",
   "Circuits I",
   "Thevenin and Norton",
   3,
@@ -71,6 +100,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "discharge",
+  "Capacitor discharge",
   "Circuits I",
   "RC circuits",
   3,
@@ -101,6 +131,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "inductive",
+  "Initial inductor slope",
   "Circuits I",
   "RL circuits",
   2,
@@ -124,6 +155,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "impedance",
+  "Series impedance",
   "Circuits II",
   "Impedance",
   2,
@@ -153,6 +185,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "resonance",
+  "Series resonance",
   "Circuits II",
   "RLC circuits",
   2,
@@ -182,6 +215,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "diode",
+  "Diode load line",
   "Electronics I",
   "Diodes",
   2,
@@ -211,6 +245,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "saturation",
+  "MOSFET saturation",
   "Electronics I",
   "MOSFET bias",
   4,
@@ -241,6 +276,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "inverter",
+  "Inverting amplifiers",
   "Electronics II",
   "Operational amplifiers",
   2,
@@ -270,6 +306,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "overlap",
+  "Pulse convolution",
   "Signals and Systems",
   "Convolution",
   3,
@@ -298,6 +335,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "harmonics",
+  "Fourier mean power",
   "Signals and Systems",
   "Fourier series",
   3,
@@ -326,6 +364,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "alias",
+  "Sampling and aliasing",
   "Signals and Systems",
   "Sampling",
   2,
@@ -349,6 +388,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "adder",
+  "Adder width",
   "Digital Logic",
   "Combinational logic",
   2,
@@ -377,6 +417,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "counter",
+  "Modulo counters",
   "Digital Logic",
   "Counters",
   2,
@@ -399,6 +440,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "closed-loop",
+  "Closed-loop poles",
   "Control Systems",
   "Transfer functions",
   3,
@@ -421,6 +463,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "routh",
+  "Routh stability",
   "Control Systems",
   "Stability",
   5,
@@ -454,6 +497,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "gain",
+  "Bode magnitude",
   "Control Systems",
   "Bode plots",
   3,
@@ -483,6 +527,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "wye",
+  "Three-phase power",
   "Power Systems",
   "Three-phase systems",
   2,
@@ -512,6 +557,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "per-unit",
+  "Per-unit impedance",
   "Power Systems",
   "Per-unit analysis",
   2,
@@ -541,6 +587,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "sidebands",
+  "Modulation sidebands",
   "Communication Systems",
   "Modulation",
   2,
@@ -558,6 +605,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "capacity",
+  "Channel capacity",
   "Communication Systems",
   "Digital communications",
   3,
@@ -587,6 +635,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "flux",
+  "Line-charge fields",
   "Electromagnetics",
   "Electrostatics",
   3,
@@ -617,6 +666,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "propagation",
+  "Waves in dielectrics",
   "Electromagnetics",
   "Plane waves",
   2,
@@ -640,6 +690,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "trajectory",
+  "Projectile apex",
   "Physics I: Mechanics",
   "Kinematics",
   2,
@@ -663,6 +714,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "collision",
+  "Inelastic collisions",
   "Physics I: Mechanics",
   "Momentum",
   3,
@@ -692,6 +744,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "torque",
+  "Torque and rotation",
   "Physics I: Mechanics",
   "Rotation",
   2,
@@ -709,6 +762,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "lagrange",
+  "Euler–Lagrange equation",
   "Classical Mechanics",
   "Lagrangian mechanics",
   4,
@@ -737,6 +791,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "stored",
+  "Capacitor energy",
   "Physics II: Electricity and Magnetism",
   "Capacitance",
   2,
@@ -760,6 +815,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "induction",
+  "Faraday’s law",
   "Physics II: Electricity and Magnetism",
   "Induction",
   3,
@@ -789,6 +845,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "carnot",
+  "Carnot work",
   "Thermodynamics",
   "Cycles",
   3,
@@ -818,6 +875,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "entropy",
+  "Isothermal entropy",
   "Thermodynamics",
   "Entropy",
   2,
@@ -846,6 +904,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "interference",
+  "Double-slit interference",
   "Physics III: Waves and Optics",
   "Interference",
   2,
@@ -875,6 +934,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "lens",
+  "Thin lenses",
   "Physics III: Waves and Optics",
   "Geometric optics",
   3,
@@ -904,6 +964,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "wavefunction",
+  "Wavefunction normalization",
   "Quantum Mechanics",
   "Wavefunctions",
   3,
@@ -934,6 +995,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "expectation",
+  "Energy expectation",
   "Quantum Mechanics",
   "Operators",
   3,

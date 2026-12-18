@@ -120,7 +120,7 @@ StepUp.renderLibrary = function ({
             generated(course, unit)
               .map((t) =>
                 tile(
-                  t.id.replaceAll("-", " "),
+                  t.topic,
                   t.level + " · 25 seeds",
                   "practice:" + t.id,
                   "Choose mode",

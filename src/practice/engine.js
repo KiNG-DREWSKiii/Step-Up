@@ -26,6 +26,27 @@ StepUp.practice = (() => {
           q,
           answer: String(answer).replace(/\+C$/, ""),
           constant,
+          exact: [
+            "tree",
+            "ordered",
+            "recurrence",
+            "inversions",
+            "signed",
+            "indexing",
+            "adder",
+            "counter",
+            "stride",
+            "recursive",
+            "remainder",
+            "pipeline",
+            "cache",
+            "fifo",
+            "probing",
+            "knapsack",
+            "routing",
+            "bipartite",
+            "union",
+          ].includes(id),
           why,
           unit,
         };
@@ -78,7 +99,16 @@ StepUp.practice = (() => {
       methods: routes.map((r) => r.method),
     };
   }
-  function register(id, course, unit, level, prerequisite, build, model) {
+  function register(
+    id,
+    topic,
+    course,
+    unit,
+    level,
+    prerequisite,
+    build,
+    model,
+  ) {
     if (
       templates.some((t) => t.id === id) ||
       !StepUp.curriculum.courses[course]?.includes(unit) ||
@@ -86,6 +116,7 @@ StepUp.practice = (() => {
     )
       throw Error(id);
     templates.push({
+      topic,
       id,
       course,
       unit,

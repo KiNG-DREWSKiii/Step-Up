@@ -20,7 +20,7 @@ StepUp.renderPractice = (() => {
     seed = 0,
     topic = "",
     session = null;
-  const label = (t) => t.id.replaceAll("-", " ");
+  const label = (t) => t.topic;
   const button = (text, action, value = "", cls = "") =>
     `<button class="${cls}" data-p="${action}" data-value="${E(value)}">${E(text)}</button>`;
   function select(name, title, items, value) {
@@ -92,7 +92,7 @@ StepUp.renderPractice = (() => {
      .map((t) => {
        const s = stats(t.id),
          base = prerequisites[t.id];
-       return `<section class="panel evidence"><strong>${E(label(t))} · ${s.score}%</strong><progress max="100" value="${s.score}" aria-label="Estimated mastery"></progress><p>${s.n} decisions · first try ${percent(s.accuracy)} · hints ${s.hints} · repeated misses ${s.repeats} · methods ${metric(s.methods, s.recognition)} · typed ${metric(s.typed, s.independence)} · recall ${metric(s.retakes, s.retention)}</p>${base ? button("Prerequisite · " + base + " (" + stats(base).score + "%)", "suggest", base) : ""}</section>`;
+       return `<section class="panel evidence"><strong>${E(label(t))} · ${s.score}%</strong><progress max="100" value="${s.score}" aria-label="Estimated mastery"></progress><p>${s.n} decisions · first try ${percent(s.accuracy)} · hints ${s.hints} · repeated misses ${s.repeats} · methods ${metric(s.methods, s.recognition)} · typed ${metric(s.typed, s.independence)} · recall ${metric(s.retakes, s.retention)}</p>${base ? button("Prerequisite · " + templates.find((t) => t.id === base).topic + " (" + stats(base).score + "%)", "suggest", base) : ""}</section>`;
      })
      .join("") || "<p>Complete a decision to start tracking your skills.</p>"
  }`;
@@ -123,7 +123,10 @@ StepUp.renderPractice = (() => {
       index,
       kind,
       trail,
-      visual: 0,
+      visual:
+        format === "Visual Challenges" && StepUp.challenge(ex, 0).target === 0
+          ? 1
+          : 0,
       done: false,
     };
     reset();
@@ -153,7 +156,10 @@ StepUp.renderPractice = (() => {
     }
   }
   function question(s) {
-    if (s.kind === "method") return "Which approach is valid?";
+    if (s.kind === "method")
+      return s.ex.methods.length > 1
+        ? "Choose either valid route to continue."
+        : "Which approach is valid?";
     if (s.kind === "visual") return StepUp.challenge(s.ex, s.visual).q;
     if (s.kind === "error") return "Which line is the first error?";
     if (s.exam?.round === 2) return "Give the final answer.";
@@ -169,7 +175,10 @@ StepUp.renderPractice = (() => {
     if (kind === "method") {
       right = ex.methods.includes(v);
       if (right) s.route = ex.methods.indexOf(v);
-      why = ex.rule;
+      why =
+        s.route === 0
+          ? ex.rule
+          : "This route also works. " + ex.paths[s.route][0].why;
     } else if (kind === "error") {
       right = Number(v) === s.fault;
       answer = "Line " + (Number(v) + 1);
@@ -246,7 +255,7 @@ StepUp.renderPractice = (() => {
     const hint =
       s.hint === 1
         ? "Recall " + t.prerequisite + ". " + ex.rule
-        : visual?.why || step?.why || ex.paths[0][0].why;
+        : visual?.why || step?.why || ex.paths[s.route][0].why;
     const total =
       [
         "Find the Error",
@@ -266,7 +275,7 @@ StepUp.renderPractice = (() => {
       ? `<div class="visual"><svg id="challenge" viewBox="0 0 320 156" role="img" aria-label="${E(visual.q)}">${visual.art}</svg><label>Adjust model<input type="range" id="probe" min="0" max="${visual.max}" value="${s.visual}" ${s.accepted ? "disabled" : ""}></label><output for="probe">${E(visual.read)}</output></div>${s.accepted ? "" : button("Check model", "probe", "", "primary")}`
       : kind === "typed"
         ? `<form id="response"><label>Answer ${E(step.unit)}<input autocomplete="off" name="answer" maxlength="150" required value="${E(s.input)}" ${s.accepted ? "disabled" : ""}></label>
- <p><small>Value only · use 7 significant digits or an expression such as 2/3, sqrt(2), ln(3), exp(1) or pi. ${step.constant ? "Include +C." : ""}</small></p>
+ <p><small>${step.exact ? "Enter an exact integer." : "Value only · use 7 significant digits or an expression such as 2/3, sqrt(2), ln(3), exp(1) or pi."} ${step.constant ? "Include +C." : ""}</small></p>
  ${s.accepted ? "" : '<button class="primary">Check answer</button>'}</form>`
         : s.options
             .map(

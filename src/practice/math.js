@@ -1,5 +1,6 @@
 StepUp.practice.register(
   "removable",
+  "Removable limits",
   "Calculus I",
   "Limits",
   2,
@@ -27,6 +28,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "splice",
+  "Continuity at a junction",
   "Calculus I",
   "Continuity",
   3,
@@ -49,6 +51,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "chain",
+  "Chain rule",
   "Calculus I",
   "Derivatives",
   1,
@@ -70,6 +73,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "tangent",
+  "Tangent intercept",
   "Calculus I",
   "Applications of derivatives",
   3,
@@ -92,6 +96,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "primitive",
+  "Polynomial antiderivatives",
   "Calculus I",
   "Integration fundamentals",
   1,
@@ -113,6 +118,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "rectangles",
+  "Right Riemann sums",
   "Calculus I",
   "Integration fundamentals",
   2,
@@ -141,6 +147,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "substitution",
+  "Substitution with bounds",
   "Calculus II",
   "Substitution",
   2,
@@ -164,10 +171,34 @@ StepUp.practice.register(
         `Subtract both endpoint powers and divide by ${b + 1}.`,
       ],
     ],
+    {
+      method: "Recognize a primitive in x before evaluating endpoints",
+      moves: [
+        [
+          "Power of the inner expression in the primitive?",
+          b + 1,
+          b,
+          "The chain rule supplies 2x when the inner expression is differentiated.",
+        ],
+        [
+          "Value of the primitive at zero with integration constant zero?",
+          a ** (b + 1) / (b + 1),
+          0,
+          "The inner expression at zero is still positive. Divide by the new exponent.",
+        ],
+        [
+          "Integral?",
+          ((a + 1) ** (b + 1) - a ** (b + 1)) / (b + 1),
+          (a + 1) ** (b + 1) / (b + 1),
+          "Subtract the lower value from the primitive at one.",
+        ],
+      ],
+    },
   ],
 );
 StepUp.practice.register(
   "parts",
+  "Integration by parts",
   "Calculus II",
   "Integration by parts",
   3,
@@ -195,6 +226,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "repeated",
+  "Repeated integration by parts",
   "Calculus II",
   "Integration by parts",
   4,
@@ -228,6 +260,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "cyclic",
+  "Cyclic integration by parts",
   "Calculus II",
   "Integration by parts",
   5,
@@ -267,6 +300,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "fractions",
+  "Partial fractions",
   "Calculus II",
   "Partial fractions",
   3,
@@ -294,6 +328,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "division",
+  "Division before partial fractions",
   "Calculus II",
   "Partial fractions",
   4,
@@ -330,6 +365,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "half-angle",
+  "Power reduction",
   "Calculus II",
   "Trigonometric integrals",
   2,
@@ -357,6 +393,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "trig-sub",
+  "Trigonometric substitution",
   "Calculus II",
   "Trigonometric integrals",
   3,
@@ -384,6 +421,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "tail",
+  "Improper power integrals",
   "Calculus II",
   "Improper integrals",
   3,
@@ -411,6 +449,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "nested",
+  "Nested substitution",
   "Calculus II",
   "Substitution",
   4,
@@ -433,6 +472,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "taylor",
+  "Maclaurin polynomials",
   "Calculus II",
   "Power series",
   3,
@@ -461,6 +501,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "dot",
+  "Dot product",
   "Calculus III",
   "Vectors",
   1,
@@ -475,6 +516,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "directional",
+  "Directional derivatives",
   "Calculus III",
   "Partial derivatives",
   2,
@@ -502,6 +544,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "triangle",
+  "Triangular regions",
   "Calculus III",
   "Multiple integrals",
   3,
@@ -529,6 +572,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "divergence",
+  "Divergence",
   "Calculus III",
   "Vector fields",
   2,
@@ -552,6 +596,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "work",
+  "Work along a path",
   "Calculus III",
   "Line integrals",
   4,
@@ -596,6 +641,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "circulation",
+  "Green’s theorem",
   "Calculus III",
   "Integral theorems",
   4,
@@ -614,10 +660,34 @@ StepUp.practice.register(
         `Multiply the constant curl by disk area, not circumference.`,
       ],
     ],
+    {
+      method: "Parameterize the boundary by (cos t, sin t)",
+      moves: [
+        [
+          "Coefficient of sin² t in the tangential integrand?",
+          a,
+          -a,
+          "Both the first field component and the first tangent component carry a minus sign.",
+        ],
+        [
+          "Contribution of the cosine-squared term?",
+          b * Math.PI,
+          b * 2 * Math.PI,
+          "The second component contributes b cos² t. Its mean is b/2 over a period.",
+        ],
+        [
+          "Circulation?",
+          (a + b) * Math.PI,
+          (b - a) * Math.PI,
+          "Each squared sinusoid integrates to π. Add the two terms.",
+        ],
+      ],
+    },
   ],
 );
 StepUp.practice.register(
   "elimination",
+  "Two linear equations",
   "Linear Algebra",
   "Linear systems",
   2,
@@ -647,6 +717,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "area",
+  "Area by determinant",
   "Linear Algebra",
   "Matrices",
   1,
@@ -668,6 +739,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "eigendirection",
+  "Eigenvector directions",
   "Linear Algebra",
   "Eigenvalues",
   3,
@@ -686,6 +758,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "projection",
+  "Orthogonal projection",
   "Linear Algebra",
   "Orthogonality",
   2,
@@ -713,6 +786,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "singular",
+  "Rank-one singular values",
   "Linear Algebra",
   "SVD",
   3,
@@ -735,6 +809,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "blowup",
+  "Finite-time blow-up",
   "Differential Equations",
   "Separable equations",
   3,
@@ -757,6 +832,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "forcing",
+  "Forced first-order equations",
   "Differential Equations",
   "Linear first-order equations",
   3,
@@ -779,6 +855,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "oscillator",
+  "Harmonic oscillators",
   "Differential Equations",
   "Second-order equations",
   4,
@@ -812,6 +889,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "laplace",
+  "Laplace transforms",
   "Differential Equations",
   "Laplace transforms",
   2,
@@ -835,6 +913,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "ordered",
+  "Ordered selections",
   "Probability",
   "Counting",
   2,
@@ -862,6 +941,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "draws",
+  "Sampling without replacement",
   "Probability",
   "Conditional probability",
   3,
@@ -885,10 +965,34 @@ StepUp.practice.register(
         `Include the first draw’s probability.`,
       ],
     ],
+    {
+      method: "Count unordered pairs",
+      moves: [
+        [
+          "How many distinct red pairs?",
+          (a * (a - 1)) / 2,
+          a * (a - 1),
+          "Choose two red balls without regard to order.",
+        ],
+        [
+          "How many pairs in all?",
+          ((a + b) * (a + b - 1)) / 2,
+          (a + b) ** 2,
+          "Choose two from the entire urn.",
+        ],
+        [
+          "Probability of two reds?",
+          (a * (a - 1)) / ((a + b) * (a + b - 1)),
+          a / (a + b),
+          "Divide favorable pairs by all equally likely pairs.",
+        ],
+      ],
+    },
   ],
 );
 StepUp.practice.register(
   "waiting",
+  "Geometric waiting time",
   "Probability",
   "Expectation",
   3,
@@ -916,6 +1020,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "binomial",
+  "Binomial counts",
   "Probability",
   "Distributions",
   2,
@@ -944,6 +1049,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "variance",
+  "Sample variance",
   "Statistics",
   "Estimation",
   2,
@@ -971,6 +1077,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "z-score",
+  "Standardized means",
   "Statistics",
   "Hypothesis testing",
   3,
@@ -998,6 +1105,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "posterior",
+  "Beta posterior prediction",
   "Statistics",
   "Bayesian inference",
   3,
@@ -1020,6 +1128,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "union",
+  "Inclusion and exclusion",
   "Discrete Mathematics",
   "Sets",
   1,
@@ -1034,6 +1143,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "bipartite",
+  "Bipartite graph edges",
   "Discrete Mathematics",
   "Graphs",
   2,
@@ -1061,6 +1171,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "recurrence",
+  "Affine recurrences",
   "Discrete Mathematics",
   "Recurrences",
   4,
@@ -1089,6 +1200,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "newton",
+  "Newton’s method",
   "Numerical Methods",
   "Root finding",
   2,
@@ -1111,6 +1223,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "interpolation",
+  "Linear interpolation",
   "Numerical Methods",
   "Interpolation",
   2,
@@ -1138,6 +1251,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "quadrature",
+  "Trapezoidal error",
   "Numerical Methods",
   "Numerical integration",
   3,
@@ -1165,6 +1279,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "conjugate",
+  "Complex division",
   "Complex Analysis",
   "Complex arithmetic",
   1,
@@ -1186,6 +1301,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "residue",
+  "Double-pole residues",
   "Complex Analysis",
   "Residues",
   5,
@@ -1220,6 +1336,7 @@ StepUp.practice.register(
 );
 StepUp.practice.register(
   "gradient",
+  "Gradient descent",
   "Optimization",
   "Gradient methods",
   4,

@@ -122,3 +122,23 @@ test("every model has a reachable target and finite geometry at every slider pos
       }
     }
 });
+test("displayed precision, integral constants and count domains", () => {
+  for (const t of templates)
+    for (let n = 0; n < 25; n++) {
+      const { paths } = generate(t.id, n);
+      for (const path of paths)
+        for (const s of path) {
+          const shown = s.options.map((v) =>
+            Number.isFinite(Number(v))
+              ? String(Number(Number(v).toPrecision(9)))
+              : v,
+          );
+          assert.equal(shown.filter((v) => match(v, s)).length, 1, t.id);
+          assert.equal(new Set(shown).size, 3, t.id);
+          if (s.constant) assert.ok(!match(s.answer, s));
+          if (s.exact) assert.ok(!match(String(+s.answer + 1), s));
+        }
+    }
+  assert.ok(match("1e-8", { answer: "0.00000001", constant: false }));
+  assert.ok(!match("0", { answer: "0.00000001", constant: false }));
+});

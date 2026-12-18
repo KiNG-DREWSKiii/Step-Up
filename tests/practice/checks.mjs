@@ -11,10 +11,14 @@ export default {
     sum(b, (i) => (a * (i + 1)) / b),
     sum(b, (i) => (a * (i + 1)) / b ** 2),
   ],
-  substitution: (a, b, r) => [
-    1 + a,
-    ((a + 1) ** (1 + b) - a ** (1 + b)) / (1 + b),
-  ],
+  substitution: (a, b, r) =>
+    r
+      ? [
+          b + 1,
+          a ** (b + 1) / (b + 1),
+          ((a + 1) ** (b + 1) - a ** (b + 1)) / (b + 1),
+        ]
+      : [1 + a, ((a + 1) ** (1 + b) - a ** (1 + b)) / (1 + b)],
   parts: (a, b, r) => [log(a ** a), b * (log(a ** a) - (a - 1))],
   repeated: (a, b, r) => [1 / a, 1 / (a * a), (2 * b) / (a * a * a)],
   cyclic: (a, b, r) => [
@@ -47,14 +51,19 @@ export default {
   divergence: (a, b, r) => [-b, a - b],
   work: (a, b, r) =>
     r ? [2 * hypot(a, b) ** 2, hypot(a, b) ** 2] : [0, hypot(a, b) ** 2],
-  circulation: (a, b, r) => [
-    b - -a,
-    sum(
-      64,
-      (i) =>
-        ((a * sin((i * pi) / 32) ** 2 + b * cos((i * pi) / 32) ** 2) * pi) / 32,
-    ),
-  ],
+  circulation: (a, b, r) =>
+    r
+      ? [a, b * pi, pi * (b + a)]
+      : [
+          b - -a,
+          sum(
+            64,
+            (i) =>
+              ((a * sin((i * pi) / 32) ** 2 + b * cos((i * pi) / 32) ** 2) *
+                pi) /
+              32,
+          ),
+        ],
   elimination: (a, b, r) =>
     r ? [b - 2 * a, a - (a + b) / 3] : [(a + b) / 3, a - (a + b) / 3],
   area: (a, b, r) => [Math.abs(1 - b * a)],
@@ -73,10 +82,17 @@ export default {
     1 + b - a,
     Array.from({ length: a }, (_, i) => b - a + 1 + i).reduce((x, y) => x * y),
   ],
-  draws: (a, b, r) => [
-    (a - 1) / (a + b - 1),
-    (a * (a - 1)) / 2 / (((a + b) * (a + b - 1)) / 2),
-  ],
+  draws: (a, b, r) =>
+    r
+      ? [
+          (a * (a - 1)) / 2,
+          ((a + b) * (a + b - 1)) / 2,
+          ((a / (a + b)) * (a - 1)) / (a + b - 1),
+        ]
+      : [
+          (a - 1) / (a + b - 1),
+          (a * (a - 1)) / 2 / (((a + b) * (a + b - 1)) / 2),
+        ],
   waiting: (a, b, r) => [(b - a) / b, 1 / (1 - (b - a) / b)],
   binomial: (a, b, r) => [
     (b - 1) ** (a - 1) / b ** a,
@@ -109,7 +125,10 @@ export default {
     b * (1 - a / (a + 1)) ** 2,
   ],
   ohm: (a, b, r) => [(1000 * b) / (1000 * a)],
-  node: (a, b, r) => [a + 1, b - (b * a) / (a + 1)],
+  node: (a, b, r) =>
+    r
+      ? [b / (a + 1), b - b / (a + 1), b / (a + 1)]
+      : [a + 1, b - (b * a) / (a + 1)],
   loading: (a, b, r) => [a, (b / (2 * a)) ** 2 * a],
   discharge: (a, b, r) => [
     a * 1000 * 1e-6 * 1000,
