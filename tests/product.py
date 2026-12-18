@@ -20,6 +20,31 @@ def journey(browser, url, env):
     def go(page, view):
         page.locator(f'nav [data-act="nav:{view}"]').click()
 
+    # Simulate a later visit without advancing the authentication server clock.
+    recall = device()
+    go(recall, "practice")
+    recall.select_option("[data-filter=mode]", "Independent Practice")
+    recall.select_option("[data-filter=topic]", "ohm")
+    recall.select_option("[data-filter=seed]", "24")
+    recall.click("[data-p=begin]")
+    ex = recall.evaluate("() => {const e=StepUp.practice.generate('ohm',24); return [e.methods[0],e.paths[0].map(s=>s.answer)]}")
+    recall.get_by_text(ex[0], exact=True).click()
+    recall.click("[data-p=next]")
+    for value in ex[1]:
+        recall.fill("#response input", value)
+        recall.click("#response button")
+        recall.click("[data-p=next]")
+    recall.reload()
+    finish = recall.evaluate("StepUp.semester.p.sessions.at(-1).finishedAt")
+    assert finish
+    recall.evaluate("t=>{ Date.now=()=>t+86400000 }", finish)
+    go(recall, "profile")
+    recall.click('[data-act="nav:pilot"]')
+    recall.click('[data-act="lesson:ohm:0:Independent Practice"]')
+    expect(recall.locator("#studio")).to_contain_text("seed 0")
+    expect(recall.locator("#studio")).to_contain_text("Independent Practice")
+    recall.close()
+
     page = device()
     q = page.locator
     fits(page)

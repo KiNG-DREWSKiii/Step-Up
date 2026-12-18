@@ -92,3 +92,7 @@ For the paired forms, polynomial expansion gives 19/3 and 37/3, independently of
 ### Reproduction
 
 Run the [README test commands](README.md#tests). The existing suites check all 531 fixed moves, 61 symbolic library cases, generated reference answers, 24 symbolic families across 25 seeds, physical residuals and both endpoints of all 750 branching cases. The new Node tests also cover reporting denominators, origin checks, unauthorized roles, classroom privacy, duplicate submissions, stale saves and account deletion. Browser journeys cover a phone viewport, keyboard control, theme persistence, semester placement, a hinted resume, technique search, both Rush time policies, both assessment forms, teacher setup, student submission and another signed-in session. Tests use synthetic data and headless engines. They cannot certify production security, accessibility or learning outcomes.
+
+### Delayed recall follow-up
+
+The pilot compares the new start with the latest recorded independent finish for the same skill. Tests include a long first session, one millisecond below the cutoff, exactly 24 hours, a repeated seed, a changed skill, another mode, an intervening completion and missing finish times. The browser scenario completes an independent Ohm's law exercise, reloads, advances the simulated student clock and launches seed 0 after seed 24. This tests scheduling logic only. A seed change cannot establish unfamiliarity or demonstrate retention.

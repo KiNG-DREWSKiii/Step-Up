@@ -161,3 +161,7 @@ Started from d6e5437 on `development/reasoning`. The [release checklist](MVP.md)
 The [first three-engine CI run](https://github.com/KiNG-DREWSKiii/Step-Up/actions/runs/50328015668) passed on d706634. After the migration refinements, all 21 Node tests and the Chromium product journey passed locally. The local WebKit runtime lacked system libraries, so WebKit verification used the Actions environment. The guest snapshot was served through a private Cloud preview on port 3000. Its server returned the Step Up HTML and rejected the backend source path with HTTP 404.
 
 See [deployment](DEPLOYMENT.md) for local setup, [architecture](ARCHITECTURE.md) for storage and trust boundaries, and [pilot protocol](PILOT.md) for interpretation and consent. No real student outcome data, public account service or institutional approval is claimed.
+
+### Phase 6 follow-up
+
+Changed the pilot delay from a start-time estimate to a recorded finish-to-start interval. Profile now offers an independent variant when a skill is due. Existing records without completion timestamps retain their original practice evidence. No assessment, rating or curriculum keys changed.
