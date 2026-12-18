@@ -170,6 +170,11 @@
         StepUp.renderPractice(v);
         window.scrollTo(0, 0);
         return;
+      case "ladder":
+        p.passport.focus = v;
+        view = "pathway";
+        active = null;
+        break;
       case "nav":
         view = v;
         if (["home", "learn"].includes(v)) {

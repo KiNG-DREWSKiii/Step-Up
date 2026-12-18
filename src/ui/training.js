@@ -105,7 +105,7 @@ StepUp.hub = (() => {
       course,
     )}
  <div class="studio"><section class="panel"><div class="eyebrow">${E(course)} · ${p.placed ? "Provisional" : "Placement " + p.n + "/3"}</div><h2>${p.n ? p.rating + " · " + p.division : "Ready for placement"}</h2>
- <p>${p.n} rated · uncertainty index ${p.uncertainty} · ${wins.length} correct</p>
+ <p>${p.n} rated · uncertainty index ${p.uncertainty} · ${wins.length} correct${p.n ? " · Personal best " + Math.max(...p.entries.map((x) => x.courseAfter)) : ""}</p>
  ${p.n ? graph(p.entries, "courseAfter") : ""}
  <p>Achievements · ${[p.placed && "Placed", wins.length && "First win", wins.some((h) => h.item > h.courseBefore) && "Upset", p.entries.some((e) => e.courseAfter >= 1150) && "Advanced"].filter(Boolean).join(" · ") || "Complete a rated challenge to begin."}</p>
  <details><summary>How proficiency works</summary><p>${R.divisions.join(" → ")}. Divisions begin at 1050, 1150, 1250, 1350 and 1500 after Foundation. The course and skill each start at 1000 and update separately. A larger uncertainty index means fewer observations. Neither estimate is calibrated.</p></details>

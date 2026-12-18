@@ -124,6 +124,20 @@ StepUp.renderLibrary = function ({
   }
   if (course) {
     html += `<div class="eyebrow">Course library</div><h1>${E(course)}</h1><p>${availability(course)} · ${C[course].length} mapped units</p>`;
+    if (StepUp.academic.coursePool(course).length)
+      html += btn("Challenge ladder", "ladder:" + course);
+    const boss = StepUp.capstones.find(
+      (t) => t.course === course && t.unit === unit,
+    );
+    if (boss)
+      html += btn(
+        "Unit challenge · " + boss.topic,
+        "lesson:" +
+          boss.id +
+          ":" +
+          StepUp.mastery.nextSeed(boss.id) +
+          ":Independent Practice",
+      );
     if (!unit) {
       html += `<div class="grid">${C[course].map((u) => tile(u, availability(course, u), "unit:" + u, count(course, u) || generated(course, u).length ? "Practice available" : "")).join("")}</div>`;
     } else {

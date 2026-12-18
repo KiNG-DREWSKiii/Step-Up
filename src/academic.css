@@ -1,0 +1,96 @@
+.courseStatus,
+.selectors,
+.rungs,
+.branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+.courseStatus {
+  grid-template-columns: minmax(0, 1fr) 9rem;
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0;
+}
+.selectors select,
+.courseStatus select {
+  width: 100%;
+  min-width: 0;
+}
+#journey {
+  overflow-wrap: anywhere;
+}
+#journey .panel {
+  min-width: 0;
+}
+#journey .actions,
+.selectors,
+.summit,
+.tree,
+.branches {
+  margin: 1rem 0;
+}
+#journey .actions {
+  gap: 0.6rem;
+}
+#journey .actions button {
+  white-space: normal;
+}
+#journey .summit {
+  border-inline-start: 5px solid var(--mint);
+}
+#journey .rungs {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+}
+#journey .rungs section {
+  border-top: 3px solid var(--mint);
+}
+.tree {
+  text-align: center;
+}
+.tree .actions {
+  justify-content: center;
+}
+.tree .core {
+  max-width: 38rem;
+  margin: auto;
+  border: 2px solid var(--mint);
+}
+.tree section + section:before {
+  content: "";
+  display: block;
+  margin: -0.1rem auto 0.7rem;
+  height: 1.6rem;
+  width: 2px;
+  background: var(--mint);
+}
+.tree section + .core {
+  margin-top: 2.5rem;
+  position: relative;
+}
+.tree section + .core:before {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin: 0;
+  height: 2.5rem;
+}
+.node {
+  display: grid;
+  gap: 0.5rem;
+  white-space: normal;
+  padding: 1rem;
+}
+.node small {
+  color: var(--muted);
+}
+@media (max-width: 480px) {
+  .courseStatus {
+    grid-template-columns: 1fr;
+  }
+  .form fieldset {
+    min-width: 0;
+  }
+}

@@ -2,7 +2,7 @@ StepUp.renderPractice = (() => {
   const hub = StepUp.hub,
     analysis = StepUp.analysis;
   const { templates, levels, generate } = StepUp.practice;
-  const { stats, recommend, record, prerequisites } = StepUp.mastery;
+  const { stats, record, prerequisites } = StepUp.mastery;
   const { $, E } = StepUp.ui;
   const modes = {
     "Guided Practice": "Choose a strategy, then justify each move.",
@@ -39,12 +39,17 @@ StepUp.renderPractice = (() => {
   }
   function suggestionForFilters() {
     const list = pool();
-    return recommend(
+    const { p } = StepUp.semester;
+    const enrolled = list.filter((t) => p.courses.includes(t.course));
+    return StepUp.academic.plan(
+      p,
       topic && list.some((t) => t.id === topic)
         ? list.filter((t) => t.id === topic)
-        : list.length
-          ? list
-          : templates,
+        : enrolled.length
+          ? enrolled
+          : list.length
+            ? list
+            : templates,
     );
   }
   function dashboard() {
@@ -59,7 +64,7 @@ StepUp.renderPractice = (() => {
     const metric = (n, f) => (n ? percent(f) : "—");
     return `<h1>Practice</h1>
  <section class="launch"><div><div class="eyebrow">${list.length ? "Recommended next" : "Outside your filters"}</div>
- <h2>${E(label(suggestion))}</h2>
+ ${StepUp.ui.btn("Challenge ladder", "nav:pathway", "link")}<h2>${E(label(suggestion))}</h2>
  <p>${E(suggestion.course)} · ${E(reason)}</p></div>
  ${button(suggestedMode + " →", "suggest", suggestion.id, "primary")}
  </section>
@@ -346,7 +351,7 @@ StepUp.renderPractice = (() => {
    s.done
      ? `<div class="eyebrow">Practice complete</div><h2>${E(label(t))}</h2>
  ${exam ? "<p>" + exam.points + " of " + exam.total + " decisions correct on the first try without help.</p>" : ""}
- <p>${E(ex.rule)}</p>
+ ${t.skills ? `<p class="good">✓ Unit challenge complete · ${E(t.unit)}</p>${StepUp.ui.btn("Return to ladder", "ladder:" + t.course)}` : ""}<p>${E(ex.rule)}</p>
  <details><summary>Worked solution</summary>${ex.paths[s.route].map((v) => `<p>${E(v.q)} <strong>${E(display(v.options[0]))} ${E(v.unit)}</strong> · ${E(v.why)}</p>`).join("")}</details>
  <div class="actions">${button("Back to practice", "back", "", "primary")}${exam ? "" : button("New seed", "another")}</div>`
      : `<div class="eyebrow">${kind === "method" ? "Choose a strategy" : "Your move"}</div><h2 tabindex="-1" id="prompt">${E(question(s))}</h2>${analysis.navigation(s)}${control}
@@ -479,7 +484,7 @@ StepUp.renderPractice = (() => {
         );
       }
       if (p === "retry" || p === "suggest") {
-        const t = templates.find((x) => x.id === value);
+        const t = StepUp.training.find(value);
         open(
           t,
           StepUp.mastery.nextSeed(t.id),

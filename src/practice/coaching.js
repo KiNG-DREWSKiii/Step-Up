@@ -1,6 +1,38 @@
 StepUp.coaching = (() => {
   // Ask for a structural observation first. Keep worked arithmetic for feedback.
   const cues = {
+    "summit-dose": [
+      "How does the rate decay at late times?",
+      "Use a common finite cutoff before taking any limits. Which terms cancel?",
+    ],
+    "summit-ramp": [
+      "Does the equilibrium stay fixed as time passes?",
+      "Compare the actual temperature with the moving target. What initial condition does their difference satisfy?",
+    ],
+    "summit-mix": [
+      "What does the filter do to equal and opposite inputs?",
+      "Track the sum and difference of the two channels separately, then reconstruct the first channel.",
+    ],
+    "summit-filter": [
+      "Which frequency components survive a full-period average of the square?",
+      "Evaluate the gain separately at each frequency. Test the cross term for orthogonality.",
+    ],
+    "summit-charge": [
+      "Which branches still conduct after a long wait?",
+      "Separate the limiting voltage from the time constant. What resistance does the capacitor see with the source shorted?",
+    ],
+    "summit-field": [
+      "Which charge contributes to the radial field inside the sphere?",
+      "Distinguish enclosed charge from total charge. Check the sign of the potential change along an outward path.",
+    ],
+    "summit-cart": [
+      "When does the relevant conservation law change?",
+      "Separate the sticking collision from the flight. Which component of velocity is shared across the transition?",
+    ],
+    "summit-network": [
+      "Must the cheapest original route still win?",
+      "Compare each path with the coupon applied to its largest edge. Can you justify that choice?",
+    ],
     logparts: [
       "Which factor could simplify when differentiated?",
       "Compare the factor beside the logarithm with the derivative of its argument.",

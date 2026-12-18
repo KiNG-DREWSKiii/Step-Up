@@ -198,7 +198,7 @@ StepUp.academic = (() => {
       if (boss)
         return [
           boss,
-          "Connect the skills you demonstrated in a single application.",
+          "Combine several techniques in a single application.",
           "Independent Practice",
         ];
     }
@@ -222,7 +222,9 @@ StepUp.academic = (() => {
       unit,
       skill,
       ids: pool.map((t) => t.id),
-      level: initial(p, c, pool),
+      level:
+        p.passport.outcomes[JSON.stringify([c, skill || unit || c])]?.level ??
+        initial(p, c, pool),
       log: [],
       limit: Math.min(5, Math.max(3, pool.length)),
     };
@@ -260,7 +262,8 @@ StepUp.academic = (() => {
     const ex = generate(id, seed);
     const path = ex.paths[run.log.length % ex.paths.length];
     const setup =
-      run.log.at(-1)?.right === false &&
+      (run.log.at(-1)?.right === false ||
+        (!run.log.length && run.ids.length === 1)) &&
       rank(ex.template) > run.level &&
       path.length > 1;
     const index = setup ? 0 : path.length - 1;
@@ -289,7 +292,10 @@ StepUp.academic = (() => {
     run.log.push(item);
     p.passport.probes.push(item);
     run.current = null;
-    run.level = Math.max(0, Math.min(4, item.level + (right ? 1 : -1)));
+    run.level = Math.max(
+      0,
+      Math.min(4, (q.final ? item.level : run.level) + (right ? 1 : -1)),
+    );
     return status;
   }
   function summary(run) {
