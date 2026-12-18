@@ -57,3 +57,76 @@ test("graph edges retain justifications, reconverge and allow mid-route choices"
     }
   assert.ok(forks >= 30 * 25 && shared >= 12 * 25);
 });
+test("ratings use first independent submissions only, resume on reload and limit repeat skills", () => {
+  const R = app.ratings;
+  assert.equal(R.update(1000, 0, 1000, 1), 1032);
+  assert.equal(R.update(1000, 10, 1000, 0), 984);
+  assert.ok(R.uncertainty(20) < R.uncertainty(1));
+  assert.ok(R.update(1000, 0, 1500, 1) > R.update(1000, 0, 500, 1));
+  assert.equal(
+    new Set([900, 1060, 1160, 1260, 1360, 1510].map(R.division)).size,
+    6,
+  );
+  const store = new Map([["stepup-practice-v1", "legacy"]]);
+  const adapter = {
+    getItem: (k) => store.get(k),
+    setItem: (k, v) => store.set(k, v),
+  };
+  const r = R.create(adapter),
+    course = "Complex Analysis";
+  assert.equal(r.start(course, true), null);
+  let ex = r.start(course);
+  assert.equal(R.create(adapter).start(course).id, ex.id);
+  assert.equal(r.submit(ex, "not math").status, "unverified");
+  assert.equal(r.profile(course).n, 0);
+  r.seen(ex);
+  assert.equal(r.submit(ex, "0").status, "ineligible");
+  const keys = new Set();
+  while ((ex = r.start(course))) {
+    const input = ex.paths[0].at(-1).answer;
+    const event = r.submit(ex, input).event;
+    assert.ok(event.courseAfter > event.courseBefore);
+    assert.equal(r.submit(ex, input).status, "ineligible");
+    keys.add(ex.id + ex.seed);
+  }
+  assert.equal(keys.size, 6);
+  assert.equal(r.profile(course).n, 6);
+  assert.equal(r.profile(course, "residue").n, 3);
+  assert.equal(store.get("stepup-practice-v1"), "legacy");
+  assert.equal(
+    R.create(adapter).profile(course).rating,
+    r.profile(course).rating,
+  );
+});
+test("tactics, sequences, assessment levels and assignments use mapped skills", () => {
+  const { motifs, sequences } = app.training;
+  assert.equal(motifs.length, 14);
+  for (const t of motifs) {
+    assert.ok(t.cue && t.trap && t.identity);
+    assert.ok(new Set(t.items.map((x) => x.course)).size >= 2, t.name);
+  }
+  for (const seq of sequences)
+    assert.equal(new Set(seq.map((t) => t.course)).size, 1);
+  for (const t of templates)
+    assert.equal(
+      app.ratings.difficulty(generate(t.id, 0)),
+      app.ratings.difficulty(generate(t.id, 24)),
+    );
+  const c = app.classroom;
+  const params = {
+    course: "Calculus II",
+    unit: "Integration by parts",
+    min: 0,
+    max: 4,
+    skills: ["logparts"],
+    due: "2027-01-01",
+    code: "anon-123",
+  };
+  assert.equal(
+    c.assign(params).items[0].seed,
+    c.variant(params.code, "logparts", params.due),
+  );
+  assert.throws(() => c.assign({ ...params, max: 0 }));
+  assert.throws(() => c.assign({ ...params, due: "2027-02-31" }));
+  assert.throws(() => c.assign({ ...params, skills: ["cascade"] }));
+});
