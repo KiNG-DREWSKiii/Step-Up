@@ -68,3 +68,17 @@ test("every seed, path and accepted move agrees with reference values", () => {
     }
   }
 });
+test('first tries, repeats, assistance, delayed recall and remediation stay distinct',()=>{
+ const ex=generate('division',2),m=app.mastery
+ const attempt={index:1,kind:'typed',route:0,right:false,help:true,error:'test'}
+ m.record(ex,attempt,1);m.record(ex,attempt,2)
+ assert.equal(m.recommend()[0].id,'fractions')
+ m.record(ex,{...attempt,right:true,help:false},86400003)
+ const s=m.stats(ex.id,86400003)
+ assert.equal(s.accuracy,1/3)
+ assert.equal(s.hints,2)
+ assert.equal(s.repeats,1)
+ assert.equal(s.retention,1)
+ assert.equal(s.review,undefined)
+ assert.ok(m.stats(ex.id,86400003*10).score<s.score)
+})
