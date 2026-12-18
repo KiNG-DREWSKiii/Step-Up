@@ -208,10 +208,7 @@ StepUp.renderPractice = (() => {
       right = ex.methods.includes(v);
       if (right)
         s.route = ex.graph.nodes.start.edges.find((e) => e.label === v).route;
-      why =
-        s.route === 0
-          ? ex.rule
-          : "This route also works. " + ex.paths[s.route][0].why;
+      why = "Now check which quantities the chosen method needs.";
     } else if (kind === "error") {
       right = Number(v) === s.fault;
       answer = "Line " + (Number(v) + 1);
@@ -266,9 +263,7 @@ StepUp.renderPractice = (() => {
         : "Try again. " +
           (kind === "typed"
             ? "Check units, signs and parentheses. Enter only the value."
-            : kind === "method"
-              ? ex.rule
-              : why);
+            : StepUp.coaching.hint({ ...s, hint: 1 }));
     if (right) s.trail.push(question(s) + " " + answer + " · " + why);
     render();
   }
@@ -351,16 +346,16 @@ StepUp.renderPractice = (() => {
    s.done
      ? `<div class="eyebrow">Practice complete</div><h2>${E(label(t))}</h2>
  ${exam ? "<p>" + exam.points + " of " + exam.total + " decisions correct on the first try without help.</p>" : ""}
- ${t.skills ? `<p class="good">✓ Unit challenge complete · ${E(t.unit)}</p>${StepUp.ui.btn("Return to ladder", "ladder:" + t.course)}` : ""}<p>${E(ex.rule)}</p>
+ ${t.skills ? `<p class="good">✓ Unit challenge complete · ${E(t.unit)}</p>${StepUp.ui.btn("Return to ladder", "ladder:" + t.course)}` : ""}<h3>What to look for next time</h3><p>${E(StepUp.coaching.layers(ex)[2])}</p>
  <details><summary>Worked solution</summary>${ex.paths[s.route].map((v) => `<p>${E(v.q)} <strong>${E(display(v.options[0]))} ${E(v.unit)}</strong> · ${E(v.why)}</p>`).join("")}</details>
  <div class="actions">${button("Back to practice", "back", "", "primary")}${exam ? "" : button("New seed", "another")}</div>`
      : `<div class="eyebrow">${kind === "method" ? "Choose a strategy" : "Your move"}</div><h2 tabindex="-1" id="prompt">${E(question(s))}</h2>${analysis.navigation(s)}${control}
  <div role="status" class="${s.feedback ? "feedback " + (s.accepted ? "good" : "bad") : ""}">${E(s.feedback)}</div>
- ${s.hint ? "<p class=feedback><strong>Hint " + s.hint + " · </strong>" + E(hint) + "</p>" : ""}
- <div class="actions">${next}${assisted && !s.accepted && s.hint < 2 ? button("Hint " + (s.hint + 1), "hint") : ""}</div>
+ ${s.hint ? "<p class=feedback><strong>Hint " + s.hint + " · " + StepUp.coaching.names[s.hint - 1] + "</strong> " + E(hint) + "</p>" : ""}
+ <div class="actions">${next}${assisted && !s.accepted && s.hint < 4 ? button("Hint " + (s.hint + 1), "hint") : ""}</div>
  ${assisted && !s.accepted ? button("Technique toolkit", "tool") : ""}
  ${s.tool ? "<p><strong>" + E(t.topic) + "</strong> · " + E(ex.rule) + "</p>" : ""}`
- }</section></div>${s.done ? analysis.review(s) : ""}`;
+ }</section></div>${s.done ? analysis.review(s) : ""}${StepUp.report(ex.id, ex.seed, s.index, s.route)}`;
   }
   function render() {
     StepUp.semester.track(session);

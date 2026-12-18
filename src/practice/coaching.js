@@ -90,27 +90,161 @@ StepUp.coaching = (() => {
       "Check the powers of ten in kilohms and milliamps before calculating.",
     ],
   };
+  // These prompts describe the structure, never interpolate a keyed result.
+  const lessons = {
+    substitution: [
+      "Which expression appears inside the power? Compare its derivative with the factor outside.",
+      "A chain rule read backwards can replace both the inner expression and its differential.",
+      "Expanding is possible, but the number of terms grows with the exponent. A change of variable leaves a single power.",
+      "Set u equal to the base. Map both endpoints through u, then integrate the power in u. For exponent −1 use a logarithm instead.",
+    ],
+    parts: [
+      "Where could you find a second factor beside the logarithm?",
+      "A constant can be the factor you integrate while the logarithm is differentiated.",
+      "Differentiation turns a logarithm into a reciprocal. Multiplication by the new linear factor cancels that denominator on this positive interval.",
+      "Write u = ln x and dv = dx. Evaluate uv at both ends before subtracting the integral of v du. Keep the original multiplier.",
+    ],
+    fractions: [
+      "Which denominator factors vanish at different points?",
+      "Distinct linear factors suggest a sum of simple fractions.",
+      "Clearing the denominator creates a polynomial identity. Testing its roots isolates coefficients even though the original fraction is undefined there.",
+      "Check the degree first. Give each simple factor a constant numerator, clear denominators and solve one coefficient at a time.",
+    ],
+    harmonics: [
+      "Which frequencies make whole cycles in the stated interval?",
+      "Look for orthogonality when you average the product of different harmonics.",
+      "Over a common period positive and negative contributions from each nonconstant harmonic balance. A shorter interval may leave a residual.",
+      "Expand the square. Rewrite the mixed product using sum and difference frequencies, then average each squared term separately.",
+    ],
+    eigendirection: [
+      "Which component of the input vector is already fixed?",
+      "For an eigenvector a single scalar must scale both components.",
+      "A triangular matrix lets one row determine the scale before you solve the other. Computing a whole characteristic polynomial is optional.",
+      "Write Av = λv. Compare the bottom components first and substitute that scale into the top equation.",
+    ],
+    basis: [
+      "What stays the same if the two coordinates trade places?",
+      "Equal and opposite coordinate pairs give two useful directions.",
+      "The symmetric matrix scales these directions without mixing them. Repeated multiplication works too, but hides what happens at high powers.",
+      "Apply the matrix once to each direction. Decompose the input, raise each scale to the required power and recombine.",
+    ],
+    node: [
+      "Imagine a test voltage at the junction. Which branches carry current away?",
+      "A steady junction cannot keep accumulating charge.",
+      "Writing every branch with the same outward sign makes an incoming current negative. A divider shortcut needs the correct load.",
+      "Write each current as the node voltage minus its neighbor, divided by the branch resistance. Sum to zero and collect voltage terms.",
+    ],
+    flux: [
+      "What changes when you rotate around the line or slide along it?",
+      "An infinite uniform line has cylindrical symmetry.",
+      "On a coaxial cylinder the field is normal to the wall and tangent to the caps. A finite wire would lose that symmetry.",
+      "Choose a cylinder of convenient length. Equate radial field times wall area to enclosed charge divided by permittivity.",
+    ],
+    forcing: [
+      "Which part of this equation would remain if the input vanished?",
+      "A linear response can be split into a forced part and a free part.",
+      "The free solution lets you fit the initial condition without changing the forcing. A trial term that already solves the homogeneous equation needs adjustment.",
+      "Solve the homogeneous equation, find a particular solution, then apply the initial condition to their sum.",
+    ],
+    trajectory: [
+      "At the highest point, which quantity changes sign?",
+      "The direction of motion reverses while gravity keeps pulling downward.",
+      "Velocity passes through zero at the peak. Acceleration does not. With no drag you can also trade kinetic energy for potential energy.",
+      "Set the upward velocity v₀ − gt to zero and use that time in the height equation. Include the launch height.",
+    ],
+  };
+  const reasons = {
+    "summit-network":
+      "A discount changes routes unequally. Settling each vertex only once can discard a more useful arrival with a coupon left.",
+    "summit-dose":
+      "The two tails can cancel after decomposition. Taking limits separately could lead to an undefined difference of infinities.",
+    "summit-ramp":
+      "The target moves at constant speed. Subtracting it makes the forcing in the lag equation constant.",
+    "summit-field":
+      "Spherical symmetry fixes the direction of the field. Outside shells contribute to potential but exert no net field inside.",
+    "summit-cart":
+      "Sticking dissipates kinetic energy. Momentum across contact and energy during free flight apply on different intervals.",
+    "summit-mix":
+      "A symmetric exchange treats equal inputs and opposing inputs separately. Repeated multiplication is a useful check for a small power.",
+    "summit-filter":
+      "A linear time-invariant filter scales and shifts each sinusoid independently. Different harmonics remain orthogonal over a common period.",
+    "summit-charge":
+      "The shunt changes both the final voltage and the decay rate. Using the series resistor alone misses the discharge path.",
+    collision:
+      "Sticking removes relative motion and dissipates energy, but internal forces cancel in the total impulse balance.",
+    routing:
+      "Once the shortest tentative distance is reached, nonnegative remaining edges cannot improve it. Negative edges invalidate this argument.",
+    knapsack:
+      "Choosing the best value per unit weight can leave unusable space when you cannot split an item.",
+    cascade:
+      "Each simple pole contributes a decaying mode. Repeated poles would require extra powers of time.",
+    phase:
+      "The denominator rotates a complex quotient in the opposite direction. A plain arctangent can lose quadrant information.",
+  };
+  function layers(ex) {
+    const motif = StepUp.training.tags(ex.template)[0];
+    const pair = cues[ex.id];
+    return (
+      lessons[ex.id] || [
+        pair?.[0] ||
+          "Before calculating, name the quantity you need. Which given condition would change it if removed?",
+        pair?.[1] ||
+          motif?.cue ||
+          "Which given quantities belong to the same relationship?",
+        reasons[ex.id] || ex.rule,
+        "Try this starting move — " +
+          ex.methods[0] +
+          ". " +
+          (motif
+            ? "Watch for this trap — " + motif.trap
+            : "Check the conditions before simplifying."),
+      ]
+    );
+  }
+  const names = ["Observe", "Recognize", "Reason", "Execute"];
   function hint(s) {
-    const pair = cues[s.ex.id];
-    if (s.hint === 1) {
-      if (s.kind === "visual")
-        return "Predict the direction of change before moving the slider. Which part of the model should stay fixed?";
-      if (s.index < 0 || s.index === 0)
-        return (
-          pair?.[0] ||
-          "Name the target and the information you can use. Which operation preserves the stated conditions?"
-        );
-      return s.step.unit
-        ? "What combination of known quantities has units of " +
-            s.step.unit +
-            "? Check its sign and scale."
-        : "Read the last accepted move. Which term can you now eliminate or evaluate?";
-    }
-    if (s.index < 0)
+    const list = layers(s.ex);
+    if (s.kind === "visual")
+      return [
+        "Predict which feature should move as you change the parameter.",
+        "Compare the moving mark with the target, including its units.",
+        list[2],
+        "Try two neighboring positions. Which direction reduces the discrepancy?",
+      ][s.hint - 1];
+    if (s.index >= 0 && s.route > 0 && s.hint === 4)
       return (
-        pair?.[1] || "Recall " + s.ex.template.prerequisite + ". " + s.ex.rule
+        "On your chosen route, " +
+        s.ex.methods[s.route] +
+        ". " +
+        s.step.q +
+        " Write the defining relation before inserting values."
       );
-    return s.ex.rule;
+    if (s.index > 0 && s.step) {
+      if (s.hint === 1)
+        return (
+          "Look back at your last accepted line. " +
+          (s.step.unit
+            ? "Which combination gives " + s.step.unit + "?"
+            : "Which quantities are now known?")
+        );
+      if (s.hint === 4)
+        return (
+          s.ex.methods[s.route] +
+          " — " +
+          s.step.q +
+          " Substitute your previous result before rounding. " +
+          list[3]
+        );
+    }
+    return list[s.hint - 1];
+  }
+  function fixed(b, i, n) {
+    return [
+      "What are you solving for? Which information has already been used?",
+      "Look for the relationship behind this step — " + b.type,
+      "Why is this move allowed? Check the assumptions against the original question before simplifying.",
+      b.tip,
+    ][n - 1];
   }
   const sequences = {
     "Calculus II": ["logparts", "odd-sine", "improper"],
@@ -125,5 +259,5 @@ StepUp.coaching = (() => {
     const items = ids.map((id) => pool.find((t) => t.id === id));
     return items.every(Boolean) ? items : null;
   }
-  return { hint, paper };
+  return { hint, paper, names, fixed, layers };
 })();

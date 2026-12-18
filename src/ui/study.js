@@ -124,7 +124,15 @@
         check = forms[stage]?.[list?.length];
       root.innerHTML = `<section class="study panel form"><div class="eyebrow">Supervised pilot</div><h1>Learning check</h1>
 ${!r ? `<p>With your supervisor, complete two short assessments separated by training. Answer without help. Participation is optional. Responses and self-reports are saved with your progress and included in exports. No effect on ratings.</p><button id="consent">Begin pre-training check</button>` : stage === 2 ? results() : stage === 1 && !r.ready ? `<h2>Training interval</h2><p>Practice substitution, node voltages and collisions. Return here when your supervisor asks you to.</p>${["substitution", "node", "collision"].map((id) => btn(StepUp.training.find(id).topic, "lesson:" + id + ":8")).join("")}<button id="post">Begin post-training check</button>` : `<h2>${stage ? "After" : "Before"} training</h2><form id="check">${check ? `<p>${list.length + 1} / 3 · ${check.topic}</p><label>${E(check.problem)}<input name="answer" required maxlength="150" placeholder="Number or exact fraction"></label><label>Seen a problem with this structure before?<select required name="seen"><option value="">Choose…</option><option>Yes</option><option>No</option></select></label>` : `<label>How well could you explain these techniques?<select required name="rating"><option value="">Choose…</option><option value="1">1 · Unsure</option><option>2</option><option>3</option><option>4</option><option value="5">5 · Can teach them</option></select></label>`}<p role="status"></p><button class="primary">Record response</button></form>`}
-<h2>Practice evidence</h2><p>Up to 1,000 recent generated practice sessions, excluding exams. First attempts count once per decision. Unverified inputs are excluded.</p>${report()}<h2>Delayed recall</h2>${recall()}</section>`;
+<h2>Practice evidence</h2><p>Up to 1,000 recent generated practice sessions, excluding exams. First attempts count once per decision. Unverified inputs are excluded.</p>${report()}<details><summary>Applying a tactic to a different problem</summary><p>First recorded independent attempts on a new structure sharing a tactic with earlier practice. Unassisted completions / attempts</p>${StepUp.study
+        .transfer(p.sessions)
+        .map(
+          ([n, d], i) =>
+            `<p>${i ? "After hints" : "After practice without hints"} · ${d ? n + " / " + d : "No observations"}</p>`,
+        )
+        .join(
+          "",
+        )}<p>Recent sessions only. Prior exposure and difficulty may differ. This comparison cannot tell us whether hints caused improvement.</p></details><h2>Delayed recall</h2>${recall()}</section>`;
       if ($("#consent"))
         $("#consent").onclick = () => {
           p.study = { start: Date.now(), answers: [[], []], confidence: [] };

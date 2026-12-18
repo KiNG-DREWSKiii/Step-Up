@@ -243,7 +243,7 @@
         revealed = true;
         break;
       case "hint":
-        hint = Math.min(2, hint + 1);
+        hint = Math.min(4, hint + 1);
         break;
       case "answer": {
         let s = active.steps[idx],
@@ -256,7 +256,8 @@
           delete S.review[k];
           S.days[day()] = (S.days[day()] || 0) + 1;
         } else {
-          feedback = "Not quite. " + s.why + " Try another move.";
+          feedback =
+            "Not quite. Compare your move with the previous line or try a hint.";
           S.review[k] = true;
         }
         save();

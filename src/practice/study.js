@@ -127,5 +127,37 @@ StepUp.study = (() => {
       "Completed sessions": [rows.filter((r) => r.done).length, rows.length],
     };
   }
-  return { decks, round, forms, measures, followUps };
+  // First recorded encounter with a different structure sharing a tactic.
+  function transfer(rows) {
+    const seen = new Set(),
+      prior = new Map(),
+      groups = [
+        [0, 0],
+        [0, 0],
+      ];
+    for (const row of rows) {
+      const t = StepUp.training.find(row.id);
+      if (!t || !row.moves || row.mode === "Exam Mode") continue;
+      const tags = StepUp.training.tags(t);
+      const last = tags
+        .map((tag) => prior.get(tag.name))
+        .filter(Boolean)
+        .sort((a, b) => b.finishedAt - a.finishedAt)[0];
+      if (
+        !seen.has(row.id) &&
+        last &&
+        row.mode === "Independent Practice" &&
+        row.time >= last.finishedAt
+      ) {
+        const pair = groups[Number(last.hints > 0)];
+        pair[1]++;
+        if (row.done && row.unassisted) pair[0]++;
+      }
+      seen.add(row.id);
+      if (row.done && row.finishedAt)
+        for (const tag of tags) prior.set(tag.name, row);
+    }
+    return groups;
+  }
+  return { transfer, decks, round, forms, measures, followUps };
 })();
