@@ -39,14 +39,14 @@
     "Logarithm laws",
     "bounds",
     (a, b) => [
-      `Evaluate ∫₁^${a} ${b}x ln(x²) dx over real x.`,
+      `Evaluate ∫₁^${a} ${b}x ln(x²) dx. Show how the limits and differential change, or identify the boundary term. Check the sign of your result.`,
       "Replace ln(x²) by (ln x)²",
       "On the positive interval ln(x²)=2 ln x. The inner square also has derivative 2x.",
       ["Value of the logarithm at the lower endpoint?", 0, 1, "ln 1=0."],
       [
         "Set u=x², then integrate ln u by parts",
         [
-          "Upper u?",
+          "What is the transformed upper limit for u?",
           a * a,
           a,
           "Transform the upper endpoint as well as the differential.",
@@ -72,7 +72,7 @@
         "Original definite integral?",
         b * (a * a * Math.log(a) - (a * a - 1) / 2),
         b * a * a * Math.log(a),
-        "The boundary term is b·a² ln a. Subtract b times the integral of x.",
+        `The upper boundary contributes ${b}·${a}² ln(${a}). Subtract ${b} times the integral of x from 1 to ${a}. The original integrand is positive in the interior.`,
       ],
     ],
   );
@@ -85,7 +85,7 @@
     "Trigonometric identities",
     null,
     (a, b) => [
-      `Evaluate ∫₀^(π/2) ${b} sin³ x cos^${a} x dx.`,
+      `Evaluate ∫₀^(π/2) ${b} sin³ x cos^${a} x dx. Write a = ${a} for the cosine exponent.`,
       "Replace sin² by 1+cos²",
       "Keep one differential factor and rewrite the remaining square.",
       [
@@ -96,7 +96,12 @@
       ],
       [
         "Use u=cos x and reverse bounds",
-        ["Higher exponent in uᵃ−uⁿ?", a + 2, a + 1, "Multiply uᵃ by 1−u²."],
+        [
+          "After reversing the bounds, what is n in uᵃ − uⁿ?",
+          a + 2,
+          a + 1,
+          "Multiply uᵃ by 1−u².",
+        ],
       ],
       [
         "Use v=sin² x and integrate by parts",
@@ -130,7 +135,7 @@
     "Power tails",
     null,
     (a, b) => [
-      `Evaluate ∫₁^∞ ${b} ln(x)/x^${a} dx. Establish convergence before removing the cutoff.`,
+      `Evaluate ∫₁^∞ ${b} ln(x)/x^${a} dx. Here a = ${a} is the denominator exponent. Justify convergence before removing the cutoff.`,
       "Treat infinity as a finite endpoint",
       "For a>1 the logarithm grows more slowly than every positive power. Compare with x^(-(a+1)/2).",
       [
@@ -225,7 +230,7 @@
     "Initial conditions",
     null,
     (a, b) => [
-      `y″+${2 * a}y′+${a * a}y=0, y(0)=1, y′(0)=${b}. Find y(1).`,
+      `y″+${2 * a}y′+${a * a}y=0, y(0)=1, y′(0)=${b}. Find y(1). In the solution write the repeated root as −a and initial velocity as b.`,
       "Use two constant multiples of the same exponential as independent solutions",
       "The characteristic polynomial is a perfect square. One solution needs an extra factor t.",
       ["Repeated characteristic root?", -a, a, "Factor as (r+a)²."],
@@ -265,7 +270,7 @@
     "Integrating factors",
     null,
     (a, b) => [
-      `y′+${a}y=exp(−${b}t), y(0)=0. Evaluate y(1).`,
+      `y′+${a}y=exp(−${b}t), y(0)=0. Evaluate y(1). Denote the two rates by a = ${a} and b = ${b}. Check the initial condition and long-time limit.`,
       "Drop the complementary solution because the initial value is zero",
       "The rates differ, so a nonresonant particular solution exists.",
       [
@@ -302,7 +307,7 @@
         "Response?",
         (Math.exp(-a) - Math.exp(-b)) / (b - a),
         Math.exp(-a) / (b - a),
-        "Subtract the two decays before dividing by the rate gap.",
+        "Subtract the faster decay from the slower one and divide by the rate gap. The terms cancel at zero and both vanish at long times.",
       ],
     ],
   );
@@ -315,7 +320,7 @@
     "Laplace transforms",
     null,
     (a, b) => [
-      `A causal system at rest satisfies y″+${a + b}y′+${a * b}y=x. Find its impulse response at t=1.`,
+      `A causal system at rest satisfies y″+${a + b}y′+${a * b}y=x(t). For a unit impulse at t=0, find y(1). Label the pole locations −a and −b with a < b. Explain why y is continuous across the impulse and verify the jump in its derivative.`,
       "Cancel a pole solely because the initial state is zero",
       "The transfer function is the reciprocal of the characteristic polynomial. Both real poles must be negative for stability here.",
       [
@@ -353,7 +358,7 @@
         "Impulse response at one?",
         (Math.exp(-a) - Math.exp(-b)) / (b - a),
         (Math.exp(-a) + Math.exp(-b)) / (b - a),
-        "Both residues contribute. The difference gives zero response at the initial instant.",
+        "A jump in y would produce a derivative of the impulse. Integrating the equation across zero gives a unit jump in y′. The difference of the two decays divided by b−a satisfies both checks.",
       ],
     ],
   );
@@ -387,13 +392,13 @@
       [
         "Rationalize and recover the angle from Cartesian components",
         [
-          "Real part?",
+          "Real part of the complex gain at the input frequency?",
           (a * a) / (a * a + b * b),
           a / (a * a + b * b),
           "Multiply by a−jω.",
         ],
         [
-          "Imaginary part?",
+          "Imaginary part of that complex gain?",
           (-a * b) / (a * a + b * b),
           (a * b) / (a * a + b * b),
           "The conjugate flips the imaginary sign.",
@@ -506,7 +511,7 @@
     "Energy and momentum",
     "flight",
     (a, b) => [
-      `A ${a} kg cart at ${b} m/s sticks to a stationary 1 kg cart. The pair then compresses an initially relaxed horizontal spring of stiffness ${a + 1} N/m without friction. Find the maximum compression. Assume negligible external impulse during impact.`,
+      `A ${a} kg cart at ${b} m/s sticks to a stationary 1 kg cart. The pair then compresses an initially relaxed horizontal spring of stiffness ${a + 1} N/m without friction. Find the maximum compression. Assume negligible external impulse during impact. Justify each conservation law separately and check the units of the compression.`,
       "Conserve mechanical energy across the sticking impact",
       "Momentum survives the short collision. Mechanical energy is conserved only during the subsequent compression.",
       [

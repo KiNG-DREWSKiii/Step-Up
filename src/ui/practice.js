@@ -37,10 +37,15 @@ StepUp.renderPractice = (() => {
         (mode !== "Review" || stats(t.id).review),
     );
   }
+  function suggestionForFilters() {
+    const list = pool();
+    return recommend(list.length ? list : templates);
+  }
   function dashboard() {
     const list = pool();
     if (!list.some((t) => t.id === topic)) topic = "";
-    const [suggestion, reason, suggestedMode = "Guided Practice"] = recommend();
+    const [suggestion, reason, suggestedMode = "Guided Practice"] =
+      suggestionForFilters();
     const rows = templates
       .filter((t) => stats(t.id).n)
       .sort((a, b) => stats(b.id).last - stats(a.id).last);
@@ -70,6 +75,7 @@ StepUp.renderPractice = (() => {
          String(seed),
        )
  }
+ ${mode === "Exam Mode" && !topic && StepUp.coaching.paper(course, list) ? "<p>Three linked questions. Write your justification on paper before entering each result. Only the submitted decisions are checked.</p>" : ""}
  ${list.length ? button(mode === "Review" ? "Retry missed move" : "Start practice", "begin", "", "primary") : '<p role="status">No matches. Try all courses and levels or a different mode.</p>'}
  </section>
  <aside><section class="panel"><div class="eyebrow">Recommended next</div>
@@ -295,10 +301,7 @@ StepUp.renderPractice = (() => {
       t = ex.template;
     const assisted = !exam || exam.round === 0;
     const visual = kind === "visual" ? StepUp.challenge(ex, s.visual) : null;
-    const hint =
-      s.hint === 1
-        ? "Recall " + t.prerequisite + ". " + ex.rule
-        : visual?.why || step?.why || ex.paths[s.route][0].why;
+    const hint = s.hint ? StepUp.coaching.hint(s) : "";
     const total =
       [
         "Find the Error",
@@ -342,7 +345,7 @@ StepUp.renderPractice = (() => {
  <div class="actions">${button("Back to practice", "back", "", "primary")}${exam ? "" : button("New seed", "another")}</div>`
      : `<div class="eyebrow">${kind === "method" ? "Choose a strategy" : "Your move"}</div><h2 tabindex="-1" id="prompt">${E(question(s))}</h2>${analysis.navigation(s)}${control}
  <div role="status" class="${s.feedback ? "feedback " + (s.accepted ? "good" : "bad") : ""}">${E(s.feedback)}</div>
- ${s.hint ? "<p>" + E(hint) + "</p>" : ""}
+ ${s.hint ? "<p class=feedback><strong>Hint " + s.hint + " · </strong>" + E(hint) + "</p>" : ""}
  <div class="actions">${next}${assisted && !s.accepted && s.hint < 2 ? button("Hint " + (s.hint + 1), "hint") : ""}</div>
  ${assisted && !s.accepted ? button("Technique toolkit", "tool") : ""}
  ${s.tool ? "<p><strong>" + E(t.topic) + "</strong> · " + E(ex.rule) + "</p>" : ""}`
@@ -455,9 +458,11 @@ StepUp.renderPractice = (() => {
             ? list.findIndex((t) => t.id === topic)
             : (seed * 17 + list.reduce((n, t) => n + stats(t.id).n, 0)) %
               list.length;
-        const items = [0, 1, 2].map(
-          (k) => list[topic ? i : (i + k) % list.length],
-        );
+        const items =
+          (mode === "Exam Mode" &&
+            !topic &&
+            StepUp.coaching.paper(course, list)) ||
+          [0, 1, 2].map((k) => list[topic ? i : (i + k) % list.length]);
         open(
           items[0],
           seed,
@@ -474,8 +479,8 @@ StepUp.renderPractice = (() => {
           stats(t.id).n % 25,
           p === "retry"
             ? "Review"
-            : recommend()[0] === t
-              ? recommend()[2] || "Guided Practice"
+            : suggestionForFilters()[0] === t
+              ? suggestionForFilters()[2] || "Guided Practice"
               : "Guided Practice",
         );
       }

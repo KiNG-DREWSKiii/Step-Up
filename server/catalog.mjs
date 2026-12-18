@@ -14,6 +14,7 @@ for (const name of [
   "practice/mastery",
   "practice/tactics",
   "practice/study",
+  "practice/coaching",
   "practice/ratings",
   "practice/classroom",
   "visualizations/challenges",
