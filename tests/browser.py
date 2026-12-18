@@ -2,6 +2,7 @@
 import os
 import threading
 from pathlib import Path
+from practice.pilot_browser import pilot, touch
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
@@ -110,6 +111,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
     page.locator('[data-p=tool]').click()
     assert "Double-pole residues" in page.locator("#studio").inner_text()
     fits()
+    pilot(page, click, fits)
+    touch(browser, page.url)
     assert not errors, errors
     print(result)
     browser.close()

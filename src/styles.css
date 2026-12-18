@@ -410,3 +410,95 @@ svg {
     padding: 16px;
   }
 }
+.practice-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 24px;
+}
+.practice-nav button {
+  background: transparent;
+  color: var(--muted);
+}
+.practice-nav .selected {
+  color: var(--mint);
+  background: #223a36;
+  border-color: #38735f;
+}
+.skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+.skill-row h3 {
+  margin-top: 5px;
+}
+#studio button,
+nav button {
+  min-height: 44px;
+}
+#studio .check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0;
+  font-weight: 400;
+}
+#studio .check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--mint);
+  margin: 0;
+}
+#studio fieldset {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+}
+#studio legend {
+  color: var(--mint);
+}
+#studio summary {
+  min-height: 44px;
+}
+#studio .analysis {
+  margin-top: 20px;
+}
+.replay {
+  padding: 18px;
+  background: var(--bg);
+  border-radius: 12px;
+  margin: 16px 0;
+  scroll-margin-top: 100px;
+}
+#studio .actions {
+  flex-wrap: wrap;
+}
+#studio .analysis h3 {
+  margin-top: 20px;
+}
+#studio .choice:disabled {
+  opacity: 1;
+  color: var(--muted);
+}
+#studio button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#studio svg {
+  max-height: 340px;
+}
+@media (max-width: 700px) {
+  .practice-nav button {
+    flex: 1 1 27%;
+    padding: 8px;
+  }
+  nav button {
+    font-size: 14px;
+  }
+}

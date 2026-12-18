@@ -1,4 +1,6 @@
 StepUp.renderPractice = (() => {
+  const hub = StepUp.hub,
+    analysis = StepUp.analysis;
   const { templates, levels, generate } = StepUp.practice;
   const { stats, recommend, record, prerequisites } = StepUp.mastery;
   const { $, E } = StepUp.ui;
@@ -97,8 +99,9 @@ StepUp.renderPractice = (() => {
      .join("") || "<p>Complete a decision to start tracking your skills.</p>"
  }`;
   }
-  function open(t, n, format, exam = null) {
-    const review = format === "Review" ? stats(t.id).review : null;
+  function open(t, n, format, exam = null, assignment = null, retry = null) {
+    const review =
+      retry?.move ?? (format === "Review" ? stats(t.id).review : null);
     const ex = generate(t.id, review ? review.seed : n);
     const route = review?.route ?? 0;
     let index = review?.index ?? -1;
@@ -115,7 +118,11 @@ StepUp.renderPractice = (() => {
       for (const step of ex.paths[route].slice(0, index))
         trail.push(step.q + " " + step.options[0] + " " + step.unit);
     }
+    StepUp.ratings.local.seen(ex);
     session = {
+      assignment,
+      retry,
+      log: exam?.log ?? [],
       ex,
       format,
       exam,
@@ -134,7 +141,9 @@ StepUp.renderPractice = (() => {
   function reset() {
     const s = session,
       { ex, index, route, kind } = s;
-    s.step = ex.paths[route][index];
+    const graph = ex.graph;
+    const node = graph.nodes[graph.states[route][index]];
+    s.step = node?.edges.find((e) => e.route === route)?.step;
     s.tried = false;
     s.accepted = false;
     s.hint = 0;
@@ -176,7 +185,8 @@ StepUp.renderPractice = (() => {
       answer = v;
     if (kind === "method") {
       right = ex.methods.includes(v);
-      if (right) s.route = ex.methods.indexOf(v);
+      if (right)
+        s.route = ex.graph.nodes.start.edges.find((e) => e.label === v).route;
       why =
         s.route === 0
           ? ex.rule
@@ -193,6 +203,13 @@ StepUp.renderPractice = (() => {
     } else {
       const result = StepUp.answers.grade(v, step);
       if (result === "unverified") {
+        analysis.log(
+          s,
+          v,
+          "unverified",
+          question(s),
+          "Check the expression and domain.",
+        );
         s.input = v;
         s.feedback =
           "Unable to verify this expression. No attempt counted. Check the domain and parentheses, or enter a numerical value.";
@@ -203,7 +220,8 @@ StepUp.renderPractice = (() => {
       why = step.why;
       answer = v + " " + step.unit;
     }
-    if (!s.tried) {
+    analysis.log(s, answer, right ? "correct" : "incorrect", question(s), why);
+    if (!s.tried && !s.retry) {
       record(ex, {
         kind,
         index: s.index,
@@ -243,15 +261,26 @@ StepUp.renderPractice = (() => {
         "Technique Selection",
         "Visual Challenges",
       ].includes(s.format) ||
-      s.index + 1 >= s.ex.paths[s.route].length
+      s.retry ||
+      (s.index >= 0 &&
+        s.ex.graph.nodes[s.ex.graph.states[s.route][s.index]].edges.find(
+          (e) => e.route === s.route,
+        ).to === "goal")
     ) {
       if (s.exam && s.exam.round < 2) {
         const e = s.exam;
         e.round++;
         open(e.items[e.round], (e.seed + e.round) % 25, s.format, e);
-      } else s.done = true;
+      } else {
+        s.done = true;
+        if (s.assignment) StepUp.classroom.finish(s.assignment, s.log);
+      }
     } else {
-      s.index++;
+      const g = s.ex.graph;
+      const from = s.index < 0 ? "start" : g.states[s.route][s.index];
+      const edge = g.nodes[from].edges.find((e) => e.route === s.route);
+      s.index = g.states[s.route].indexOf(edge.to);
+      if (s.index < 0) throw Error("Unknown transition");
       s.kind = s.format === "Guided Practice" ? "choice" : "typed";
       reset();
     }
@@ -272,7 +301,9 @@ StepUp.renderPractice = (() => {
         "Visual Challenges",
         "Technique Selection",
         "Review",
-      ].includes(format) || exam?.round === 2
+      ].includes(format) ||
+      s.retry ||
+      exam?.round === 2
         ? 1
         : 1 + ex.paths[s.route].length;
     const current = total === 1 ? 1 : s.index + 2;
@@ -305,18 +336,20 @@ StepUp.renderPractice = (() => {
  <p>${E(ex.rule)}</p>
  <details><summary>Worked solution</summary>${ex.paths[s.route].map((v) => `<p>${E(v.q)} <strong>${E(display(v.options[0]))} ${E(v.unit)}</strong> · ${E(v.why)}</p>`).join("")}</details>
  <div class="actions">${button("Back to practice", "back", "", "primary")}${exam ? "" : button("New seed", "another")}</div>`
-     : `<div class="eyebrow">${kind === "method" ? "Choose a strategy" : "Your move"}</div><h2 tabindex="-1" id="prompt">${E(question(s))}</h2>${control}
+     : `<div class="eyebrow">${kind === "method" ? "Choose a strategy" : "Your move"}</div><h2 tabindex="-1" id="prompt">${E(question(s))}</h2>${analysis.navigation(s)}${control}
  <div role="status" class="${s.feedback ? "feedback " + (s.accepted ? "good" : "bad") : ""}">${E(s.feedback)}</div>
  ${s.hint ? "<p>" + E(hint) + "</p>" : ""}
  <div class="actions">${next}${assisted && !s.accepted && s.hint < 2 ? button("Hint " + (s.hint + 1), "hint") : ""}</div>
  ${assisted && !s.accepted ? button("Technique toolkit", "tool") : ""}
  ${s.tool ? "<p><strong>" + E(t.topic) + "</strong> · " + E(ex.rule) + "</p>" : ""}`
- }</section></div>`;
+ }</section></div>${s.done ? analysis.review(s) : ""}`;
   }
   function render() {
     const root = $("#app");
     root.innerHTML =
-      '<div id="studio">' + (session ? lesson() : dashboard()) + "</div>";
+      '<div id="studio">' +
+      (session ? lesson() : hub.render(dashboard)) +
+      "</div>";
     const el = $("#studio");
     el.oninput = (e) => {
       if (e.target.id === "probe") {
@@ -324,11 +357,19 @@ StepUp.renderPractice = (() => {
         const v = StepUp.challenge(session.ex, session.visual);
         $("#challenge").innerHTML = v.art;
         $("#studio output").textContent = v.read;
-      } else if (e.target.name === "answer") session.input = e.target.value;
+      } else if (session && e.target.name === "answer")
+        session.input = e.target.value;
     };
     el.onchange = (e) => {
       const key = e.target.dataset.filter,
         v = e.target.value;
+      if (e.target.dataset.hub) {
+        const name = e.target.dataset.hub;
+        hub.change(name, v);
+        render();
+        $('[data-hub="' + name + '"]').focus();
+        return;
+      }
       if (!key) return;
       if (key === "mode") {
         mode = v;
@@ -349,6 +390,11 @@ StepUp.renderPractice = (() => {
     };
     el.onsubmit = (e) => {
       e.preventDefault();
+      if (e.target.id !== "response") {
+        hub.submit(e.target);
+        render();
+        return;
+      }
       attempt(e.target.elements.answer.value.trim());
       focusMove();
     };
@@ -356,7 +402,45 @@ StepUp.renderPractice = (() => {
       const target = e.target.closest("[data-p]");
       if (!target) return;
       const { p, value } = target.dataset;
-      if (p === "back") session = null;
+      if (p === "switch") {
+        const s = session,
+          g = s.ex.graph,
+          from = g.states[s.route][s.index];
+        const edge = g.nodes[from].edges.find((e) => e.route === Number(value));
+        if (!edge || s.accepted) return;
+        s.route = edge.route;
+        analysis.log(
+          s,
+          s.ex.methods[edge.route],
+          "route change",
+          question(s),
+          "Both routes preserve this result.",
+        );
+        s.index = g.states[s.route].indexOf(from);
+      }
+      if (p === "frame") {
+        session.frame = Number(value);
+        render();
+        $(".replay").scrollIntoView({ block: "center" });
+        return;
+      }
+      if (p === "drill") {
+        const move = session.log[Number(value)];
+        open(StepUp.training.find(move.id), move.seed, "Review", null, null, {
+          parent: session,
+          move,
+        });
+      }
+      if (p === "return") session = session.retry.parent;
+      if (p === "follow")
+        open(
+          StepUp.training.find(value),
+          (session.ex.seed + 1) % 25,
+          "Independent Practice",
+        );
+      if (!session)
+        hub.handle(p, value, (t, n, f, item) => open(t, n, f, null, item));
+      if (p === "back") session = session.retry?.parent ?? null;
       if (p === "begin") {
         const list = pool(),
           i = topic
@@ -371,7 +455,7 @@ StepUp.renderPractice = (() => {
           seed,
           mode,
           mode === "Exam Mode"
-            ? { items, seed, round: 0, total: 0, points: 0 }
+            ? { items, seed, round: 0, total: 0, points: 0, log: [] }
             : null,
         );
       }
@@ -426,6 +510,7 @@ StepUp.renderPractice = (() => {
     else window.scrollTo(0, 0);
   }
   return (skill) => {
+    hub.home();
     if (skill) {
       mode = "Guided Practice";
       topic = skill;

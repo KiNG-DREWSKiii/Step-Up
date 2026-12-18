@@ -31,7 +31,7 @@ StepUp.renderLibrary = function ({
   const app = $("#app");
   if (view === "practice") return StepUp.renderPractice();
   if (view === "progress") {
-    app.innerHTML = `<div class="eyebrow">Your progress</div><h1>Every move counts.</h1><div class="stats"><div class="panel"><b>${Object.keys(S.done).length * 10}</b>XP</div><div class="panel"><b>${B.filter(completed).length}</b>Problems</div><div class="panel"><b>${Object.keys(S.review).length}</b>To review</div></div><h2>Today's goal</h2><div class="panel"><div class="progress"><i style="width:${Math.min(100, (S.days[day()] || 0) * 20)}%"></i></div><p>${S.days[day()] || 0} / 5 moves</p></div><h2>Course mastery</h2>${Object.keys(
+    app.innerHTML = `<div class="eyebrow">Your progress</div><h1>Every move counts.</h1><div class="stats"><div class="panel"><b>${Object.keys(S.done).length * 10}</b>XP</div><div class="panel"><b>${B.filter(completed).length}</b>Problems</div><div class="panel"><b>${Object.keys(S.review).length}</b>To review</div></div><h2>Today's goal</h2><div class="panel"><div class="progress"><i style="width:${Math.min(100, (S.days[day()] || 0) * 20)}%"></i></div><p>${S.days[day()] || 0} / 5 moves</p></div><h2>Library completion</h2>${Object.keys(
       C,
     )
       .filter((c) => count(c))
