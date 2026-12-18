@@ -105,6 +105,7 @@
     active = B.find((b) => b.id === id);
     idx = i;
     reviewOnly = r;
+    if(r) think=false;
     modelT =
       active.model === "iteration" ? 0.75 : active.model === "loss" ? 0.2 : 0.5;
     initStep();

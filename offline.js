@@ -33,7 +33,7 @@ self.addEventListener("activate", (event) =>
   ),
 );
 self.addEventListener("fetch", (event) => {
-  const { url, method } = event.request;
+  const { method } = event.request; const url=event.request.url.split("#")[0];
   if (method !== "GET" || !(url === root || url.startsWith(root + "src/")))
     return;
   event.respondWith(
@@ -41,7 +41,7 @@ self.addEventListener("fetch", (event) => {
       .open(name)
       .then(
         async (cache) =>
-          (await cache.match(event.request)) || fetch(event.request),
+          (await cache.match(url)) || fetch(event.request),
       ),
   );
 });

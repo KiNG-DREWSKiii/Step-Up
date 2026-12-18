@@ -175,6 +175,7 @@ StepUp.backup = (() => {
     } catch {
       throw Error("Could not save. Check storage space and reload.");
     }
+    history.replaceState(null,"",location.pathname+location.search);
     location.reload();
   }
   function mount(root) {
