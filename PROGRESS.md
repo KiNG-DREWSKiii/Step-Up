@@ -188,3 +188,12 @@ Branched from the Phase 7 work at 5cadbb9 with the subsequent deployment checks 
 - Kept daily puzzles, Rush, practice milestones and rated stretch challenges. Added a course rating record and capstone completion and clean-solution goals. No new runtime services or dependencies.
 
 The review build copies existing guest learning keys on first visit and keeps subsequent writes in a separate browser namespace. It does not migrate classroom assignments or synchronize back to Phase 7. Test guest flows on the same browser and origin to check migration. No changes to main are needed for review.
+
+## Phase 9 · Teaching and verification
+
+Built from 5442271. [Review Phase 9 as a guest](https://king-drewskiii.github.io/Step-Up/phase-9/). The root release and Phase 8 stay separate.
+
+- Replaced two-step generated and fixed hints with four stages. Removed worked answers from retry feedback. Added issue report downloads and a version gate for 127 structures. The question-only audit identified a nondecaying eigenmode. See [VERIFY](VERIFY.md#phase-9).
+- Added four opt-in demonstrations with text descriptions and reduced-motion controls. Kept the same navigation and practice entry points. Disclosure panels keep playback, reporting and recovery out of the main solving sequence. The expanded layout audit caught an overflowing file picker on mobile and tablet.
+- Guest progress gains an IndexedDB mirror, local recovery, JSON import and offline static practice. Added optional cloud setup, a migration and access-control tests. No real provider credentials or student data are required or deployed.
+- Kept ratings, goals, XP and optional streaks unchanged. Rush remains a separate recognition activity. Practice history now distinguishes first attempts on a different structure sharing a tactic after prior work with or without hints. This is exploratory evidence. There are no student learning or motivational outcomes yet.

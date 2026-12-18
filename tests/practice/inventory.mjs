@@ -87,3 +87,6 @@ console.log("\n## Phase 8 unranked capstones\n");
 console.log("The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 127 structures and 3,175 seeded prompts. Checks sample the original bank.\n");
 console.log("| Course | Unit | Challenge | Skill IDs | ID |\n| --- | --- | --- | --- | --- |");
 for (const t of app.capstones)console.log("| "+[t.course,t.unit,t.topic,t.skills.join(", "),t.id].join(" | ")+" |");
+
+console.log("\n## Phase 9 review coverage\n");
+console.log("No problems added. The [version ledger](verification.json) covers all 127 generated structures. All 25 variants per structure have reference checks. Separate question-only solvers cover substitution, forcing, eigendirection, harmonics, node, flux, collision, routing and all eight capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).");

@@ -1,5 +1,7 @@
 # Step Up
 
+[Phase 9 guest preview](https://king-drewskiii.github.io/Step-Up/phase-9/) · [Verification ledger](verification.json) · [Optional sync setup](supabase/README.md)
+
 [Phase 7 release decision](RELEASE.md) · [Product and mathematical audit](AUDIT.md) · [Student guide](pilot/session.html) · [Synthetic staging](DEPLOYMENT.md#phase-7-synthetic-staging)
 
 Practice undergraduate STEM by choosing and justifying one move at a time. Each accepted move joins a solution trail. Missed moves go into a review queue with the earlier reasoning intact.

@@ -156,3 +156,7 @@ The original totals above exclude the following eight structures. Each has 25 se
 | Electromagnetics | Electrostatics | Potential inside a graded sphere | flux, sphere, primitive | summit-field |
 | Physics I: Mechanics | Momentum | Impact at a cliff edge | collision, trajectory, impact | summit-cart |
 | Algorithms | Graph algorithms | Routing with a one-use discount | routing, knapsack, greedy | summit-network |
+
+## Phase 9 review coverage
+
+No problems added. The [version ledger](verification.json) covers all 127 generated structures. All 25 variants per structure have reference checks. Separate question-only solvers cover substitution, forcing, eigendirection, harmonics, node, flux, collision, routing and all eight capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).
