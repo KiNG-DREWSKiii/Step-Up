@@ -68,17 +68,57 @@ test("every seed, path and accepted move agrees with reference values", () => {
     }
   }
 });
-test('first tries, repeats, assistance, delayed recall and remediation stay distinct',()=>{
- const ex=generate('division',2),m=app.mastery
- const attempt={index:1,kind:'typed',route:0,right:false,help:true,error:'test'}
- m.record(ex,attempt,1);m.record(ex,attempt,2)
- assert.equal(m.recommend()[0].id,'fractions')
- m.record(ex,{...attempt,right:true,help:false},86400003)
- const s=m.stats(ex.id,86400003)
- assert.equal(s.accuracy,1/3)
- assert.equal(s.hints,2)
- assert.equal(s.repeats,1)
- assert.equal(s.retention,1)
- assert.equal(s.review,undefined)
- assert.ok(m.stats(ex.id,86400003*10).score<s.score)
-})
+test("first tries, repeats, assistance, delayed recall and remediation stay distinct", () => {
+  const ex = generate("division", 2),
+    m = app.mastery;
+  const attempt = {
+    index: 1,
+    kind: "typed",
+    route: 0,
+    right: false,
+    help: true,
+    error: "test",
+  };
+  m.record(ex, attempt, 1);
+  m.record(ex, attempt, 2);
+  assert.equal(m.recommend()[0].id, "fractions");
+  m.record(ex, { ...attempt, right: true, help: false }, 86400003);
+  const s = m.stats(ex.id, 86400003);
+  assert.equal(s.accuracy, 1 / 3);
+  assert.equal(s.hints, 2);
+  assert.equal(s.repeats, 1);
+  assert.equal(s.retention, 1);
+  assert.equal(s.review, undefined);
+  assert.ok(m.stats(ex.id, 86400003 * 10).score < s.score);
+});
+test("every model has a reachable target and finite geometry at every slider position", () => {
+  const targets = {
+    riemann: (a, b) => b - 1,
+    taylor: () => 2,
+    field: (a, b) => 6 + b,
+    eigen: (a, b) => Math.round(10 / (b - a)),
+    pole: (a) => 6 - a,
+    distribution: () => 1,
+    circuit: (a) => a,
+    overlap: (a, b) => b + 1,
+    fourier: (a, b) => b,
+    bode: (a) => a - 1,
+    electric: (a) => a - 1,
+    descent: (a) => Math.round(12 - 12 / (a + 1)),
+    quantum: () => 2,
+  };
+  for (const t of templates.filter((t) => t.model))
+    for (let seed = 0; seed < 25; seed++) {
+      const ex = generate(t.id, seed),
+        m = app.challenge(ex, 0);
+      assert.equal(m.target, targets[t.model](ex.a, ex.b));
+      assert.ok(m.target >= 0 && m.target <= m.max);
+      for (let k = 0; k <= m.max; k++) {
+        const { art, read } = app.challenge(ex, k);
+        assert.ok(
+          art && read && !/NaN|Infinity|undefined/.test(art + read),
+          t.id,
+        );
+      }
+    }
+});

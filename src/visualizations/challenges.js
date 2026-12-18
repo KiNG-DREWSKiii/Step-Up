@@ -1,0 +1,214 @@
+// Each slider samples a parameter of the current exercise. All geometry is
+// mapped from data coordinates to a common 320 × 156 plotting window.
+StepUp.challenge = ({ template, a, b }, k) => {
+  const mint = "#70e0bd",
+    blue = "#78a9ff",
+    gold = "#ffd083";
+  const X = (x) => 20 + 280 * x,
+    Y = (y) => 140 - 120 * y;
+  const line = (x, y, u, v, c = mint) =>
+    `<line x1="${X(x)}" y1="${Y(y)}" x2="${X(u)}" y2="${Y(v)}" stroke="${c}" stroke-width="2"/>`;
+  const dot = (x, y) =>
+    `<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="${gold}"/>`;
+  const curve = (f, c = mint, n = 100) =>
+    `<polyline points="${Array.from({ length: n + 1 }, (_, i) => X(i / n) + "," + Y(f(i / n))).join(" ")}" stroke="${c}" stroke-width="2.3" fill="none"/>`;
+  const axes = line(0, 0, 1, 0, "#526478") + line(0, 0, 0, 1, "#526478");
+  let art = axes,
+    q,
+    read,
+    target,
+    why,
+    max = 12;
+  const series = (n) => Array.from({ length: n }, (_, i) => i);
+  switch (template.model) {
+    case "riemann": {
+      const n = k + 1;
+      art +=
+        series(n)
+          .map(
+            (i) =>
+              `<rect x="${X(i / n)}" y="${Y((i + 1) / n)}" width="${280 / n}" height="${(120 * (i + 1)) / n}" stroke="${blue}" fill="#78a9ff33"/>`,
+          )
+          .join("") + line(0, 0, 1, 1);
+      q = "Set the right rectangles to the requested width.";
+      target = b - 1;
+      read = n + " rectangles · area ≈ " + ((a * (n + 1)) / (2 * n)).toFixed(4);
+      why =
+        "Divide the unit interval into equal pieces. Compare the excess above the line.";
+      break;
+    }
+    case "taylor": {
+      const f = (x) => Math.exp((a * x) / b) / 3;
+      const g = (x) =>
+        series(k + 1).reduce(
+          (s, i) =>
+            s + ((a * x) / b) ** i / series(i).reduce((p, j) => p * (j + 1), 1),
+          0,
+        ) / 3;
+      art += curve(f, blue) + curve(g) + dot(1, g(1));
+      q =
+        "Match the requested polynomial degree to the blue exponential on [0,1/" +
+        b +
+        "].";
+      target = 2;
+      max = 5;
+      read =
+        "Degree " + k + " · endpoint gap " + (3 * (f(1) - g(1))).toPrecision(3);
+      why = "Degree counts the highest power, starting with a constant.";
+      break;
+    }
+    case "field": {
+      const d = k - 6;
+      for (const i of [-2, -1, 0, 1, 2])
+        for (const j of [-2, -1, 0, 1, 2]) {
+          const x = 0.5 + i * 0.16,
+            y = 0.5 + j * 0.16,
+            u = x + (a * i + j) / 200,
+            v = y + (i - d * j) / 100;
+          art += line(x, y, u, v, blue) + dot(u, v);
+        }
+      q = "Match the vertical coefficient in Fᵧ=x−k y to the field above.";
+      max = 18;
+      target = b + 6;
+      read = "k = " + d + " · divergence " + (a - d);
+      why =
+        "Gold marks the displaced ends. Vertical compression competes with horizontal expansion.";
+      break;
+    }
+    case "eigen": {
+      const x = k / 10,
+        scale = 1.4;
+      art +=
+        line(0, 0, x / scale, 1, blue) +
+        line(0, 0, (a * x + 1) / (b * scale), 1) +
+        dot((a * x + 1) / (b * scale), 1);
+      q =
+        "Align the blue input and mint image, each normalized to height one. Choose the closest tenth, rounding ties upward.";
+      target = Math.round(10 / (b - a));
+      read =
+        "x = " +
+        x.toFixed(1) +
+        " · normalized image x = " +
+        ((a * x + 1) / b).toFixed(3);
+      why = "The horizontal gap vanishes when ax+1=bx.";
+      break;
+    }
+    case "pole":
+      art =
+        line(0, 0.5, 1, 0.5, blue) +
+        line(0.5, 0, 0.5, 1, blue) +
+        dot(k / 12, 0.5);
+      q = "Place the pole on the real axis.";
+      target = 6 - a;
+      read = "Re s = " + (k - 6) + " · Im s = 0";
+      why =
+        "Decay gives a negative real pole. The transform converges to its right.";
+      break;
+    case "distribution": {
+      let p = (1 - 1 / b) ** a;
+      for (let i = 0; i <= a; i++) {
+        const x = (i + 0.5) / (a + 1);
+        art += line(x, 0, x, p, i === k ? gold : blue) + dot(x, p);
+        if (i === k) read = "Count " + k + " · probability " + p.toPrecision(4);
+        p *= (a - i) / ((i + 1) * (b - 1));
+      }
+      max = a;
+      q = "Select the count whose probability the question asks for.";
+      target = 1;
+      why =
+        "The bars represent exact counts from zero through the number of trials.";
+      break;
+    }
+    case "circuit": {
+      const f = (x) => Math.exp((-12 * x) / a);
+      art +=
+        curve(f) +
+        line(0, 1 / Math.E, 1, 1 / Math.E, blue) +
+        dot(k / 12, f(k / 12));
+      q = "Move the voltage to 1/e of its initial value.";
+      target = a;
+      read = "t = " + k + " ms · " + (b * f(k / 12)).toFixed(3) + " V";
+      why = "One time constant reduces the original voltage by a factor of e.";
+      break;
+    }
+    case "overlap": {
+      max = a + b;
+      const x = (u) => (u + b) / (a + 2 * b);
+      art +=
+        line(x(0), 0.7, x(a), 0.7, blue) +
+        line(x(k - b), 0.5, x(k), 0.5) +
+        line(x(Math.max(0, k - b)), 0.3, x(Math.min(a, k)), 0.3, gold);
+      q = "Shift the reflected interval to the specified evaluation time.";
+      target = b + 1;
+      read = "t = " + k + " · overlap " + (Math.min(a, k) - Math.max(0, k - b));
+      why = "Gold is the common interval. Its length gives the convolution.";
+      break;
+    }
+    case "fourier": {
+      const f = (x, n) =>
+        0.5 +
+        (0.48 *
+          (a * Math.cos(x * 2 * Math.PI) + n * Math.sin(x * 4 * Math.PI))) /
+          (a + 12);
+      art += curve((x) => f(x, b), blue) + curve((x) => f(x, k));
+      q = "Match the mint reconstruction to the blue target over one period.";
+      target = b;
+      read = "Second harmonic amplitude " + k;
+      why =
+        "Only the coefficient of sin(2t) changes. Orthogonality keeps the first harmonic fixed.";
+      break;
+    }
+    case "bode": {
+      const gain = (x) => -10 * Math.log10(1 + (x / a) ** 2);
+      const pos = (x) => Math.log10(x) / 2;
+      art +=
+        curve((x) => 1 + gain(10 ** (2 * x)) / 40) +
+        dot(pos(k + 1), 1 + gain(k + 1) / 40);
+      q = "Locate the corner frequency (about −3.01 dB) on the log axis.";
+      target = a - 1;
+      read = "ω = " + (k + 1) + " rad/s · " + gain(k + 1).toFixed(2) + " dB";
+      why = "At the pole magnitude, the squared gain is one half.";
+      break;
+    }
+    case "electric":
+      art += curve((x) => 1 / (1 + 12 * x)) + dot(k / 12, 1 / (k + 1));
+      q = "Place the probe at the requested distance from the line.";
+      target = a - 1;
+      read = "r = " + (k + 1) + " m · E = " + (b / (k + 1)).toFixed(3) + " V/m";
+      why = "For a line, the field drops in inverse proportion to radius.";
+      break;
+    case "descent": {
+      const f = (u) => (1 - k / 12) ** Math.round(6 * u);
+      art += curve(f, mint, 6) + dot(1 / 6, f(1 / 6));
+      q =
+        "Choose the normalized learning rate η times curvature closest to the stated step.";
+      target = Math.round((12 * a) / (a + 1));
+      read =
+        "η·curvature = " +
+        (k / 12).toFixed(3) +
+        " · first x = " +
+        (b * f(1 / 6)).toFixed(3);
+      why =
+        "Each iterate retains a fraction 1−η·curvature of the previous value.";
+      break;
+    }
+    case "quantum": {
+      const f = (x) => Math.sin(a * Math.PI * x) ** 2;
+      max = 4 * a;
+      art += curve(f) + dot(k / max, f(k / max));
+      q = "Place the probe on the first probability peak from the left.";
+      target = 2;
+      read =
+        "x = " +
+        ((k * b) / max).toFixed(3) +
+        " m · density " +
+        ((2 * f(k / max)) / b).toFixed(4) +
+        " m⁻¹";
+      why = "The first maximum occurs when the sine phase reaches π/2.";
+      break;
+    }
+    default:
+      throw Error("Unsupported model");
+  }
+  return { art, q, read, target, why, max };
+};
