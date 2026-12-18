@@ -1,0 +1,212 @@
+{
+  "substitution": {
+    "version": 1,
+    "reference": "sin(1)",
+    "sha256": "fd407625dbf8c13b1fc40db60e98e92f162455e8044107252c7cf6e9bf178583",
+    "pedagogy": "human review pending"
+  },
+  "parts": {
+    "version": 1,
+    "reference": "1",
+    "sha256": "12c0aeccc69ec13f9204e58d30fe0c76f210e1e067978aad1c142732fdde081b",
+    "pedagogy": "human review pending"
+  },
+  "repeated": {
+    "version": 1,
+    "reference": "-2 + E",
+    "sha256": "3aecd4dfc643f2546819fa3437f0209be4e662acb0b4cd0edbefc42901f53fc1",
+    "pedagogy": "human review pending"
+  },
+  "cyclic": {
+    "version": 1,
+    "reference": "1/2 + exp(pi)/2",
+    "sha256": "899a4f1de830a92e81eb983781725b3c72282ca456c3a7ab122e223df31bb030",
+    "pedagogy": "human review pending"
+  },
+  "fractions": {
+    "version": 1,
+    "reference": "2*log(16/7)",
+    "sha256": "40d7131e30247e1d0c0cbcd434f384f943339e464e5a73314ffea0b0690e88b2",
+    "pedagogy": "human review pending"
+  },
+  "division": {
+    "version": 1,
+    "reference": "(x**2 + 3*x + 5)/(x + 1)",
+    "sha256": "3f18eab43c5d86ea0737a43356d81e9b223689374e7151a10c6754a8db30dd29",
+    "pedagogy": "human review pending"
+  },
+  "identity": {
+    "version": 1,
+    "reference": "3*pi/16",
+    "sha256": "fafab06fa233b3e4f1a82b1b38e49a26d1a5dcece83661463e1f8b8ea87b9404",
+    "pedagogy": "human review pending"
+  },
+  "combined": {
+    "version": 1,
+    "reference": "-3/4 + 2*log(2)",
+    "sha256": "98a839be17ccc147c03463063f578e3a96d3b80c562097da2ab1f9ecbf3f1260",
+    "pedagogy": "human review pending"
+  },
+  "tail": {
+    "version": 1,
+    "reference": "1/4",
+    "sha256": "7227a0202215f86118c80d59b1d82b170981738cb08b9eb7549822339f7cc639",
+    "pedagogy": "human review pending"
+  },
+  "forcing": {
+    "version": 1,
+    "reference": "7",
+    "sha256": "d75b1381b1c80d97435ab952fc4180e8c8fee150ac41a6dca79df986a66a9711",
+    "pedagogy": "human review pending"
+  },
+  "separation": {
+    "version": 1,
+    "reference": "0",
+    "sha256": "f06f909d8468587fc976a362b92340e03bb4c3f920c0f3ccb7cb41ec16163402",
+    "pedagogy": "human review pending"
+  },
+  "modes": {
+    "version": 1,
+    "reference": "0",
+    "sha256": "fd0347460f9be5dddcabc27a3a1123b551b01dd08fcf97cb16afa0d9e1223b4d",
+    "pedagogy": "human review pending"
+  },
+  "laplace": {
+    "version": 1,
+    "reference": "3/((a + 1)*(a + 4))",
+    "sha256": "0de42fbda2d88c3243b875a2d2872a8b373eabe2d6e74c88e9f43b87c02c1300",
+    "pedagogy": "human review pending"
+  },
+  "eigen": {
+    "version": 1,
+    "reference": "28",
+    "sha256": "b7b1ea2066d6a05cd642efc3e4a2fdbb30d7437c80295ce729df1d6b7b97155c",
+    "pedagogy": "human review pending"
+  },
+  "projection": {
+    "version": 1,
+    "reference": "7/2",
+    "sha256": "d682b77bd8cc5579023e256ba3d6c69e3d4b96760c0509cfb493beba46095a80",
+    "pedagogy": "human review pending"
+  },
+  "node": {
+    "version": 1,
+    "reference": "6",
+    "sha256": "fefc8c63e74b21294fc018b4ae7cd5163f5cb7044f0618eaa40e2ec0647cbd2f",
+    "pedagogy": "human review pending"
+  },
+  "storage": {
+    "version": 1,
+    "reference": "72",
+    "sha256": "152d16f4398d29a3f0fe23dbc3b64cd8a75f3b1a5d6e7b126e9fbc4531454017",
+    "pedagogy": "human review pending"
+  },
+  "harmonics": {
+    "version": 1,
+    "reference": "11",
+    "sha256": "179b819ee2a0d0d57db7e569b5b69f71e701baaf603b509c8e501245ee3473bf",
+    "pedagogy": "human review pending"
+  },
+  "phase": {
+    "version": 1,
+    "reference": "3*sqrt(2)*(sqrt(2)/2 - sqrt(2)*I/2)",
+    "sha256": "e16f80584654b7c35c37752d72e7258bb862fb4e98dddc3eaee35880c09ca241",
+    "pedagogy": "human review pending"
+  },
+  "flux": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "088b60fd70fb0aa069910a434e416b5dd3610c8ea8a857b8032468fb8d912007",
+    "pedagogy": "human review pending"
+  },
+  "momentum": {
+    "version": 1,
+    "reference": "9/20",
+    "sha256": "2802aa8670dfbfe9a6a8c229970e391917de4325fe70f6eedfb72dd545e6412b",
+    "pedagogy": "human review pending"
+  },
+  "routing": {
+    "version": 1,
+    "reference": "6",
+    "sha256": "25b008b8923dc6725a2d4bc709d514114e46feadeeb94bace34ecbc683b94b81",
+    "pedagogy": "human review pending"
+  },
+  "knapsack": {
+    "version": 1,
+    "reference": "8",
+    "sha256": "f917c77c0685de6fa256a36a27c0343e8801a113fde29d5eccb6d15ee60f2ede",
+    "pedagogy": "human review pending"
+  },
+  "taylor": {
+    "version": 1,
+    "reference": "19/200",
+    "sha256": "b23baa99b7143254368e14e2b8889b383caec1e3127cc4b5b84d528f1ee967a0",
+    "pedagogy": "human review pending"
+  },
+  "radical": {
+    "version": 1,
+    "reference": "pi/4",
+    "sha256": "6b65a9ee0a4d2d1b357a84d206953a02e1ec8c3af055a9f2eb5d3a606b8a49a9",
+    "pedagogy": "human review pending"
+  },
+  "elimination": {
+    "version": 1,
+    "reference": "4",
+    "sha256": "20d36dc3285c60287d9d212375f8376743bcc174fb478f4adaba768c2e4c7d94",
+    "pedagogy": "human review pending"
+  },
+  "area": {
+    "version": 1,
+    "reference": "10",
+    "sha256": "906c97778931f604060285fa26e3ed7f89bfb292bdde6d4d728448d4cd62b49e",
+    "pedagogy": "human review pending"
+  },
+  "singular": {
+    "version": 1,
+    "reference": "5",
+    "sha256": "675470e77bc4b8965a7ddd570fc1d00f1364b6299ee230aedfbc5ef6342efdbc",
+    "pedagogy": "human review pending"
+  },
+  "overlap": {
+    "version": 1,
+    "reference": "1",
+    "sha256": "4c6ae6e74249270774c8b350139eecb54848d32a240675221b6046b490cfca1a",
+    "pedagogy": "human review pending"
+  },
+  "alias": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "35c73d84ea0775f0d3fa56203ea20bc06bd375e7918202a5f14d2e47b6c6e477",
+    "pedagogy": "human review pending"
+  },
+  "propagation": {
+    "version": 1,
+    "reference": "5",
+    "sha256": "aa0ac7e2aa46ecf9c5711ffcc8605e717e589cb0b1c7719435a6880f46c82930",
+    "pedagogy": "human review pending"
+  },
+  "stokes": {
+    "version": 1,
+    "reference": "2*pi",
+    "sha256": "4df6b00c188a5eeef702d73742adb148e8c055e533a2f898f673f32a85fb909d",
+    "pedagogy": "human review pending"
+  },
+  "torque": {
+    "version": 1,
+    "reference": "2",
+    "sha256": "79cd473d6a901220fc012cbc702db64d4b58eb352b9cce95f66bd638e6727d66",
+    "pedagogy": "human review pending"
+  },
+  "inversions": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "d7bb23c6ec83c33dda962b2a7482b9dd29af1535d06697c7bdb083ee27c51fc4",
+    "pedagogy": "human review pending"
+  },
+  "prefix": {
+    "version": 1,
+    "reference": "25",
+    "sha256": "6878d7ab45fb920cde2a822d683ad3fe9b38ffd70486ff87f9edca274a2a427d",
+    "pedagogy": "human review pending"
+  }
+}

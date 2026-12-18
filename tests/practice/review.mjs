@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const blind = new Set(
-  "substitution forcing eigendirection harmonics node flux collision routing".split(
+  "taylor elimination area overlap alias propagation torque inversions prefix stokes shift singular parts fractions division half-angle trig-sub tail basis projection ohm trajectory repeated cyclic substitution forcing eigendirection harmonics node flux collision routing".split(
     " ",
   ),
 );

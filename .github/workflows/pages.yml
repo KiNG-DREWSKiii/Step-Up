@@ -21,6 +21,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.56.0 sympy==1.14.0
       - run: python tests/symbolic.py
+      - run: python tests/lessons.py
       - run: python tests/practice/independent.py
       - run: python tests/practice/branches.py
       - run: python tests/practice/capstones.py
@@ -33,9 +34,12 @@ jobs:
       - run: npm install --prefix "$RUNNER_TEMP/audit" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
       - run: AXE="$RUNNER_TEMP/audit/node_modules/axe-core/axe.min.js" CHROMIUM="$(command -v google-chrome)" python tests/accessibility.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/product.py
+      - run: CHROMIUM="$(command -v google-chrome)" python tests/navigation.py
       - run: python -m playwright install --with-deps firefox webkit
       - run: ENGINE=firefox python tests/product.py
+      - run: ENGINE=firefox python tests/navigation.py
       - run: ENGINE=webkit python tests/product.py
+      - run: ENGINE=webkit python tests/navigation.py
       - name: Stage only public assets
         run: |
           mkdir public

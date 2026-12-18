@@ -121,6 +121,109 @@ def solve(problem):
         right=min(c/2+d,c+d/2)
         win=min(left,right)
         return [[raw,left,right,win],[raw,a/2,min(a+b/2,c+d/2),win]],""
+    # Phase 10 additions. All parameters below come from the displayed text.
+    if problem.startswith("For exp("):
+        a,one,b=n
+        z=one*a/b
+        return [[a*a/2,1+z+z*z/2]],""
+    if problem.startswith("Solve x+y"):
+        a,k,b=n
+        x=(a+b)/(1+k)
+        return [[x,a-x],[b-k*a,a-x]],""
+    if problem.startswith("Area of the parallelogram"):
+        x,y,u,v=n
+        return [[abs(x*v-y*u)]],""
+    if problem.startswith("Convolve indicators"):
+        l,a,m,b,t=n
+        start=max(l,t-b)
+        return [[start,max(0,min(a,t-m)-start)]],""
+    if problem.startswith("A ") and "cosine is sampled" in problem:
+        f,fs=n
+        return [[fs/2,abs(math.remainder(f,fs))]],"Hz"
+    if problem.startswith("A lossless nonmagnetic"):
+        er,f,c=n
+        index=math.sqrt(er)
+        return [[index,c/(f*index)]],"m"
+    if problem.startswith("A perpendicular"):
+        force,r,inertia=n
+        return [[force*r,force*r/inertia]],"rad/s²"
+    if problem.startswith("Sort ["):
+        def count(a):
+            return sum(x>y for i,x in enumerate(a) for y in a[i+1:])
+        return [[count(n[1:]),count(n)]],""
+    if problem.startswith("An accumulator"):
+        start,end,scale,guess=n
+        inc=[scale*i for i in range(start,end+1)]
+        bad=next(i for i in range(1,end+1) if sum(inc[:i])!=guess*i*i)
+        return [[bad,0,inc[2],sum(inc)],[bad,inc[0]+inc[-1],sum(inc)]],""
+    if problem.startswith("F=(−"):
+        a,b,_,r,u,v,_,w,z=n
+        assert math.isclose((u/v)**2+(w/z)**2,1)
+        normal=(a+b)*w/z
+        return [[a+b,normal,normal*pi*r*r]],""
+    if problem.startswith("x=1 on"):
+        _,a,b,_,t=n
+        left,right=max(0,t-b),max(0,t-a)
+        out=(right**2-left**2)/2
+        return [[b-a,a,min(t,b),out],[b-a,left,right,out]],""
+    if problem.startswith("A has rows"):
+        a,b,c,d=n
+        assert c==d==0
+        length=math.hypot(a,b)
+        return [[a*a+b*b,length],[a/length,length]],""
+    if problem.startswith("Evaluate ∫₁^") and "ln x dx" in problem:
+        a,k=n
+        integral=k*(a*math.log(a)-a+1)
+        return [[a*math.log(a),integral],[a-1,a,integral]],""
+    if problem.startswith("Evaluate ∫₀¹ 1/(("):
+        one,a,b=n
+        assert a!=b and a*b>0
+        return [[one/(b-a),math.log((a+1)*b/((b+1)*a))/(b-a)]],""
+    if problem.startswith("Evaluate ∫₁² (x²+"):
+        a,b=n
+        # Composite Simpson quadrature of the unsplit rational function.
+        m=1024
+        def f(x):return (x*x+a)/(x*(x+b))
+        val=sum((1 if i in (0,m) else 2 if i%2==0 else 4)*f(1+i/m) for i in range(m+1))/(3*m)
+        return [[1,a/b,-b-a/b,val]],""
+    if " sin²(" in problem:
+        b,a=n
+        return [[2*a,b*pi/2]],""
+    if "dx" in problem and "/√(" in problem:
+        upper,b,r2=map(float,re.findall(r'[0-9]+(?:\.[0-9]+)?',problem))
+        assert upper*upper<r2
+        theta=math.asin(upper/math.sqrt(r2))
+        return [[theta,b*theta]],""
+    if problem.startswith("Compute ∫_"):
+        a,b=n
+        assert a>0 and b>1
+        return [[1-b,1/((b-1)*a**(b-1))]],""
+    if problem.startswith("A=[[ "):
+        b,a,c,d,x,y=n
+        assert b==d and a==c
+        for _ in range(3):x,y=b*x+a*y,c*x+d*y
+        return [[a+b,b-a,.5,x]],""
+    if problem.startswith("Project ("):
+        x,y,u,v=n
+        norm=u*u+v*v
+        weight=(x*u+y*v)/norm
+        perp=(y*u-x*v)/norm
+        return [[weight,v*weight],[perp,y-u*perp]],""
+    if "V drop drives" in problem:
+        v,r=n
+        return [[v/r]],"mA"
+    if problem.startswith("Launch upward"):
+        v,h,g=n
+        peak=h+v*v/(2*g)
+        return [[v/g,peak],[v*v/2,peak]],"m"
+    if problem.startswith("Find ∫₀^∞"):
+        b,a=n
+        assert a>0
+        return [[1/a,1/a**2,b*math.factorial(2)/a**3]],""
+    if problem.startswith("I=∫₀^∞"):
+        a,b=n
+        assert a>0
+        return [[1/a,b/a,1+(b/a)**2,(1/complex(a,-b)).real]],""
     raise ValueError(problem)
 
 
