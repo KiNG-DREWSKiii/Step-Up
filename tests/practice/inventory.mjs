@@ -1,0 +1,67 @@
+import app from "./load.mjs";
+import { problems } from "../data.mjs";
+const { templates, levels, generate } = app.practice;
+const counts = (rows) => [
+  new Set(rows.map((t) => t.course)).size,
+  new Set(rows.map((t) => t.course + " / " + t.unit)).size,
+];
+const examples = templates.map((t) => generate(t.id, 0));
+console.log("# Generated exercise inventory\n");
+console.log(
+  "Rebuild with `node tests/practice/inventory.mjs > INVENTORY.md` after running the validation suites. Each row has 25 seeds numbered 0–24. Routes and practice modes do not increase the exercise count.\n",
+);
+for (const [group, rows] of [
+  ["Generated", templates],
+  ["Library", problems],
+  ["Combined", templates.concat(problems)],
+]) {
+  const [courses, units] = counts(rows);
+  console.log(
+    "- " +
+      group +
+      " coverage spans " +
+      courses +
+      " courses and " +
+      units +
+      " course-unit pairs.",
+  );
+}
+console.log(
+  "- " +
+    templates.length +
+    " structures yield " +
+    templates.length * 25 +
+    " generated prompts.",
+);
+console.log(
+  "- " +
+    examples.filter((e) => e.paths.length > 1).length +
+    " structures have two routes. Across all seeds there are " +
+    examples.reduce((n, e) => n + e.paths.flat().length, 0) * 25 +
+    " worked moves counting both routes and excluding method selection.\n",
+);
+console.log("| Difficulty | Structures | Exercises |\n| --- | ---: | ---: |");
+for (const level of levels) {
+  const n = templates.filter((t) => t.level === level).length;
+  console.log("| " + level + " | " + n + " | " + 25 * n + " |");
+}
+console.log(
+  "\n| Course | Unit | Skill | Level | Prerequisite | Model | Routes | Reference key |\n| --- | --- | --- | --- | --- | --- | ---: | --- |",
+);
+for (const e of examples) {
+  const t = e.template;
+  console.log(
+    "| " +
+      [
+        t.course,
+        t.unit,
+        t.topic,
+        t.level,
+        t.prerequisite,
+        t.model || "—",
+        e.paths.length,
+        "`" + e.id + "`",
+      ].join(" | ") +
+      " |",
+  );
+}

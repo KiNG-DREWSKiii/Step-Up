@@ -2,6 +2,11 @@ const { PI: pi, sqrt, exp, log, sin, cos, atan, hypot } = Math;
 const sum = (n, f) =>
   Array.from({ length: n }, (_, i) => f(i)).reduce((x, y) => x + y, 0);
 export default {
+  polar: (a, b, r) =>
+    r
+      ? [pi, a * a, pi * a * a * ((b * a * a) / 2)]
+      : [3, (b * (a * a) ** 2) / 4, pi * a * a * ((b * a * a) / 2)],
+  zero: (a, b) => [a, a + b, -1, 1 / (b + a)],
   removable: (a, b, r) => [a + a, a + a + b],
   splice: (a, b, r) => [1 + a * 2, 1 - 2 * (b - a)],
   chain: (a, b, r) => [a * b * b + b * a * b + b * b * a],

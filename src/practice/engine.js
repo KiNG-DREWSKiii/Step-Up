@@ -56,6 +56,10 @@ StepUp.practice = (() => {
           ...(constant
             ? [step.answer]
             : [
+                ...(step.exact
+                  ? [Number(answer) + 1, Math.max(0, Number(answer) - 1)]
+                  : []),
+                ...(unit && Number(answer) > 0 ? [Number(answer) * 2] : []),
                 -Number(answer),
                 Number(answer) * 2,
                 Number(answer) / 2,

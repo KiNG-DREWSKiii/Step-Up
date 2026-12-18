@@ -46,6 +46,8 @@ assert sp.simplify(v.diff(t, 2)+a*a*v) == 0
 assert wave.subs(x, 0) == wave.subs(x, b) == 0
 assert sp.integrate(wave**2, (x, 0, b)) == 1
 answers.update({
+    'polar': sp.integrate(b*x**3,(x,0,a),(t,0,2*sp.pi)),
+    'zero': sp.solve(sp.inverse_laplace_transform((a-z)/(z+b)**2,z,t,noconds=True).subs(sp.Heaviside(t),1),t)[0],
     'chain': sp.diff((a*x+b)**3, x).subs(x, 0),
     'tangent': (x**3+b-x*sp.diff(x**3+b,x)).subs(x,a),
     'removable': sp.limit((x*x-a*a)/(x-a)+b,x,a),
@@ -66,7 +68,7 @@ for seed in range(25):
         assert label == unit, (skill,label,unit)
         assert math.isclose(float(result), float(value), rel_tol=1e-11, abs_tol=1e-14), (skill,seed,result,value)
     for skill, expr in answers.items():
-        check(skill, expr.subs({a:A,b:B}).evalf(), 'm⁻¹' if skill=='wavefunction' else '')
+        check(skill, expr.subs({a:A,b:B}).evalf(), {'wavefunction':'m⁻¹','polar':'kg','zero':'s'}.get(skill,''))
     check('tail',sp.integrate(x**(-B),(x,A,sp.oo)))
     # Only parse this repository's generated polynomial, never learner input.
     polynomial = bank['primitive'][seed][-1][0].replace('x','*x').replace('^','**')

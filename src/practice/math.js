@@ -1369,3 +1369,65 @@ StepUp.practice.register(
   ],
   "descent",
 );
+StepUp.practice.register(
+  "polar",
+  "Polar area and the Jacobian",
+  "Calculus III",
+  "Multiple integrals",
+  4,
+  "Change of variables",
+  (a, b) => [
+    `A disk has radius ${a}. Its surface density at (x,y) is ${b}(x²+y²) kg/m² with coordinates measured in meters. Find its mass.`,
+    "Integrate density over circular shells with area element r dr dθ",
+    "Use dr dθ as the Cartesian area element without a scale factor",
+    "The angular side of a small sector has length r dθ. Its area grows with distance from the origin.",
+    [
+      [
+        "Power of r in the full integrand including the area element?",
+        3,
+        2,
+        "The density contributes two powers and the Jacobian contributes one.",
+      ],
+      [
+        "Radial integral before integrating over angle?",
+        (b * a ** 4) / 4,
+        (b * a ** 3) / 3,
+        "Integrate the cubic from zero to the disk radius.",
+        "kg/rad",
+      ],
+      [
+        "Mass of the disk?",
+        (Math.PI * b * a ** 4) / 2,
+        Math.PI * b * a ** 4,
+        "Integrate over the full angle of 2π radians.",
+        "kg",
+      ],
+    ],
+    {
+      method: "Use squared radius u=x²+y² and the area enclosed by each level",
+      moves: [
+        [
+          "Area within level u per unit increase in u?",
+          Math.PI,
+          2 * Math.PI,
+          "Area is π times radius squared, so dA/du=π.",
+        ],
+        [
+          "Upper limit for u?",
+          a * a,
+          a,
+          "Square the radius to get the final level.",
+          "m²",
+        ],
+        [
+          "Mass of the disk?",
+          (Math.PI * b * a ** 4) / 2,
+          Math.PI * b * a ** 2,
+          "Integrate π times the linear density in u from zero to the squared radius.",
+          "kg",
+        ],
+      ],
+    },
+  ],
+  "polar",
+);

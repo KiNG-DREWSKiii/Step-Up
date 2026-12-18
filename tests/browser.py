@@ -99,6 +99,17 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
     fits()
     page.locator("#probe").press("ArrowRight")
     assert page.locator("#probe").input_value() == "1"
+    click("nav:learn")
+    page.locator("#search").fill("Complex Analysis")
+    click("course:Complex Analysis")
+    click("unit:Residues")
+    click("practice:residue")
+    assert page.locator('[data-filter=topic]').input_value() == "residue"
+    page.locator('[data-p=begin]').click()
+    page.locator('[data-p=hint]').click()
+    page.locator('[data-p=tool]').click()
+    assert "Double-pole residues" in page.locator("#studio").inner_text()
+    fits()
     assert not errors, errors
     print(result)
     browser.close()

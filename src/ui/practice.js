@@ -38,7 +38,7 @@ StepUp.renderPractice = (() => {
   function dashboard() {
     const list = pool();
     if (!list.some((t) => t.id === topic)) topic = "";
-    const [suggestion, reason] = recommend();
+    const [suggestion, reason, suggestedMode = "Guided Practice"] = recommend();
     const rows = templates
       .filter((t) => stats(t.id).n)
       .sort((a, b) => stats(b.id).last - stats(a.id).last);
@@ -73,7 +73,7 @@ StepUp.renderPractice = (() => {
  <aside><section class="panel"><div class="eyebrow">Recommended next</div>
  <h2>${E(suggestion.course)} · ${E(label(suggestion))}</h2>
  <p>${E(reason)}</p><p>Prerequisite · ${E(suggestion.prerequisite)}</p>
- ${button("Practice this skill", "suggest", suggestion.id)}
+ ${button(suggestedMode, "suggest", suggestion.id)}
  </section>
  <section class="panel"><div class="eyebrow">Review queue</div>
  ${
@@ -139,6 +139,7 @@ StepUp.renderPractice = (() => {
     s.accepted = false;
     s.hint = 0;
     s.tool = false;
+    s.usedTool = false;
     s.feedback = "";
     s.input = "";
     if (kind === "method")
@@ -159,9 +160,10 @@ StepUp.renderPractice = (() => {
     if (s.kind === "method")
       return s.ex.methods.length > 1
         ? "Choose either valid route to continue."
-        : "Which approach is valid?";
+        : "Which rule works for this problem type?";
     if (s.kind === "visual") return StepUp.challenge(s.ex, s.visual).q;
-    if (s.kind === "error") return "Which line is the first error?";
+    if (s.kind === "error")
+      return "Which line first uses an invalid rule or result?";
     if (s.exam?.round === 2) return "Give the final answer.";
     return s.step.q;
   }
@@ -199,12 +201,12 @@ StepUp.renderPractice = (() => {
         index: s.index,
         route: s.route,
         right,
-        help: s.hint > 0,
+        help: s.hint > 0 || s.usedTool,
         error: question(s) + " · " + answer.slice(0, 90),
       });
       if (s.exam) {
         s.exam.total++;
-        s.exam.points += Number(right && !s.hint);
+        s.exam.points += Number(right && !s.hint && !s.usedTool);
       }
     }
     s.tried = true;
@@ -220,7 +222,7 @@ StepUp.renderPractice = (() => {
             : kind === "method"
               ? ex.rule
               : why);
-    if (right) s.trail.push(question(s) + " " + answer);
+    if (right) s.trail.push(question(s) + " " + answer + " · " + why);
     render();
   }
   function advance() {
@@ -300,7 +302,7 @@ StepUp.renderPractice = (() => {
  ${s.hint ? "<p>" + E(hint) + "</p>" : ""}
  <div class="actions">${next}${assisted && !s.accepted && s.hint < 2 ? button("Hint " + (s.hint + 1), "hint") : ""}</div>
  ${assisted && !s.accepted ? button("Technique toolkit", "tool") : ""}
- ${s.tool ? "<p>" + E(ex.rule) + "</p>" : ""}`
+ ${s.tool ? "<p><strong>" + E(t.topic) + "</strong> · " + E(ex.rule) + "</p>" : ""}`
  }</section></div>`;
   }
   function render() {
@@ -370,13 +372,17 @@ StepUp.renderPractice = (() => {
         open(
           t,
           stats(t.id).n % 25,
-          p === "retry" ? "Review" : "Guided Practice",
+          p === "retry"
+            ? "Review"
+            : recommend()[0] === t
+              ? recommend()[2] || "Guided Practice"
+              : "Guided Practice",
         );
       }
       if (p === "hint") session.hint++;
       if (p === "tool") {
         session.tool = !session.tool;
-        session.hint = Math.max(session.hint, 1);
+        session.usedTool = true;
       }
       if (p === "next") advance();
       if (p === "another")
@@ -405,7 +411,9 @@ StepUp.renderPractice = (() => {
         ? $("#response input") || $("#probe") || $("#prompt")
         : $("#prompt");
     focus?.focus({ preventScroll: true });
-    if (session.accepted || session.tried)
+    if (session.hint || session.tool)
+      $("#studio .actions")?.scrollIntoView({ block: "nearest" });
+    if (session.accepted || session.tried || session.hint || session.tool)
       focus?.scrollIntoView({ block: "nearest" });
     else window.scrollTo(0, 0);
   }

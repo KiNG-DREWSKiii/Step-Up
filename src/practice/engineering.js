@@ -1022,3 +1022,48 @@ StepUp.practice.register(
     ],
   ],
 );
+StepUp.practice.register(
+  "zero",
+  "Inverse response from a right-half-plane zero",
+  "Control Systems",
+  "Transfer functions",
+  5,
+  "Laplace transforms",
+  (a, b) => [
+    `A causal system at rest has H(s)=(${a}−s)/(s+${b})². For a unit step at t=0, find the first positive time when the output reaches a local minimum. Time is in seconds.`,
+    "Find a negative-to-positive zero crossing of the impulse response",
+    "Set the step response itself to zero to find a turning point",
+    "For zero initial conditions the derivative of a unit-step response is the impulse response. A positive real zero can reverse the initial direction.",
+    [
+      [
+        "Real coordinate of the finite zero?",
+        a,
+        -a,
+        "Set the numerator to zero. The repeated pole lies on the negative real axis.",
+        "s⁻¹",
+      ],
+      [
+        "Coefficient of 1/(s+b)² when b is the positive pole magnitude?",
+        a + b,
+        a - b,
+        `Write the numerator as −(s+${b})+(${a}+${b}).`,
+        "s⁻¹",
+      ],
+      [
+        "Initial step-response slope?",
+        -1,
+        1,
+        `The impulse response is exp(−${b}t)·(−1+${a + b}t). Evaluate at zero.`,
+        "s⁻¹",
+      ],
+      [
+        "Time of the minimum?",
+        1 / (a + b),
+        1 / b,
+        "The exponential stays positive. The linear factor changes sign exactly once from negative to positive.",
+        "s",
+      ],
+    ],
+  ],
+  "zero",
+);

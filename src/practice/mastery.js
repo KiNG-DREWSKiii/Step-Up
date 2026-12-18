@@ -33,6 +33,8 @@ StepUp.mastery = (() => {
     counter: "remainder",
     tree: "recurrence",
     wavefunction: "half-angle",
+    zero: "laplace",
+    polar: "triangle",
   };
   function stats(id, now = Date.now()) {
     const s = skills[id] || {};
@@ -100,19 +102,17 @@ StepUp.mastery = (() => {
       s.typed++;
       s.unassisted += Number(right && !help);
     }
+    // Keep one review per decision across multiple attempts, in arrival order.
+    // Strategy selection precedes the branch, so either route can clear it.
+    const tag = kind === "method" ? kind : kind + ":" + route + ":" + index;
+    s.pending ??= {};
     if (!right) {
-      const tag = kind + ":" + route + ":" + index;
       s.misses++;
       if (s.errors[tag]) s.repeats++;
       s.errors[tag] = (s.errors[tag] || 0) + 1;
-      s.review = { seed: ex.seed, route, index, kind, error };
-    } else if (
-      !help &&
-      s.review?.index === index &&
-      s.review.route === route &&
-      s.review.kind === kind
-    )
-      delete s.review;
+      s.pending[tag] = { seed: ex.seed, route, index, kind, error };
+    } else if (!help) delete s.pending[tag];
+    s.review = Object.values(s.pending)[0];
     try {
       localStorage.setItem(key, JSON.stringify(skills));
     } catch {}
@@ -126,7 +126,9 @@ StepUp.mastery = (() => {
       if (base && stats(weak.id).repeats && stats(base.id).score < 60)
         return [
           base,
-          "Repeated misses on " + weak.id + ". Revisit the prerequisite first.",
+          "Repeated misses on " +
+            weak.topic +
+            ". Revisit the prerequisite first.",
         ];
       return [weak, "Retry a missed decision with new values."];
     }
@@ -140,6 +142,12 @@ StepUp.mastery = (() => {
       return [
         recent,
         "Build fluency with a new seed. Try a move without hints.",
+      ];
+    if (recent && !stats(recent.id).typed)
+      return [
+        recent,
+        "Try this skill without answer choices to check independent reasoning.",
+        "Independent Practice",
       ];
     const rank = recent ? Math.min(4, levels.indexOf(recent.level) + 1) : 0;
     return [

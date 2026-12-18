@@ -207,6 +207,37 @@ StepUp.challenge = ({ template, a, b }, k) => {
       why = "The first maximum occurs when the sine phase reaches π/2.";
       break;
     }
+    case "polar": {
+      max = 10;
+      // Draw in pixel coordinates to preserve circular geometry.
+      const ring = (radius, color) =>
+        `<circle cx="160" cy="76" r="${radius}" fill="none" stroke="${color}" stroke-width="2"/>`;
+      art =
+        ring(60, blue) +
+        ring(6 * k, gold) +
+        `<path d="M160 76h${6 * k}" stroke="${mint}" stroke-width="2"/>`;
+      q = "Choose the nearest tenth of the radius that encloses half the mass.";
+      target = 8;
+      read = `r = ${((a * k) / 10).toFixed(2)} m · enclosed mass ${((Math.PI * b * ((a * k) / 10) ** 4) / 2).toFixed(3)} kg`;
+      why =
+        "Mass grows as the fourth power of radius. The fourth root of one half is about 0.841.";
+      break;
+    }
+    case "zero": {
+      max = 24;
+      const pole = X((12 - b) / 24);
+      art =
+        line(0, 0.5, 1, 0.5, blue) +
+        line(0.5, 0, 0.5, 1, blue) +
+        `<path d="M${pole - 5} 75l10 10m0 -10l-10 10" stroke="${mint}" stroke-width="2"/><circle cx="${X(k / 24)}" cy="80" r="6" stroke="${gold}" stroke-width="2" fill="none"/>`;
+      q =
+        "Place the gold zero relative to the repeated mint pole on the real axis.";
+      target = 12 + a;
+      read = `Zero at ${k - 12} · double pole at −${b}`;
+      why =
+        "The numerator vanishes at a positive real value. The poles determine decay, while this zero changes the initial response.";
+      break;
+    }
     default:
       throw Error("Unsupported model");
   }

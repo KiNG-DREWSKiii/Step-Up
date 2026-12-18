@@ -93,6 +93,8 @@ test("first tries, repeats, assistance, delayed recall and remediation stay dist
 });
 test("every model has a reachable target and finite geometry at every slider position", () => {
   const targets = {
+    polar: () => Math.round(10 * Math.pow(0.5, 0.25)),
+    zero: (a) => 12 + a,
     riemann: (a, b) => b - 1,
     taylor: () => 2,
     field: (a, b) => 6 + b,
@@ -141,4 +143,28 @@ test("displayed precision, integral constants and count domains", () => {
     }
   assert.ok(match("1e-8", { answer: "0.00000001", constant: false }));
   assert.ok(!match("0", { answer: "0.00000001", constant: false }));
+});
+test("review keeps distinct missed decisions and accepts a different valid strategy", () => {
+  const m = app.mastery,
+    ex = generate("draws", 2);
+  const miss = {
+    index: -1,
+    kind: "method",
+    route: 0,
+    right: false,
+    help: false,
+    error: "strategy",
+  };
+  m.record(ex, miss);
+  m.record(ex, {
+    ...miss,
+    index: 0,
+    kind: "choice",
+    error: "conditional probability",
+  });
+  assert.equal(m.stats(ex.id).review.index, -1);
+  m.record(ex, { ...miss, right: true, route: 1 });
+  assert.equal(m.stats(ex.id).review.index, 0);
+  m.record(ex, { ...miss, index: 0, kind: "choice", right: true });
+  assert.equal(m.stats(ex.id).review, undefined);
 });
