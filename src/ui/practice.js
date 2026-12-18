@@ -1,0 +1,413 @@
+StepUp.renderPractice = (() => {
+  const { templates, levels, generate } = StepUp.practice;
+  const { stats, recommend, record, prerequisites } = StepUp.mastery;
+  const { $, E } = StepUp.ui;
+  const modes = {
+    "Guided Practice": "Choose a strategy, then justify each move.",
+    "Independent Practice":
+      "Enter each result as an expression, fraction or number.",
+    "Find the Error": "Identify the first invalid line in a worked attempt.",
+    "Technique Selection": "Decide how to begin without seeing the solution.",
+    "Exam Mode":
+      "Three problems. Start with hints, then solve without help and finally without intermediate prompts.",
+    "Visual Challenges":
+      "Move a parameter until the model satisfies a mathematical condition.",
+    Review: "Return to a missed decision. A clean first try clears it.",
+  };
+  let mode = "Guided Practice",
+    course = "",
+    level = "",
+    seed = 0,
+    topic = "",
+    session = null;
+  const label = (t) => t.id.replaceAll("-", " ");
+  const button = (text, action, value = "", cls = "") =>
+    `<button class="${cls}" data-p="${action}" data-value="${E(value)}">${E(text)}</button>`;
+  function select(name, title, items, value) {
+    return `<label>${title}<select data-filter="${name}">${items.map(([v, l]) => `<option value="${E(v)}" ${v === value ? "selected" : ""}>${E(l)}</option>`).join("")}</select></label>`;
+  }
+  function pool() {
+    return templates.filter(
+      (t) =>
+        (!course || t.course === course) &&
+        (!level || t.level === level) &&
+        (mode !== "Visual Challenges" || t.model) &&
+        (mode !== "Review" || stats(t.id).review),
+    );
+  }
+  function dashboard() {
+    const list = pool();
+    if (!list.some((t) => t.id === topic)) topic = "";
+    const [suggestion, reason] = recommend();
+    const rows = templates
+      .filter((t) => stats(t.id).n)
+      .sort((a, b) => stats(b.id).last - stats(a.id).last);
+    const percent = (n) => Math.round(n * 100) + "%";
+    const metric = (n, f) => (n ? percent(f) : "—");
+    return `<div class="eyebrow">Practice · ${templates.length} skills</div>
+ <h1>Choose your next move.</h1>
+ <div class="studio">
+ <section class="panel">
+ ${select(
+   "mode",
+   "Practice mode",
+   Object.keys(modes).map((x) => [x, x]),
+   mode,
+ )}
+ <p>${modes[mode]}</p>
+ ${select("course", "Course", [["", "All courses"], ...[...new Set(templates.map((t) => t.course))].sort().map((x) => [x, x])], course)}
+ ${select("level", "Difficulty", [["", "All levels"], ...levels.map((x) => [x, x])], level)}
+ ${select("topic", "Skill", [["", "Mixed practice · " + list.length + " skills"], ...list.map((t) => [t.id, t.course + " · " + label(t)])], topic)}
+ ${
+   mode === "Review"
+     ? ""
+     : select(
+         "seed",
+         "Seed",
+         Array.from({ length: 25 }, (_, i) => [String(i), String(i)]),
+         String(seed),
+       )
+ }
+ ${list.length ? button(mode === "Review" ? "Retry missed move" : "Start practice", "begin", "", "primary") : '<p role="status">No matches. Try all courses and levels or a different mode.</p>'}
+ </section>
+ <aside><section class="panel"><div class="eyebrow">Recommended next</div>
+ <h2>${E(suggestion.course)} · ${E(label(suggestion))}</h2>
+ <p>${E(reason)}</p><p>Prerequisite · ${E(suggestion.prerequisite)}</p>
+ ${button("Practice this skill", "suggest", suggestion.id)}
+ </section>
+ <section class="panel"><div class="eyebrow">Review queue</div>
+ ${
+   rows
+     .filter((t) => stats(t.id).review)
+     .map(
+       (t) =>
+         `<p>${E(stats(t.id).review.error)}</p>${button("Retry · " + label(t), "retry", t.id)}`,
+     )
+     .join("") || "<p>Missed moves will appear here.</p>"
+ }</section></aside></div>
+ <h2>Skill evidence</h2>
+ <details><summary>How is mastery estimated?</summary><p>First tries contribute 40%, unassisted typed accuracy 20%, technique recognition 20%, delayed recall 10% and hint-free attempts 10%. Missing evidence contributes zero. Confidence grows over five decisions. Each day away reduces the estimate by 5%. Recall counts the first decision after at least 24 hours away. XP has no effect.</p></details>
+ ${
+   rows
+     .map((t) => {
+       const s = stats(t.id),
+         base = prerequisites[t.id];
+       return `<section class="panel evidence"><strong>${E(label(t))} · ${s.score}%</strong><progress max="100" value="${s.score}" aria-label="Estimated mastery"></progress><p>${s.n} decisions · first try ${percent(s.accuracy)} · hints ${s.hints} · repeated misses ${s.repeats} · methods ${metric(s.methods, s.recognition)} · typed ${metric(s.typed, s.independence)} · recall ${metric(s.retakes, s.retention)}</p>${base ? button("Prerequisite · " + base + " (" + stats(base).score + "%)", "suggest", base) : ""}</section>`;
+     })
+     .join("") || "<p>Complete a decision to start tracking your skills.</p>"
+ }`;
+  }
+  function open(t, n, format, exam = null) {
+    const review = format === "Review" ? stats(t.id).review : null;
+    const ex = generate(t.id, review ? review.seed : n);
+    const route = review?.route ?? 0;
+    let index = review?.index ?? -1;
+    let kind = review?.kind ?? "method";
+    if (format === "Find the Error") kind = "error";
+    if (format === "Visual Challenges") kind = "visual";
+    if (format === "Exam Mode" && exam.round === 2) {
+      kind = "typed";
+      index = ex.paths[0].length - 1;
+    }
+    const trail = [];
+    if (review && index >= 0) {
+      trail.push(ex.methods[route]);
+      for (const step of ex.paths[route].slice(0, index))
+        trail.push(step.q + " " + step.options[0] + " " + step.unit);
+    }
+    session = {
+      ex,
+      format,
+      exam,
+      route,
+      index,
+      kind,
+      trail,
+      visual: 0,
+      done: false,
+    };
+    reset();
+  }
+  function reset() {
+    const s = session,
+      { ex, index, route, kind } = s;
+    s.step = ex.paths[route][index];
+    s.tried = false;
+    s.accepted = false;
+    s.hint = 0;
+    s.tool = false;
+    s.feedback = "";
+    s.input = "";
+    if (kind === "method")
+      s.options = StepUp.math.shuffle([...ex.methods, ex.trap]);
+    if (kind === "choice") s.options = StepUp.math.shuffle([...s.step.options]);
+    if (kind === "error") {
+      s.fault = (ex.seed + ex.id.length) % (ex.paths[0].length + 1);
+      s.options = [
+        s.fault === 0 ? ex.trap : ex.methods[0],
+        ...ex.paths[0].map(
+          (v, i) =>
+            v.q + " → " + v.options[s.fault === i + 1 ? 1 : 0] + " " + v.unit,
+        ),
+      ];
+    }
+  }
+  function question(s) {
+    if (s.kind === "method") return "Which approach is valid?";
+    if (s.kind === "visual") return StepUp.challenge(s.ex, s.visual).q;
+    if (s.kind === "error") return "Which line is the first error?";
+    if (s.exam?.round === 2) return "Give the final answer.";
+    return s.step.q;
+  }
+  function attempt(v) {
+    const s = session;
+    if (!s || s.accepted || s.done) return;
+    const { ex, kind, step } = s;
+    let right,
+      why,
+      answer = v;
+    if (kind === "method") {
+      right = ex.methods.includes(v);
+      if (right) s.route = ex.methods.indexOf(v);
+      why = ex.rule;
+    } else if (kind === "error") {
+      right = Number(v) === s.fault;
+      answer = "Line " + (Number(v) + 1);
+      why = s.fault ? ex.paths[0][s.fault - 1].why : ex.rule;
+    } else if (kind === "visual") {
+      const model = StepUp.challenge(ex, s.visual);
+      right = s.visual === model.target;
+      answer = model.read;
+      why = model.why;
+    } else {
+      right = StepUp.answers.match(v, step);
+      why = step.why;
+      answer = v + " " + step.unit;
+    }
+    if (!s.tried) {
+      record(ex, {
+        kind,
+        index: s.index,
+        route: s.route,
+        right,
+        help: s.hint > 0,
+        error: question(s) + " · " + answer.slice(0, 90),
+      });
+      if (s.exam) {
+        s.exam.total++;
+        s.exam.points += Number(right && !s.hint);
+      }
+    }
+    s.tried = true;
+    s.input = v;
+    s.accepted = right;
+    s.feedback = right
+      ? "Correct. " + why
+      : s.exam
+        ? "Check your result and retry. Only your first try scores."
+        : "Try again. " +
+          (kind === "typed"
+            ? "Check units, signs and parentheses. Enter only the value."
+            : kind === "method"
+              ? ex.rule
+              : why);
+    if (right) s.trail.push(question(s) + " " + answer);
+    render();
+  }
+  function advance() {
+    const s = session;
+    if (!s.accepted) return;
+    if (
+      [
+        "Review",
+        "Find the Error",
+        "Technique Selection",
+        "Visual Challenges",
+      ].includes(s.format) ||
+      s.index + 1 >= s.ex.paths[s.route].length
+    ) {
+      if (s.exam && s.exam.round < 2) {
+        const e = s.exam;
+        e.round++;
+        open(e.items[e.round], (e.seed + e.round) % 25, s.format, e);
+      } else s.done = true;
+    } else {
+      s.index++;
+      s.kind = s.format === "Guided Practice" ? "choice" : "typed";
+      reset();
+    }
+  }
+  function lesson() {
+    const s = session,
+      { ex, kind, format, exam, step } = s,
+      t = ex.template;
+    const assisted = !exam || exam.round === 0;
+    const visual = kind === "visual" ? StepUp.challenge(ex, s.visual) : null;
+    const hint =
+      s.hint === 1
+        ? "Recall " + t.prerequisite + ". " + ex.rule
+        : visual?.why || step?.why || ex.paths[0][0].why;
+    const total =
+      [
+        "Find the Error",
+        "Visual Challenges",
+        "Technique Selection",
+        "Review",
+      ].includes(format) || exam?.round === 2
+        ? 1
+        : 1 + ex.paths[s.route].length;
+    const current = total === 1 ? 1 : s.index + 2;
+    const display = (value) =>
+      Number.isFinite(Number(value))
+        ? String(Number(Number(value).toPrecision(9)))
+        : value;
+    const next = s.accepted ? button("Continue →", "next", "", "primary") : "";
+    const control = visual
+      ? `<div class="visual"><svg id="challenge" viewBox="0 0 320 156" role="img" aria-label="${E(visual.q)}">${visual.art}</svg><label>Adjust model<input type="range" id="probe" min="0" max="${visual.max}" value="${s.visual}" ${s.accepted ? "disabled" : ""}></label><output for="probe">${E(visual.read)}</output></div>${s.accepted ? "" : button("Check model", "probe", "", "primary")}`
+      : kind === "typed"
+        ? `<form id="response"><label>Answer ${E(step.unit)}<input autocomplete="off" name="answer" maxlength="150" required value="${E(s.input)}" ${s.accepted ? "disabled" : ""}></label>
+ <p><small>Value only · use 7 significant digits or an expression such as 2/3, sqrt(2), ln(3), exp(1) or pi. ${step.constant ? "Include +C." : ""}</small></p>
+ ${s.accepted ? "" : '<button class="primary">Check answer</button>'}</form>`
+        : s.options
+            .map(
+              (o, i) =>
+                `<button class="choice" data-p="answer" data-value="${i}" ${s.accepted ? "disabled" : ""}>${kind === "error" ? i + 1 + ". " : ""}${E(kind === "choice" ? display(o) + " " + step.unit : o)}</button>`,
+            )
+            .join("");
+    return `<div class="bar">${button("← Practice", "back")}<span class="tag">${t.level}</span><small>${E(t.course)} · seed ${ex.seed}</small></div>
+ <div class="progress"><i style="width:${(100 * (current - Number(!s.accepted))) / total}%"></i></div>
+ <p>${format} · ${exam ? "problem " + (exam.round + 1) + " of 3 · " : ""}move ${current} of ${total}</p>
+ <div class="lesson"><section class="panel"><div class="eyebrow">Problem</div><div class="math">${E(ex.problem)}</div>
+ ${s.trail.length ? '<h2>Solution trail</h2><div class="trail">' + s.trail.map((x) => "<article>" + E(x) + "</article>").join("") + "</div>" : ""}</section>
+ <section class="panel">${
+   s.done
+     ? `<div class="eyebrow">Practice complete</div><h2>${E(label(t))}</h2>
+ ${exam ? "<p>" + exam.points + " of " + exam.total + " decisions correct on the first try without help.</p>" : ""}
+ <p>${E(ex.rule)}</p>
+ <details><summary>Worked solution</summary>${ex.paths[s.route].map((v) => `<p>${E(v.q)} <strong>${E(display(v.options[0]))} ${E(v.unit)}</strong> · ${E(v.why)}</p>`).join("")}</details>
+ <div class="actions">${button("Back to practice", "back", "", "primary")}${exam ? "" : button("New seed", "another")}</div>`
+     : `<div class="eyebrow">${kind === "method" ? "Choose a strategy" : "Your move"}</div><h2 tabindex="-1" id="prompt">${E(question(s))}</h2>${control}
+ <div role="status" class="${s.feedback ? "feedback " + (s.accepted ? "good" : "bad") : ""}">${E(s.feedback)}</div>
+ ${s.hint ? "<p>" + E(hint) + "</p>" : ""}
+ <div class="actions">${next}${assisted && !s.accepted && s.hint < 2 ? button("Hint " + (s.hint + 1), "hint") : ""}</div>
+ ${assisted && !s.accepted ? button("Technique toolkit", "tool") : ""}
+ ${s.tool ? "<p>" + E(ex.rule) + "</p>" : ""}`
+ }</section></div>`;
+  }
+  function render() {
+    const root = $("#app");
+    root.innerHTML =
+      '<div id="studio">' + (session ? lesson() : dashboard()) + "</div>";
+    const el = $("#studio");
+    el.oninput = (e) => {
+      if (e.target.id === "probe") {
+        session.visual = Number(e.target.value);
+        const v = StepUp.challenge(session.ex, session.visual);
+        $("#challenge").innerHTML = v.art;
+        $("#studio output").textContent = v.read;
+      } else if (e.target.name === "answer") session.input = e.target.value;
+    };
+    el.onchange = (e) => {
+      const key = e.target.dataset.filter,
+        v = e.target.value;
+      if (!key) return;
+      if (key === "mode") {
+        mode = v;
+        if (!pool().some((t) => t.id === topic)) topic = "";
+      }
+      if (key === "course") {
+        course = v;
+        topic = "";
+      }
+      if (key === "level") {
+        level = v;
+        topic = "";
+      }
+      if (key === "topic") topic = v;
+      if (key === "seed") seed = Number(v);
+      render();
+      $('[data-filter="' + key + '"]').focus();
+    };
+    el.onsubmit = (e) => {
+      e.preventDefault();
+      attempt(e.target.elements.answer.value.trim());
+      focusMove();
+    };
+    el.onclick = (e) => {
+      const target = e.target.closest("[data-p]");
+      if (!target) return;
+      const { p, value } = target.dataset;
+      if (p === "back") session = null;
+      if (p === "begin") {
+        const list = pool(),
+          i = topic
+            ? list.findIndex((t) => t.id === topic)
+            : (seed * 17 + list.reduce((n, t) => n + stats(t.id).n, 0)) %
+              list.length;
+        const items = [0, 1, 2].map(
+          (k) => list[topic ? i : (i + k) % list.length],
+        );
+        open(
+          items[0],
+          seed,
+          mode,
+          mode === "Exam Mode"
+            ? { items, seed, round: 0, total: 0, points: 0 }
+            : null,
+        );
+      }
+      if (p === "retry" || p === "suggest") {
+        const t = templates.find((x) => x.id === value);
+        open(
+          t,
+          stats(t.id).n % 25,
+          p === "retry" ? "Review" : "Guided Practice",
+        );
+      }
+      if (p === "hint") session.hint++;
+      if (p === "tool") {
+        session.tool = !session.tool;
+        session.hint = Math.max(session.hint, 1);
+      }
+      if (p === "next") advance();
+      if (p === "another")
+        open(
+          session.ex.template,
+          (session.ex.seed + 1) % 25,
+          session.format === "Review" ? "Guided Practice" : session.format,
+        );
+      if (p === "answer")
+        attempt(
+          session.kind === "error" ? value : session.options[Number(value)],
+        );
+      else if (p === "probe") attempt("");
+      else render();
+      focusMove();
+    };
+  }
+  function focusMove() {
+    if (!session || session.done) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const focus = session.accepted
+      ? $('[data-p="next"]')
+      : session.tried
+        ? $("#response input") || $("#probe") || $("#prompt")
+        : $("#prompt");
+    focus?.focus({ preventScroll: true });
+    if (session.accepted || session.tried)
+      focus?.scrollIntoView({ block: "nearest" });
+    else window.scrollTo(0, 0);
+  }
+  return (skill) => {
+    if (skill) {
+      mode = "Guided Practice";
+      topic = skill;
+      course = templates.find((t) => t.id === skill).course;
+      level = "";
+    }
+    session = null;
+    render();
+  };
+})();

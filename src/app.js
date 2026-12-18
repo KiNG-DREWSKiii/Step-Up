@@ -108,6 +108,12 @@
     let [a, ...rest] = button.dataset.act.split(":"),
       v = rest.join(":");
     switch (a) {
+      case "practice":
+        view = "practice";
+        render();
+        StepUp.renderPractice(v);
+        window.scrollTo(0, 0);
+        return;
       case "nav":
         view = v;
         active = null;

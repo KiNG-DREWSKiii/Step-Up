@@ -342,3 +342,71 @@ svg {
     min-width: 0;
   }
 }
+.studio {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+  margin: 24px 0;
+}
+#studio .panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#studio aside section + section,
+.evidence {
+  margin-top: 14px;
+}
+#studio label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+#studio select,
+#studio input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  min-width: 0;
+  font-weight: 400;
+}
+#studio select {
+  text-overflow: ellipsis;
+  background: var(--bg);
+}
+#studio .primary {
+  width: 100%;
+  margin: 6px 0;
+}
+#studio summary {
+  color: var(--blue);
+  cursor: pointer;
+  padding: 10px 0;
+}
+#studio progress {
+  width: 100%;
+  accent-color: var(--mint);
+  height: 10px;
+}
+#studio output {
+  color: var(--gold);
+}
+#studio article {
+  line-height: 1.5;
+}
+#studio #prompt {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 700px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  nav button {
+    padding: 7px 5px;
+  }
+  nav {
+    gap: 1px;
+  }
+  #studio .panel {
+    padding: 16px;
+  }
+}

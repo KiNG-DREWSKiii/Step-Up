@@ -17,7 +17,7 @@ StepUp.renderLibrary = function ({
   const { $, E, btn, tile } = StepUp.ui;
   const { S, day } = StepUp.progress;
   function nav() {
-    $("#nav").innerHTML = ["Learn", "Review", "Progress"]
+    $("#nav").innerHTML = ["Learn", "Practice", "Review", "Progress"]
       .map((n) =>
         btn(
           n,
@@ -29,6 +29,7 @@ StepUp.renderLibrary = function ({
   }
   nav();
   const app = $("#app");
+  if (view === "practice") return StepUp.renderPractice();
   if (view === "progress") {
     app.innerHTML = `<div class="eyebrow">Your progress</div><h1>Every move counts.</h1><div class="stats"><div class="panel"><b>${Object.keys(S.done).length * 10}</b>XP</div><div class="panel"><b>${B.filter(completed).length}</b>Problems</div><div class="panel"><b>${Object.keys(S.review).length}</b>To review</div></div><h2>Today's goal</h2><div class="panel"><div class="progress"><i style="width:${Math.min(100, (S.days[day()] || 0) * 20)}%"></i></div><p>${S.days[day()] || 0} / 5 moves</p></div><h2>Course mastery</h2>${Object.keys(
       C,
@@ -85,26 +86,59 @@ StepUp.renderLibrary = function ({
         c.toLowerCase().includes(q) ||
         C[c].some((u) => u.toLowerCase().includes(q)),
     );
-    html += `<h2>Course matches</h2><div class="grid">${cs.map((c) => tile(c, count(c) + " playable problems", "course:" + c)).join("")}</div>`;
+    html += `<h2>Course matches</h2><div class="grid">${cs.map((c) => tile(c, availability(c), "course:" + c)).join("")}</div>`;
     app.innerHTML = html;
     return;
   }
   html += `<div class="crumb">${btn("Disciplines", "home")}${major ? " / " + btn(major, "major:" + major) : ""}${path ? " / " + btn(path, "path:" + path) : ""}${course ? " / " + btn(course, "course:" + course) : ""}${unit ? " / " + E(unit) : ""}</div>`;
+  function generated(c, u) {
+    return StepUp.practice.templates.filter(
+      (t) => t.course === c && (!u || t.unit === u),
+    );
+  }
+  function availability(c, u) {
+    const fixed = count(c, u),
+      skills = generated(c, u).length;
+    return (
+      [
+        fixed && fixed + " library problems",
+        skills && skills + " generated skills",
+      ]
+        .filter(Boolean)
+        .join(" · ") || "Mapped · exercises not yet available"
+    );
+  }
   if (course) {
-    html += `<div class="eyebrow">Course library</div><h1>${E(course)}</h1><p>${count(course)} playable problems · ${C[course].length} mapped units</p>`;
+    html += `<div class="eyebrow">Course library</div><h1>${E(course)}</h1><p>${availability(course)} · ${C[course].length} mapped units</p>`;
     if (!unit) {
-      html += `<div class="grid">${C[course].map((u) => tile(u, count(course, u) ? count(course, u) + " problems" : "Mapped · exercises not yet available", "unit:" + u, count(course, u) ? "Practice available" : "")).join("")}</div>`;
+      html += `<div class="grid">${C[course].map((u) => tile(u, availability(course, u), "unit:" + u, count(course, u) || generated(course, u).length ? "Practice available" : "")).join("")}</div>`;
     } else {
       html +=
         `<h2>${E(unit)}</h2>` +
-        problemList(
-          B.filter(
-            (b) =>
-              b.course === course &&
-              b.unit === unit &&
-              (level === "All" || b.level === level),
-          ),
-        );
+        (generated(course, unit).length
+          ? '<h3>Generated practice</h3><div class="grid">' +
+            generated(course, unit)
+              .map((t) =>
+                tile(
+                  t.id.replaceAll("-", " "),
+                  t.level + " · 25 seeds",
+                  "practice:" + t.id,
+                  "Choose mode",
+                ),
+              )
+              .join("") +
+            "</div>"
+          : "") +
+        (count(course, unit) || !generated(course, unit).length
+          ? problemList(
+              B.filter(
+                (b) =>
+                  b.course === course &&
+                  b.unit === unit &&
+                  (level === "All" || b.level === level),
+              ),
+            )
+          : "");
     }
   } else if (major) {
     html += `<div class="eyebrow">Degree path</div><h1>${E(major)}</h1><p>Explore foundations, core subjects and electives. These are general study maps, not official degree requirements.</p>`;
@@ -120,7 +154,7 @@ StepUp.renderLibrary = function ({
         )
         .join("")}</div>`;
     } else {
-      html += `<h2>${E(path)}</h2><div class="grid">${P[major][path].map((c) => tile(c, C[c].length + " units · " + count(c) + " problems", "course:" + c, count(c) ? "Practice available" : "Mapped course")).join("")}</div>`;
+      html += `<h2>${E(path)}</h2><div class="grid">${P[major][path].map((c) => tile(c, C[c].length + " units · " + availability(c), "course:" + c, count(c) || generated(c).length ? "Practice available" : "Mapped course")).join("")}</div>`;
     }
   } else {
     const sequence = StepUp.sequence;

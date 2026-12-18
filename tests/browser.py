@@ -1,6 +1,7 @@
 """Run against the static app using an isolated loopback origin."""
 import os
 import threading
+from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
@@ -85,6 +86,19 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
     page.reload()
     click("nav:progress")
     assert str(result["moves"] * 10) in page.locator(".stats").inner_text()
+    click("nav:practice")
+    assert page.evaluate(Path("tests/practice/browser.js").read_text()) >= 100
+    page.reload()
+    click("nav:practice")
+    assert page.evaluate("StepUp.mastery.stats('dot').n") == 7
+    page.set_viewport_size({"width": 375, "height": 812})
+    fits()
+    page.locator('[data-filter=mode]').select_option('Visual Challenges')
+    page.locator('[data-filter=topic]').select_option('overlap')
+    page.locator('[data-p=begin]').click()
+    fits()
+    page.locator("#probe").press("ArrowRight")
+    assert page.locator("#probe").input_value() == "1"
     assert not errors, errors
     print(result)
     browser.close()
