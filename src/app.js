@@ -69,7 +69,8 @@
       steps,
     });
   }
-  let concept = "",
+  let setup = "",
+    concept = "",
     view = "home",
     major = "",
     path = "",
@@ -105,7 +106,7 @@
     active = B.find((b) => b.id === id);
     idx = i;
     reviewOnly = r;
-    if(r) think=false;
+    if (r) think = false;
     modelT =
       active.model === "iteration" ? 0.75 : active.model === "loss" ? 0.2 : 0.5;
     initStep();
@@ -179,6 +180,7 @@
         break;
 
       case "practice":
+        setup = v;
         view = "practice";
         render();
         StepUp.renderPractice(v);
@@ -190,6 +192,7 @@
         active = null;
         break;
       case "nav":
+        setup = "";
         view = v;
         if (["home", "learn"].includes(v)) {
           major = path = course = unit = "";
@@ -305,7 +308,7 @@
       window.scrollTo(0, 0);
   });
   function capture() {
-    const s = { view, major, path, course, unit, level, query, concept };
+    const s = { setup, view, major, path, course, unit, level, query, concept };
     if (active)
       s.fixed = {
         id: active.id,
@@ -321,6 +324,7 @@
         modelT,
       };
     else if (view === "practice") s.practice = StepUp.studio.capture();
+    else if (view === "profile") s.passport = StepUp.passportDraft.capture();
     else if (view === "pathway") s.ladder = StepUp.ladderState;
     else if (view === "rush")
       s.rush = StepUp.rushState || {
@@ -330,7 +334,7 @@
     return s;
   }
   function restore(s) {
-    ({ view, major, path, course, unit, level, query, concept } = s);
+    ({ setup, view, major, path, course, unit, level, query, concept } = s);
     active = null;
     StepUp.shell.nav(view);
     if (s.fixed) {
@@ -350,10 +354,11 @@
     else if (s.ladder) return StepUp.journey(s.ladder);
     else if (s.rush) return StepUp.rush(s.rush);
     render();
+    if (s.passport) StepUp.passportDraft.restore(s.passport);
   }
   function enter(hash) {
     active = null;
-    major = path = course = unit = query = concept = "";
+    major = path = course = unit = query = concept = setup = "";
     level = "All";
     const [page, a, b, f] = hash.slice(2).split("/").map(decodeURIComponent);
     view = [
@@ -369,6 +374,12 @@
     ].includes(page)
       ? page
       : "home";
+    if (page === "setup" && StepUp.practice.templates.some((t) => t.id === a)) {
+      view = "practice";
+      setup = a;
+      StepUp.shell.nav(view);
+      return StepUp.renderPractice(a);
+    }
     if (page === "exercise" && B.some((t) => t.id === Number(a))) {
       view = "learn";
       StepUp.shell.nav(view);

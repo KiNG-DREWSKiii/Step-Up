@@ -341,7 +341,7 @@ StepUp.renderPractice = (() => {
  <div class="progress"><i style="width:${(100 * (current - Number(!s.accepted))) / total}%"></i></div>
  <p>${E(format)} · ${exam ? "problem " + (exam.round + 1) + " of 3 · " : ""}move ${current} of ${total}</p>
  <div class="lesson"><section class="panel"><div class="eyebrow">Problem</div><div class="math">${E(ex.problem)}</div>${assisted && !exam && kind !== "visual" ? StepUp.playback.panel(ex) : ""}
- ${!exam ? StepUp.lessons.review(ex.id) : ""}${s.trail.length ? '<h2>Solution trail</h2><div class="trail">' + s.trail.map((x) => "<article>" + E(x) + "</article>").join("") + "</div>" : ""}</section>
+ ${s.trail.length ? '<h2>Solution trail</h2><div class="trail">' + s.trail.map((x) => "<article>" + E(x) + "</article>").join("") + "</div>" : ""}</section>
  <section class="panel">${
    s.done
      ? `<div class="eyebrow">Practice complete</div><h2>${E(label(t))}</h2>
@@ -355,7 +355,7 @@ StepUp.renderPractice = (() => {
  <div class="actions">${next}${assisted && !s.accepted && s.hint < 4 ? button("Hint " + (s.hint + 1), "hint") : ""}</div>
  ${assisted && !s.accepted ? button("Technique toolkit", "tool") : ""}
  ${s.tool ? "<p><strong>" + E(t.topic) + "</strong> · " + E(ex.rule) + "</p>" : ""}`
- }</section></div>${s.done ? analysis.review(s) : ""}${StepUp.report(ex.id, ex.seed, s.index, s.route)}`;
+ }${!exam ? StepUp.lessons.review(ex.id) : ""}</section></div>${s.done ? analysis.review(s) : ""}${StepUp.report(ex.id, ex.seed, s.index, s.route)}`;
   }
   function render() {
     StepUp.semester.track(session);

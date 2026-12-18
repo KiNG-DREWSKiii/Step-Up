@@ -234,6 +234,34 @@ ${select("Correct moves per day", "goal", [5, 3, 10, 15, 20])}
 
     form.elements.major.onchange = () =>
       update(new FormData(form).getAll("course"));
+    // Only academic fields enter history. Account, cloud and class forms stay out.
+    StepUp.passportDraft = {
+      capture: () => ({
+        fields: Object.fromEntries(new FormData(form)),
+        chosen: new FormData(form).getAll("course"),
+        topics: { ...topics },
+        status: { ...status },
+        skill: skill.value,
+        filter: $("#filter-courses").value,
+        offset: $("#courses").scrollTop,
+      }),
+      restore(d) {
+        for (const name of ["degree", "career", "major", "aim", "goal", "year"])
+          form.elements[name].value = d.fields[name];
+        for (const name of ["place", "streak", "advanced"])
+          form.elements[name].checked = Object.hasOwn(d.fields, name);
+        for (const key of Object.keys(topics)) delete topics[key];
+        Object.assign(topics, d.topics);
+        Object.assign(status, d.status);
+        update(d.chosen);
+        skill.value = d.skill;
+        skill.onchange();
+        const filter = $("#filter-courses");
+        filter.value = d.filter;
+        filter.oninput({ target: filter });
+        $("#courses").scrollTop = d.offset;
+      },
+    };
     form.onsubmit = (e) => {
       e.preventDefault();
       const data = new FormData(form);

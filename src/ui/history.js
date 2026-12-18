@@ -68,6 +68,7 @@ StepUp.history = function ({ capture, restore, enter }) {
           h.exercise ? "Rated problem" : h.page,
           "practice",
         );
+      else if (s.setup) nested(["setup", s.setup], "Practice", "practice");
     } else if (s.view === "pathway") {
       const j = s.ladder;
       if (j.id) nested(["map", j.id], StepUp.academic.title(j.id), "pathway");
@@ -97,6 +98,10 @@ StepUp.history = function ({ capture, restore, enter }) {
     s.open = Array.from(
       document.querySelectorAll("#app details"),
       (d) => d.open,
+    );
+    s.sliders = Array.from(
+      document.querySelectorAll("#app .transport input,#slices"),
+      (el) => el.value,
     );
     s.draft = $("#rated-form input, #probeForm input")?.value;
     return s;
@@ -183,6 +188,14 @@ StepUp.history = function ({ capture, restore, enter }) {
         document
           .querySelectorAll("#app details")
           .forEach((el, i) => (el.open = !!data.open?.[i]));
+        document
+          .querySelectorAll("#app .transport input,#slices")
+          .forEach((el, i) => {
+            if (data.sliders?.[i] !== undefined) {
+              el.value = data.sliders[i];
+              el.oninput?.({ target: el });
+            }
+          });
         const draft = $("#rated-form input, #probeForm input");
         if (draft && data.draft) draft.value = data.draft;
         header(describe(capture()), reload);
