@@ -2907,7 +2907,8 @@ StepUp.banks.push([
     unit: "Equilibrium",
     type: "Simply supported beam",
     level: "Standard",
-    problem: "6 m weightless beam simply supported at both ends, 12 kN downward point load 2 m from left support A.",
+    problem:
+      "6 m weightless beam simply supported at both ends, 12 kN downward point load 2 m from left support A.",
     steps: [
       {
         q: "Moment equation about A",
@@ -2961,7 +2962,8 @@ StepUp.banks.push([
     unit: "First law",
     type: "Closed system energy balance",
     level: "Standard",
-    problem: "A closed gas system with no change in bulk kinetic or potential energy absorbs 500 J of heat and performs 180 J of work.",
+    problem:
+      "A closed gas system with no change in bulk kinetic or potential energy absorbs 500 J of heat and performs 180 J of work.",
     steps: [
       {
         q: "Choose sign convention",

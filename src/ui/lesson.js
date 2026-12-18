@@ -1,6 +1,7 @@
 StepUp.renderLesson = function (
   {
     active,
+    nextLesson,
     idx,
     selected,
     think,
@@ -26,6 +27,6 @@ StepUp.renderLesson = function (
             `<article><strong>✓ ${i + 1}. ${E(s.q)}</strong><div class="math">${E(s.a)}</div><small>${E(s.why)}</small></article>`,
         )
         .join("") || "<p>Your accepted moves will appear here.</p>"
-    }</div></section><section class="panel">${done ? `<div class="eyebrow">Problem complete</div><h1>Nicely done.</h1><p>${E(b.tip)}</p><div class="actions">${btn("Another variation", "variant", "primary")}${btn("Back to course", "close")}</div>` : `<div class="eyebrow">Choose the next move</div><h2>${E(step.q)}</h2><div class="actions">${btn(think ? "Think first: on" : "Think first: off", "think")}</div>${revealed ? choices.map((a, i) => `<button class="choice ${selected === a ? (correct ? "correct" : "wrong") : ""}" data-act="answer:${i}" ${correct ? "disabled" : ""}>${E(a)}</button>`).join("") : btn("Reveal choices", "reveal", "primary")}${feedback ? `<div role="status" class="feedback ${correct ? "good" : "bad"}">${E(feedback)}</div>` : ""}${hint ? `<div class="feedback"><strong>Hint ${hint}</strong><p>${E(hint === 1 ? b.tip : step.why)}</p></div>` : ""}<div class="actions">${btn(hint ? "Next hint" : "Hint", "hint")}${correct ? btn(reviewOnly ? "Finish review" : "Continue →", "next", "primary") : ""}</div><details style="margin-top:20px"><summary>Technique toolkit</summary><p>${E(b.tip)}</p></details>`}</section></div>`;
+    }</div></section><section class="panel">${done ? `<div class="eyebrow">Problem complete</div><h1>Nicely done.</h1><p>${E(b.tip)}</p><div class="actions">${nextLesson ? btn("Next · " + nextLesson.course, "start:" + nextLesson.id, "primary") : btn(StepUp.sequence.includes(b) ? "Practice again" : "Another variation", "variant", "primary")}${btn("Back to course", "close")}</div>` : `<div class="eyebrow">Choose the next move</div><h2>${E(step.q)}</h2><div class="actions">${btn(think ? "Think first: on" : "Think first: off", "think")}</div>${revealed ? choices.map((a, i) => `<button class="choice ${selected === a ? (correct ? "correct" : "wrong") : ""}" data-act="answer:${i}" ${correct ? "disabled" : ""}>${E(a)}</button>`).join("") : btn("Reveal choices", "reveal", "primary")}${feedback ? `<div role="status" class="feedback ${correct ? "good" : "bad"}">${E(feedback)}</div>` : ""}${hint ? `<div class="feedback"><strong>Hint ${hint}</strong><p>${E(hint === 1 ? b.tip : step.why)}</p></div>` : ""}<div class="actions">${btn(hint ? "Next hint" : "Hint", "hint")}${correct ? btn(reviewOnly ? "Finish review" : "Continue →", "next", "primary") : ""}</div><details style="margin-top:20px"><summary>Technique toolkit</summary><p>${E(b.tip)}</p></details>`}</section></div>`;
   if (b.model) drawModel();
 };

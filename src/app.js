@@ -11,10 +11,12 @@
     });
   }
   function render() {
-    if (active)
+    if (active) {
+      const position = StepUp.sequence.indexOf(active);
       return StepUp.renderLesson(
         {
           active,
+          nextLesson: position >= 0 ? StepUp.sequence[position + 1] : null,
           idx,
           selected,
           think,
@@ -26,6 +28,7 @@
         },
         drawModel,
       );
+    }
     StepUp.renderLibrary({
       view,
       major,
@@ -78,7 +81,8 @@
     active = B.find((b) => b.id === id);
     idx = i;
     reviewOnly = r;
-    modelT = 0.5;
+    modelT =
+      active.model === "iteration" ? 0.75 : active.model === "loss" ? 0.2 : 0.5;
     initStep();
     render();
     window.scrollTo(0, 0);

@@ -62,12 +62,18 @@ StepUp.drawModel = function (b, idx, modelT, onChange) {
       .join("");
     label = "Binary search · active interval";
     foot = `Bounds [${lo},${hi}], midpoint ${mid}`;
+  } else {
+    ({ art, label, foot } = StepUp.convergencePlot(b, t));
   }
-  el.innerHTML = `<small>${E(label)}</small><svg viewBox="0 0 345 155" role="img" aria-label="${E(label)}">${m === "search" || m === "motion" ? "" : '<path d="M36 15V140H320" fill="none" stroke="#526478"/><path d="M36 85H316M36 30H316" stroke="#273547" stroke-dasharray="4 4"/>'}${art}</svg>${m === "search" ? "" : `<input type="range" min="0" max="1" step="0.01" value="${t}" aria-label="Explore model" id="model-slider">`}<small>${E(foot)}</small>`;
+  // Keep the range element mounted during a drag, including keyboard input.
+  const current = $("#model-slider");
+  if (current) {
+    el.querySelector(".plot").innerHTML = art;
+    el.lastElementChild.textContent = foot;
+    current.setAttribute("aria-valuetext", foot);
+    return;
+  }
+  el.innerHTML = `<small>${E(label)}</small><svg viewBox="0 0 345 155" role="img" aria-label="${E(label)}">${m === "search" || m === "motion" ? "" : '<path d="M36 15V140H320" fill="none" stroke="#526478"/><path d="M36 85H316M36 30H316" stroke="#273547" stroke-dasharray="4 4"/>'}<g class="plot">${art}</g></svg>${m === "search" ? "" : `<input type="range" min="0" max="1" step="0.01" value="${t}" aria-label="Explore model" aria-valuetext="${E(foot)}" id="model-slider">`}<small>${E(foot)}</small>`;
   let slider = $("#model-slider");
-  if (slider)
-    slider.onchange = (e) => {
-      onChange(Number(e.target.value));
-      $("#model-slider")?.focus();
-    };
+  if (slider) slider.oninput = (e) => onChange(Number(e.target.value));
 };

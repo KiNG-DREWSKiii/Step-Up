@@ -321,3 +321,24 @@ svg {
     padding-top: 12px;
   }
 }
+.sequence {
+  margin-top: 20px;
+}
+.sequence summary {
+  margin: 16px 0;
+  cursor: pointer;
+}
+.lesson > section,
+.grid > button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .lesson .trail {
+    max-height: 175px;
+    overflow: auto;
+  }
+  .bar input {
+    min-width: 0;
+  }
+}
