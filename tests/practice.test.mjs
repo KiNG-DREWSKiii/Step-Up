@@ -1,47 +1,70 @@
-import test from 'node:test'
-import assert from 'node:assert/strict'
-import app from './practice/load.mjs'
-const {match}=app.answers
-test('bounded grammar distinguishes constants, domain errors and equivalent forms',()=>{
- const equal=(v,a,c=false)=>match(v,{answer:a,constant:c})
- assert.ok(equal('6/8','3/4'))
- assert.ok(equal('3+x*(1+2x)+C','2*x^2+x+3',true))
- assert.ok(equal('sqrt(4)+sin(pi)','2'))
- assert.ok(equal('0.3333333','1/3'))
- assert.ok(!equal('0.333','1/3'))
- for(const x of ['x/x','0/0','1/0','sqrt(-1)','1+','alert(1)','ln(0)','2 3','1)'])assert.ok(!equal(x,'1'))
- assert.ok(!equal('x','x',true))
- assert.ok(!equal('x+C','x'))
-})
-import checks from './practice/checks.mjs'
-const {templates,generate}=app.practice
-test('every seed, path and accepted move agrees with reference values',()=>{
- const unique=new Set()
- assert.equal(templates.length,Object.keys(checks).length)
- for(const {id} of templates){
- for(const bad of [-1,25,1.2,NaN,'1'])assert.throws(()=>generate(id,bad))
- for(let seed=0;seed<25;seed++){
- const ex=generate(id,seed)
- assert.deepEqual(ex,generate(id,seed))
- assert.ok(!unique.has(ex.problem),id+' '+seed)
- unique.add(ex.problem)
- assert.ok(!ex.methods.includes(ex.trap))
- ex.paths.forEach((path,r)=>{
- const ref=checks[id](ex.a,ex.b,r)
- if(id==='primitive'){
- assert.deepEqual(Array.from(app.answers.parse(path[0].answer)),[0,...ref])
- return
- }
- assert.equal(path.length,ref.length,id)
- path.forEach((s,k)=>{
- const info=[id,seed,k,s.answer,ref[k]].join(' ')
- assert.ok(Number.isFinite(ref[k])&&Math.abs(Number(s.answer)-ref[k])<1e-10*Math.max(1,Math.abs(ref[k])),info)
- assert.ok(s.q&&s.why&&s.options.every(o=>Number.isFinite(Number(o))),info)
- assert.equal(s.options.filter(v=>match(v,s)).length,1,info)
- assert.equal(new Set(s.options.map(Number)).size,3,info)
- })
- if(r)assert.ok(match(path.at(-1).answer,ex.paths[0].at(-1)))
- })
- }
- }
-})
+import test from "node:test";
+import assert from "node:assert/strict";
+import app from "./practice/load.mjs";
+const { match } = app.answers;
+test("bounded grammar distinguishes constants, domain errors and equivalent forms", () => {
+  const equal = (v, a, c = false) => match(v, { answer: a, constant: c });
+  assert.ok(equal("6/8", "3/4"));
+  assert.ok(equal("3+x*(1+2x)+C", "2*x^2+x+3", true));
+  assert.ok(equal("sqrt(4)+sin(pi)", "2"));
+  assert.ok(equal("0.3333333", "1/3"));
+  assert.ok(!equal("0.333", "1/3"));
+  for (const x of [
+    "x/x",
+    "0/0",
+    "1/0",
+    "sqrt(-1)",
+    "1+",
+    "alert(1)",
+    "ln(0)",
+    "2 3",
+    "1)",
+  ])
+    assert.ok(!equal(x, "1"));
+  assert.ok(!equal("x", "x", true));
+  assert.ok(!equal("x+C", "x"));
+});
+import checks from "./practice/checks.mjs";
+const { templates, generate } = app.practice;
+test("every seed, path and accepted move agrees with reference values", () => {
+  const unique = new Set();
+  assert.equal(templates.length, Object.keys(checks).length);
+  for (const { id } of templates) {
+    for (const bad of [-1, 25, 1.2, NaN, "1"])
+      assert.throws(() => generate(id, bad));
+    for (let seed = 0; seed < 25; seed++) {
+      const ex = generate(id, seed);
+      assert.deepEqual(ex, generate(id, seed));
+      assert.ok(!unique.has(ex.problem), id + " " + seed);
+      unique.add(ex.problem);
+      assert.ok(!ex.methods.includes(ex.trap));
+      ex.paths.forEach((path, r) => {
+        const ref = checks[id](ex.a, ex.b, r);
+        if (id === "primitive") {
+          assert.deepEqual(Array.from(app.answers.parse(path[0].answer)), [
+            0,
+            ...ref,
+          ]);
+          return;
+        }
+        assert.equal(path.length, ref.length, id);
+        path.forEach((s, k) => {
+          const info = [id, seed, k, s.answer, ref[k]].join(" ");
+          assert.ok(
+            Number.isFinite(ref[k]) &&
+              Math.abs(Number(s.answer) - ref[k]) <
+                1e-10 * Math.max(1, Math.abs(ref[k])),
+            info,
+          );
+          assert.ok(
+            s.q && s.why && s.options.every((o) => Number.isFinite(Number(o))),
+            info,
+          );
+          assert.equal(s.options.filter((v) => match(v, s)).length, 1, info);
+          assert.equal(new Set(s.options.map(Number)).size, 3, info);
+        });
+        if (r) assert.ok(match(path.at(-1).answer, ex.paths[0].at(-1)));
+      });
+    }
+  }
+});
