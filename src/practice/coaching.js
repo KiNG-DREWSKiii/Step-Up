@@ -238,7 +238,76 @@ StepUp.coaching = (() => {
     }
     return list[s.hint - 1];
   }
+  const library = {
+    "Polynomial × exponential": [
+      "Which factor loses a degree when you differentiate it?",
+      "Try moving a derivative from the exponential to the polynomial.",
+      "Integrating an exponential preserves its shape, while differentiating a polynomial eventually eliminates it.",
+    ],
+    "Repeated IBP": [
+      "Count the degree of the polynomial before expanding anything.",
+      "Each application of integration by parts can lower that degree.",
+      "Keeping a table of signs and derivatives avoids losing a minus sign during the second pass.",
+    ],
+    "Distinct linear factors": lessons.fractions,
+    "Composite power": lessons.substitution,
+    "Exponential growth IVP": [
+      "Is the rate proportional to the current amount?",
+      "A constant relative growth rate suggests an exponential.",
+      "Division by the unknown quantity can discard a zero solution. Check it separately against the initial value.",
+    ],
+    "Integrating factor IVP": [
+      "What coefficient multiplies the unknown function after normalizing the derivative?",
+      "Look for the two terms of a product derivative.",
+      "The right multiplier turns the left side into a single derivative. Its own derivative must reproduce the coefficient term.",
+    ],
+    "Charging capacitor": [
+      "What voltage can the capacitor have immediately after switching?",
+      "Compare the initial voltage with the long-time limit.",
+      "For finite current the voltage is continuous. The difference from equilibrium decays rather than jumping to zero.",
+    ],
+    "Constant force from rest": [
+      "Do you know distance or time?",
+      "Work relates displacement to kinetic energy.",
+      "Only the component along displacement contributes. Work avoids solving for the elapsed time.",
+    ],
+    "Triangular matrix eigenvalues": [
+      "Which entries are zero on one side of the diagonal?",
+      "Subtracting a scalar identity preserves the triangular pattern.",
+      "The determinant of a triangular matrix is a product. Look for factors that can vanish.",
+    ],
+    "First-order low-pass sinusoid": [
+      "Separate the input frequency from its amplitude.",
+      "A sinusoid at steady state keeps its frequency through a stable linear time-invariant filter.",
+      "The complex gain encodes two effects. Its length changes amplitude while its angle shifts phase.",
+    ],
+    "Binary search trace": [
+      "Are both ends of the current interval included?",
+      "Sorted order lets a single comparison rule out a whole region.",
+      "If the midpoint misses, it cannot remain in the next interval. Retaining it can prevent termination.",
+    ],
+    "Bayes with rare event": [
+      "Which population is the question conditioning on?",
+      "Draw branches for the event and its complement.",
+      "A positive test can come from either branch. Counting only true positives gives the wrong denominator.",
+    ],
+    "Fixed bias and region check": [
+      "Which device region does the proposed equation assume?",
+      "Compare the predicted current with what the supply and load allow.",
+      "The assumed region determines the equation. A result outside that region means you must change the model.",
+    ],
+    "Two-resistor loaded node": lessons.node,
+    "Spherical charge symmetry": [
+      "Which charge lies inside your chosen radius?",
+      "A concentric Gaussian sphere makes the field magnitude constant across the surface.",
+      "Gauss’s law counts enclosed charge. Using the whole charge inside the object changes the radial dependence.",
+    ],
+  };
   function fixed(b, i, n) {
+    const guide = library[b.type];
+    if (guide && n < 4) return guide[n - 1];
+    if (n === 1 && i > 0)
+      return "Read your last accepted line. What does it tell you about the next quantity?";
     return [
       "What are you solving for? Which information has already been used?",
       "Look for the relationship behind this step — " + b.type,

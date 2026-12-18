@@ -31,7 +31,7 @@ StepUp.playback = (() => {
   }
   function panel(ex) {
     if (!titles[ex.id]) return "";
-    return `<details class="motion"><summary>${titles[ex.id]}</summary><div class="frame"></div>${controls()}<p>${
+    return `<details class="motion"><summary>${titles[ex.id]} · visual aid</summary><div class="frame"></div>${controls()}<p>${
       {
         harmonics:
           "Blue and gold show the individual waves. At each time, add their signed heights to get the green signal. Its period is 2π.",

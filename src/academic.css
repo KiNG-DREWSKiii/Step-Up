@@ -130,3 +130,17 @@
   font-variant-numeric: tabular-nums;
   font-size: 0.95rem;
 }
+#app input[type="file"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0.65rem 0;
+}
+#app aside details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#app aside {
+  min-width: 0;
+}
