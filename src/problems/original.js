@@ -224,7 +224,7 @@ StepUp.banks.push([
         why: "τ=RC; kilo times micro is milli.",
       },
       {
-        q: "Write capacitor voltage",
+        q: "Write capacitor voltage with t in milliseconds",
         a: "v=10(1−e^(−t/2))",
         wrong: ["v=10e^(−t/2)", "v=10(1+e^(−t/2))"],
         why: "Time t is in ms; voltage starts at zero and approaches 10.",
@@ -351,7 +351,7 @@ StepUp.banks.push([
       "Sorted array [2, 4, 6, 8, 10, 12, 14, 16, 18]; find 16. Zero-based indices.",
     steps: [
       {
-        q: "Initial midpoint",
+        q: "Initial midpoint (use the lower midpoint throughout)",
         a: "4",
         wrong: ["5", "8"],
         why: "floor((0+8)/2)=4.",
@@ -701,7 +701,7 @@ StepUp.banks.push([
         why: "τ=RC; kilo times micro is milli.",
       },
       {
-        q: "Write capacitor voltage",
+        q: "Write capacitor voltage with t in milliseconds",
         a: "v=10(1−e^(−t/3))",
         wrong: ["v=10e^(−t/3)", "v=10(1+e^(−t/3))"],
         why: "Time t is in ms; voltage starts at zero and approaches 10.",
@@ -828,7 +828,7 @@ StepUp.banks.push([
       "Sorted array [3, 6, 9, 12, 15, 18, 21, 24, 27]; find 24. Zero-based indices.",
     steps: [
       {
-        q: "Initial midpoint",
+        q: "Initial midpoint (use the lower midpoint throughout)",
         a: "4",
         wrong: ["5", "8"],
         why: "floor((0+8)/2)=4.",
@@ -1148,7 +1148,7 @@ StepUp.banks.push([
         why: "τ=RC; kilo times micro is milli.",
       },
       {
-        q: "Write capacitor voltage",
+        q: "Write capacitor voltage with t in milliseconds",
         a: "v=10(1−e^(−t/4))",
         wrong: ["v=10e^(−t/4)", "v=10(1+e^(−t/4))"],
         why: "Time t is in ms; voltage starts at zero and approaches 10.",
@@ -1276,7 +1276,7 @@ StepUp.banks.push([
       "Sorted array [4, 8, 12, 16, 20, 24, 28, 32, 36]; find 32. Zero-based indices.",
     steps: [
       {
-        q: "Initial midpoint",
+        q: "Initial midpoint (use the lower midpoint throughout)",
         a: "4",
         wrong: ["5", "8"],
         why: "floor((0+8)/2)=4.",
@@ -1596,7 +1596,7 @@ StepUp.banks.push([
         why: "τ=RC; kilo times micro is milli.",
       },
       {
-        q: "Write capacitor voltage",
+        q: "Write capacitor voltage with t in milliseconds",
         a: "v=10(1−e^(−t/5))",
         wrong: ["v=10e^(−t/5)", "v=10(1+e^(−t/5))"],
         why: "Time t is in ms; voltage starts at zero and approaches 10.",
@@ -1724,7 +1724,7 @@ StepUp.banks.push([
       "Sorted array [5, 10, 15, 20, 25, 30, 35, 40, 45]; find 40. Zero-based indices.",
     steps: [
       {
-        q: "Initial midpoint",
+        q: "Initial midpoint (use the lower midpoint throughout)",
         a: "4",
         wrong: ["5", "8"],
         why: "floor((0+8)/2)=4.",
@@ -2044,7 +2044,7 @@ StepUp.banks.push([
         why: "τ=RC; kilo times micro is milli.",
       },
       {
-        q: "Write capacitor voltage",
+        q: "Write capacitor voltage with t in milliseconds",
         a: "v=10(1−e^(−t/6))",
         wrong: ["v=10e^(−t/6)", "v=10(1+e^(−t/6))"],
         why: "Time t is in ms; voltage starts at zero and approaches 10.",
@@ -2172,7 +2172,7 @@ StepUp.banks.push([
       "Sorted array [6, 12, 18, 24, 30, 36, 42, 48, 54]; find 48. Zero-based indices.",
     steps: [
       {
-        q: "Initial midpoint",
+        q: "Initial midpoint (use the lower midpoint throughout)",
         a: "4",
         wrong: ["5", "8"],
         why: "floor((0+8)/2)=4.",
@@ -2492,7 +2492,7 @@ StepUp.banks.push([
         why: "τ=RC; kilo times micro is milli.",
       },
       {
-        q: "Write capacitor voltage",
+        q: "Write capacitor voltage with t in milliseconds",
         a: "v=10(1−e^(−t/7))",
         wrong: ["v=10e^(−t/7)", "v=10(1+e^(−t/7))"],
         why: "Time t is in ms; voltage starts at zero and approaches 10.",
@@ -2620,7 +2620,7 @@ StepUp.banks.push([
       "Sorted array [7, 14, 21, 28, 35, 42, 49, 56, 63]; find 56. Zero-based indices.",
     steps: [
       {
-        q: "Initial midpoint",
+        q: "Initial midpoint (use the lower midpoint throughout)",
         a: "4",
         wrong: ["5", "8"],
         why: "floor((0+8)/2)=4.",
@@ -2907,7 +2907,7 @@ StepUp.banks.push([
     unit: "Equilibrium",
     type: "Simply supported beam",
     level: "Standard",
-    problem: "6 m beam, 12 kN downward point load 2 m from left support A.",
+    problem: "6 m weightless beam simply supported at both ends, 12 kN downward point load 2 m from left support A.",
     steps: [
       {
         q: "Moment equation about A",
@@ -2937,7 +2937,7 @@ StepUp.banks.push([
     unit: "Continuity",
     type: "Incompressible pipe contraction",
     level: "Standard",
-    problem: "A₁=8 cm², v₁=2 m/s, A₂=2 cm².",
+    problem: "Steady incompressible flow. A₁=8 cm², v₁=2 m/s, A₂=2 cm².",
     steps: [
       {
         q: "Choose equation",
@@ -2961,7 +2961,7 @@ StepUp.banks.push([
     unit: "First law",
     type: "Closed system energy balance",
     level: "Standard",
-    problem: "A gas absorbs 500 J of heat and performs 180 J of work.",
+    problem: "A closed gas system with no change in bulk kinetic or potential energy absorbs 500 J of heat and performs 180 J of work.",
     steps: [
       {
         q: "Choose sign convention",
@@ -3322,7 +3322,7 @@ StepUp.banks.push([
       "Ideal buck converter in continuous conduction: Vin=24 V, duty D=2/10, load R=6 Ω.",
     steps: [
       {
-        q: "Steady-state voltage relation",
+        q: "Which steady-state law holds for every duty ratio between 0 and 1?",
         a: "Vout=D Vin",
         wrong: ["Vout=Vin/D", "Vout=Vin(1−D)"],
         why: "Inductor volt-second balance for ideal buck.",
@@ -3749,7 +3749,7 @@ StepUp.banks.push([
       "Ideal buck converter in continuous conduction: Vin=24 V, duty D=3/10, load R=6 Ω.",
     steps: [
       {
-        q: "Steady-state voltage relation",
+        q: "Which steady-state law holds for every duty ratio between 0 and 1?",
         a: "Vout=D Vin",
         wrong: ["Vout=Vin/D", "Vout=Vin(1−D)"],
         why: "Inductor volt-second balance for ideal buck.",
@@ -4176,7 +4176,7 @@ StepUp.banks.push([
       "Ideal buck converter in continuous conduction: Vin=24 V, duty D=4/10, load R=6 Ω.",
     steps: [
       {
-        q: "Steady-state voltage relation",
+        q: "Which steady-state law holds for every duty ratio between 0 and 1?",
         a: "Vout=D Vin",
         wrong: ["Vout=Vin/D", "Vout=Vin(1−D)"],
         why: "Inductor volt-second balance for ideal buck.",
@@ -4603,7 +4603,7 @@ StepUp.banks.push([
       "Ideal buck converter in continuous conduction: Vin=24 V, duty D=5/10, load R=6 Ω.",
     steps: [
       {
-        q: "Steady-state voltage relation",
+        q: "Which steady-state law holds for every duty ratio between 0 and 1?",
         a: "Vout=D Vin",
         wrong: ["Vout=Vin/D", "Vout=Vin(1−D)"],
         why: "Inductor volt-second balance for ideal buck.",
