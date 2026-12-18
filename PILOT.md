@@ -33,3 +33,16 @@ The practice window contains up to 1,000 recent generated sessions. The report e
 | Comprehension | Paired 1–5 self-reports, distinct from demonstrated performance. |
 
 Report raw denominators, missingness, item-level paired outcomes and supervisor notes. Review method differences within each pair. Fixed order, task difficulty, self-selection, repeat exposure and a small item set limit interpretation. Do not infer causal impact, general proficiency or long-term retention from these observations.
+
+## Phase 7 facilitator run sheet
+
+Print [the two-page session sheet](pilot/session.html) locally. Page one is the student guide. Page two is optional feedback. Use an isolated guest profile for the learning study. Use the synthetic classroom separately to rehearse roles. Do not use a shared demonstration account for a participant's return visit.
+
+1. **Prepare, 5 minutes.** Confirm approvals, consent and withdrawal procedure. Assign a random session code. Record build, device, access needs and whether the student needs an alternate format. Keep identity linkage out of the response sheet. Explain that software and reasoning prompts are being evaluated. Offer breaks and extra time.
+2. **Baseline, about 8 minutes.** Use the pre-training sequence before practice. Preserve comparable aid conditions at follow-up. Do not coach until the form is complete.
+3. **Observe, about 15 minutes.** Ask the student to find an enrolled unit, justify the next transformation, request a hint, leave, resume and finish. Use the training links above for the paired concepts. Observe one independent variant. Mark each task unaided, prompted, blocked or skipped. Note any answer formatting problem and the exact exercise variant. Avoid leading questions.
+4. **Check transfer, about 8 minutes.** Complete the post-training check. For one worked problem ask what assumption permitted the method and what would make it fail. Separately record whether they gave no rationale, a plausible rationale with a gap, or a correct rationale including a check. Keep these qualitative observations separate from automated correctness.
+5. **Debrief, 5 minutes.** Provide the optional sheet. Ask what the student would do next without the facilitator. Collect paper privately or offer an approved accessible alternative. Record only consented information. Do not use public issues, chat screenshots or unapproved survey services.
+6. **Follow-up.** Use the same approved profile and the delayed check after the interval specified above. Do not count incomplete visits as successes. Return or securely destroy paper at the approved deadline.
+
+After each session the facilitator reviews feedback, removes identifying details and transfers only minimal observations into restricted institutional storage. Classify each finding as a blocker, a significant learning obstacle or polish. Record frequency, anonymous task, impact, owner, proposed correction and regression check. Review blockers before continuing. Report sample sizes and nonresponses. Do not claim an effect from this usability exercise.

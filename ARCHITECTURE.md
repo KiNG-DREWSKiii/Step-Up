@@ -36,3 +36,9 @@ For a university rollout, evaluate institutional OIDC with a managed PostgreSQL 
 Users own their progress. Registration creates students only. An operator promotes instructors. Instructors own rooms and jobs. An 80-bit invitation enrolls a student into a room, including its existing assignments. The server checks membership and derives a seed from the assignment ID and internal student ID. Collisions are possible among the 25 variants. The trusted catalog reloads the generator and grades a single verified submission. The job and user form a unique key. Only the instructor receives class submissions, and each student sees their own. Instructors never receive personal progress snapshots. Any client can inspect public exercise code, so the service cannot enforce exam integrity.
 
 Exports include the current stores and authorized class records. Password-confirmed deletion cascades to sessions, memberships and results. Deleting an instructor also removes their classes, tasks and associated submissions. Backups and copies already exported require separate retention controls.
+
+## Phase 7 boundaries
+
+The coaching module selects existing skills for mixed exams and supplies hint stages without changing answer keys. The last attempted seed is an optional field in the current skill store. Existing records fall back to the prior selection rule until the next attempt. Independent milestones derive from the existing session history and preserve the underlying scores.
+
+The demonstration entry point supplies an optional sandbox factory to the HTTP service. The service refuses that factory with a disk database. The normal entry point supplies no factory. Demo requests can choose one of two roles within a browser-specific classroom. No demonstration session creates production users or reads the operator's DATABASE. See [the security self-audit](AUDIT.md) for remaining risks.

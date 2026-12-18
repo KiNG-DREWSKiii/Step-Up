@@ -40,3 +40,22 @@ Open http://127.0.0.1:3100/ using that exact hostname. The server binds IPv4 loo
 GitHub Pages cannot run this server. A separate HTTPS origin serving both the app and API is required. Use the exact public origin with no trailing slash in ORIGIN. Run a single process as an unprivileged user on loopback behind a TLS reverse proxy that preserves Host, Origin and cookies. Forward requests to the configured PORT at the root path. Disable response caching and request-body logging. Set a 4 MiB request limit and per-client throttles. Keep DATABASE on persistent encrypted storage outside public assets. Configure encrypted backups, restore testing, expiry and deletion propagation. Rehearse upgrades against a copy before changing schema or generator semantics.
 
 The localhost implementation has no password recovery, MFA, institutional identity verification, invitation rotation, audit trail or horizontally distributed lockout service. The in-process authentication throttle is shared behind a proxy. Require managed identity or a reviewed equivalent, access review, abuse controls and an approved privacy agreement before external enrollment. Run the same-origin, cookie, conflict, membership and deletion tests against staging over HTTPS. No production backend or cloud synchronization endpoint has been provisioned or certified.
+
+## Phase 7 synthetic staging
+
+The personal review preview on authenticated port 3000 uses a separate snapshot of index.html, src and server. The launcher restarts it when this workspace wakes. Only the environment owner can use that personal URL. The external proxy, session cookies on the founder's device and uninterrupted uptime are not certified. Use the following equivalent local staging service to rehearse without the hosted preview.
+
+```sh
+node server/stage.mjs
+```
+
+Open http://127.0.0.1:3101/ on the same machine. The launcher supplies CODEX_PREVIEW_HOST only for Cloud. Leave it unset for local use. This command always uses a fresh in-memory SQLite database, irrespective of DATABASE. Do not publish the demo service to the internet. It permits role switching by design.
+
+1. Choose the demo banner or open Profile and select **Open student demo**. The page reloads with a synthetic semester. Open the banner again for **Signals lab · Demonstration**.
+2. Check a completed Ohm's law task and solve the pending node-voltage task. If the source is V through R ohms with 1 Ω to ground, enter V/(R+1) with numerical values. One verified response counts.
+3. Choose **Open instructor demo**. Reopen the banner and inspect the skill summary. Assign another variant and switch back to the student. Another isolated browser should show a fresh class.
+4. Return to guest mode for the independent learning check. To obtain a fresh demonstration class use a new browser profile. Do not clear ordinary guest progress.
+
+Demo identities use no passwords. Their random sandbox cookie groups roles in one browser. Data disappears on process restart. Sandbox access is limited to 24 hours, with expired groups removed on subsequent demo entry. At most 100 active groups are admitted. Sign-out revokes the current account session. The demonstration cookie permits reopening one's synthetic roles. Never type actual student details. Normal account mode has no demo endpoint. The private preview and the GitHub static artifact intentionally differ in account capability.
+
+For a rollback, stop only the staging instance and restage the previously reviewed snapshot. Restart the demo to reseed it. Do not change main or use a real database for this procedure.

@@ -1,5 +1,7 @@
 # Step Up
 
+[Phase 7 release decision](RELEASE.md) · [Product and mathematical audit](AUDIT.md) · [Student guide](pilot/session.html) · [Synthetic staging](DEPLOYMENT.md#phase-7-synthetic-staging)
+
 Practice undergraduate STEM by choosing and justifying one move at a time. Each accepted move joins a solution trail. Missed moves go into a review queue with the earlier reasoning intact.
 
 ## Try it

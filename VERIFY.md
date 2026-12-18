@@ -96,3 +96,17 @@ Run the [README test commands](README.md#tests). The existing suites check all 5
 ### Delayed recall follow-up
 
 The pilot compares the new start with the latest recorded independent finish for the same skill. Tests include a long first session, one millisecond below the cutoff, exactly 24 hours, a repeated seed, a changed skill, another mode, an intervening completion and missing finish times. The browser scenario completes an independent Ohm's law exercise, reloads, advances the simulated student clock and launches seed 0 after seed 24. This tests scheduling logic only. A seed change cannot establish unfamiliarity or demonstrate retention.
+
+## Phase 7 audit
+
+The [audit](AUDIT.md) records the representative derivations and difficulty review. Run the existing README commands plus the following from the project root with Chrome installed. Use a disposable working directory for the axe package.
+
+```sh
+export CHROMIUM="$(command -v chromium || command -v google-chrome)"
+python tests/staging.py
+audit_dir="$(mktemp -d)"
+npm install --prefix "$audit_dir" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+AXE="$audit_dir/node_modules/axe-core/axe.min.js" python tests/accessibility.py
+```
+
+The axe dependency is test-only. The new Node checks compare integration limits and scale factors, the initial response and slope, impulse jump conditions and the phase obtained by Cartesian reconstruction. The staged classroom test checks role switching within one browser and separation across isolated profiles. These checks supplement the original regression suites.

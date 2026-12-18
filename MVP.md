@@ -1,4 +1,6 @@
-# Step Up · Phase 6 release candidate
+# Step Up · Phase 7 release candidate
+
+See the [Phase 7 checklist](RELEASE.md), [audit](AUDIT.md) and [student session sheet](pilot/session.html). Milestones now require two distinct independent completions without help or retries plus a practice score of 70.
 
 **Decision** — Ready for review with synthetic data. University deployment and any use of identifiable education records remain on hold. The review branch is `development/reasoning`. Production Pages stays on main.
 

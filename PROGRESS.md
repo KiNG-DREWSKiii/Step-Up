@@ -165,3 +165,15 @@ See [deployment](DEPLOYMENT.md) for local setup, [architecture](ARCHITECTURE.md)
 ### Phase 6 follow-up
 
 Changed the pilot delay from a start-time estimate to a recorded finish-to-start interval. Profile now offers an independent variant when a skill is due. Existing records without completion timestamps retain their original practice evidence. No assessment, rating or curriculum keys changed.
+
+## Phase 7 · Audit and release preparation
+
+Started from 5e86e9e. Review [the audit](AUDIT.md), [the decision checklist](RELEASE.md), [the protocol](PILOT.md) and [staging instructions](DEPLOYMENT.md). No main deployment or student enrollment.
+
+- c8b552b clarified notation and physical checks, sequenced mixed exams, staged hints and added independent mathematical checks.
+- 3c7d2da required two independent variants for milestones, corrected seed progression and distinguished observed ratings from unattempted skills.
+- f9f3cdc added a disposable staging service and verified student and instructor isolation.
+- 9b81860 simplified student entry, Courses, Practice and Progress. Added automated keyboard, axe and width checks. Fixed the duplicate Practice action caught by the original touch test.
+- c956c4a recorded evidence and supplied a printable student guide and feedback sheet.
+
+Local verification passed 25 Node tests, 61 symbolic fixed cases, 24 symbolic families across 25 seeds, physical residuals, branching checks, all 531 fixed moves, the synthetic role test, Chromium and Firefox product journeys, and both the original and expanded accessibility checks. WebKit is covered by GitHub Actions. The personal staging listener returned the demo bootstrap, accepted a synthetic role request with the configured origin and returned 404 for backend source. This does not verify the external proxy path on a participant's device.
