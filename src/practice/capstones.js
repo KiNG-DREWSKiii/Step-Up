@@ -159,14 +159,16 @@ StepUp.capstones = (() => {
       const x = a ** 3 + 3 * a,
         y = 3 * a * a + 1;
       return [
-        `A two-channel filter repeatedly applies M = [[${a},1],[1,${a}]] / ${b} to the column (1,0). Find the first component after three applications. Check that both modes decay.`,
+        `A two-channel filter repeatedly applies M = [[${a},1],[1,${a}]] / ${b} to the column (1,0). Find the first component after three applications. Determine which modes decay under repeated application.`,
         "The sum and difference evolve independently. Direct multiplication provides a separate check.",
         "Cube every entry of M separately",
         [
           "Largest eigenvalue of M?",
           (a + 1) / b,
           a / b,
-          "Equal inputs give the row sum. Both eigenvalues are positive and below one.",
+          a + 1 === b
+            ? "Equal inputs give the row sum. The symmetric mode persists because its scale is exactly one. The difference mode decays."
+            : "Equal inputs give the row sum. Both eigenvalues lie strictly between zero and one, so both modes decay.",
         ],
         [
           "Decompose into symmetric and antisymmetric modes",

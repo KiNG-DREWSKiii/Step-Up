@@ -8,6 +8,7 @@ const blind = new Set(
     " ",
   ),
 );
+for (const t of S.capstones) blind.add(t.id);
 const ledger = "verification.json";
 const records = {};
 for (const t of S.academic.all) {
@@ -24,6 +25,8 @@ for (const t of S.academic.all) {
     : null;
   const hash = createHash("sha256");
   for (const ex of items) {
+    if (t.id === "summit-mix" && ex.seed === 4)
+      assert.match(ex.paths[0][0].why, /persists/);
     const hints = S.coaching.layers(ex);
     assert.equal(new Set(hints).size, 4, t.id);
     assert(

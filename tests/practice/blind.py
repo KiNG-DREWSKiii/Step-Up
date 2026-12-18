@@ -45,7 +45,7 @@ def solve(problem):
         assert r>0 and two==2
         area=2*pi*r
         return [[area,2*pi*v/area]], "V/m"
-    if problem.startswith("A ") and "cart at" in problem:
+    if problem.startswith("A ") and "cart at" in problem and "cart moving" not in problem:
         m,v,k=n
         assert min(m,k)>0
         u=m*v/(m+k)
@@ -61,6 +61,66 @@ def solve(problem):
         costs=paths("S")
         assert len(costs)==3
         return [[costs[0],costs[2],min(costs)]],""
+    if problem.startswith("At time t"):
+        start, rate, a, b = n
+        assert start==0 and 0<a<b and b-a==1
+        integral=rate*math.log1p((b-a)/a)/(b-a)
+        return [[2,rate/(b-a),1,integral],[2,1/a,rate,integral]],"mg"
+    if problem.startswith("Temperature rise"):
+        a,b,t0,y0=n
+        assert a>0 and t0==y0==0
+        slope=b/a
+        lag=-slope*math.expm1(-a)/a
+        return [[slope,slope,slope/a,lag]]*2,"K"
+    if problem.startswith("A two-channel"):
+        a,u,v,d,b,x,y=n
+        assert u==v==1 and a==d and (x,y)==(1,0)
+        hi,lo=(a+u)/b,(d-v)/b
+        assert 0<lo<hi<=1
+        if hi==1:
+            assert "both modes decay" not in problem
+        for _ in range(2):
+            x,y=(a*x+u*y)/b,(v*x+d*y)/b
+        out=(a*x+u*y)/b
+        assert math.isclose(out,(hi**3+lo**3)/2)
+        return [[hi,lo,.5,out],[hi,x,y,out]],""
+    if problem.startswith("A stable filter"):
+        num,offset,a,b,w,period=n
+        assert w==period==2 and offset==num==1
+        low=num/(offset+1j)
+        high=num/(offset+w*1j)
+        power=((a*abs(low))**2+(b*abs(high))**2)/2
+        return [[0,abs(low)**2,abs(high)**2,power],[0,a*low.real,b*high.real,power]],""
+    if problem.startswith("At t=0"):
+        start,v,r,c,s,t=n
+        assert start==0 and min(r,c,s,t)>0
+        eq=v*s/(r+s)
+        resistance=1/(1/r+1/s)
+        tau=resistance*c
+        energy=c*(eq*math.expm1(-t/tau))**2/2
+        return [[eq,resistance,tau,energy],[eq,v/r/c,1/tau,energy]],"μJ"
+    if problem.startswith("An insulating sphere"):
+        radius,k=n
+        assert radius>0
+        center=k*radius**3/3
+        surface=k*radius**3/4
+        delta=center-surface
+        return [[4,k/4,surface/radius,delta],[4,center,surface,delta]],"V"
+    if problem.startswith("A ") and "cart moving" in problem:
+        m,v,k,h,g=n
+        assert min(m,k,h,g)>0
+        u=m*v/(m+k)
+        t=math.sqrt(2*h/g)
+        speed=math.hypot(u,g*t)
+        return [[u,t,g*t,speed],[u,(m+k)*u*u/2,(m+k)*g*h,speed]],"m/s"
+    if problem.startswith("A directed network"):
+        a,b,c,d=n
+        assert min(n)>0
+        raw=min(a+b,c+d)
+        left=min(a/2+b,a+b/2)
+        right=min(c/2+d,c+d/2)
+        win=min(left,right)
+        return [[raw,left,right,win],[raw,a/2,min(a+b/2,c+d/2),win]],""
     raise ValueError(problem)
 
 

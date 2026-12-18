@@ -955,7 +955,7 @@
     "version": "5f664ee7466fb06844b0ab5203c61eab813681c1eadb8457b0b837c511741fc2",
     "seeds": 25,
     "routes": 2,
-    "math": "physical/numerical capstone grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -963,15 +963,15 @@
     "version": "2536f5c014745262d2d1ca51f6fbeba8b5af7720c860c1652c0978596431da52",
     "seeds": 25,
     "routes": 2,
-    "math": "physical/numerical capstone grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
   "summit-mix": {
-    "version": "efc66203c91d7db09be659c3bb05222d7bbc442d03db8d25a016e97adc3b75d4",
+    "version": "b822626eeb153e4b70004950e5083e084e749d02061a15c5a2cf853924664dac",
     "seeds": 25,
     "routes": 2,
-    "math": "physical/numerical capstone grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -979,7 +979,7 @@
     "version": "153bcb6c21abebf253cad4e7b1069d788572958c774963c870497e5a3c6d86c6",
     "seeds": 25,
     "routes": 2,
-    "math": "physical/numerical capstone grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -987,7 +987,7 @@
     "version": "fc10ba117e8ca86157f283f2e48af533c3c1a6091041bee407a010c0798d7108",
     "seeds": 25,
     "routes": 2,
-    "math": "physical/numerical capstone grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -995,7 +995,7 @@
     "version": "eeab485f10c5f2bc4d81467ae6291f0ba1fd173ff959abf9097c70965e14c843",
     "seeds": 25,
     "routes": 2,
-    "math": "physical/numerical capstone grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -1003,7 +1003,7 @@
     "version": "917788fddc53136d3533c8923010824dd7c41fee29e11f500effb843484c0512",
     "seeds": 25,
     "routes": 2,
-    "math": "physical/numerical capstone grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -1011,7 +1011,7 @@
     "version": "dde649431d9ebe0e0d25bff336b6ed48f65406c59eb11195d1c79e281f0f0fe7",
     "seeds": 25,
     "routes": 2,
-    "math": "physical/numerical capstone grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   }
