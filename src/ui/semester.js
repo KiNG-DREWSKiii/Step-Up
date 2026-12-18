@@ -43,6 +43,18 @@ StepUp.shell = (() => {
     for (const [t, text] of index)
       if (text.includes(q))
         tiles.push(tile(t.topic, t.course, "practice:" + t.id, t.level));
+    for (const m of StepUp.library.modules)
+      if (
+        [
+          m.title,
+          ...m.skills,
+          ...m.skills.map((k) => StepUp.training.find(k).unit),
+        ]
+          .join(" ")
+          .toLowerCase()
+          .includes(q)
+      )
+        tiles.unshift(tile(m.title, "Concept lesson", "concept:" + m.id));
     return tiles.length
       ? `<h2>Disciplines, units & techniques</h2><div class="grid">${tiles.join("")}</div>`
       : "";

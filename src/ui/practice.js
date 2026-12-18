@@ -341,7 +341,7 @@ StepUp.renderPractice = (() => {
  <div class="progress"><i style="width:${(100 * (current - Number(!s.accepted))) / total}%"></i></div>
  <p>${E(format)} · ${exam ? "problem " + (exam.round + 1) + " of 3 · " : ""}move ${current} of ${total}</p>
  <div class="lesson"><section class="panel"><div class="eyebrow">Problem</div><div class="math">${E(ex.problem)}</div>${assisted && !exam && kind !== "visual" ? StepUp.playback.panel(ex) : ""}
- ${s.trail.length ? '<h2>Solution trail</h2><div class="trail">' + s.trail.map((x) => "<article>" + E(x) + "</article>").join("") + "</div>" : ""}</section>
+ ${!exam ? StepUp.lessons.review(ex.id) : ""}${s.trail.length ? '<h2>Solution trail</h2><div class="trail">' + s.trail.map((x) => "<article>" + E(x) + "</article>").join("") + "</div>" : ""}</section>
  <section class="panel">${
    s.done
      ? `<div class="eyebrow">Practice complete</div><h2>${E(label(t))}</h2>
@@ -557,8 +557,9 @@ StepUp.renderPractice = (() => {
       hub: hub.capture(),
     }),
     assist() {
-      if (session && !session.accepted && !session.done) {
+      if (session && !session.done) {
         session.usedTool = true;
+        session.conceptUsed = true;
         StepUp.semester.track(session);
       }
     },

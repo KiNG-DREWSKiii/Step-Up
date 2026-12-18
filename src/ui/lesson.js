@@ -19,7 +19,7 @@ StepUp.renderLesson = function (
     step = b.steps[idx],
     correct = StepUp.math.isCorrect(step, selected);
   $("#app").innerHTML =
-    `<div class="bar"><span class="tag">${E(b.level)}</span><small>${E(b.course)} · ${E(b.unit)}</small></div><div class="progress"><i style="width:${(idx / b.steps.length) * 100}%"></i></div><p>${done ? "Complete" : `Move ${idx + 1} of ${b.steps.length}`} · ${E(b.type)}</p><div class="lesson"><section class="panel"><div class="eyebrow">The position</div><div class="math">${E(b.problem)}</div>${b.model ? `<div id="model" class="visual"></div>` : ""}<h2>Solution trail</h2><div class="trail">${
+    `<div class="bar"><span class="tag">${E(b.level)}</span><small>${E(b.course)} · ${E(b.unit)}</small></div><div class="progress"><i style="width:${(idx / b.steps.length) * 100}%"></i></div><p>${done ? "Complete" : `Move ${idx + 1} of ${b.steps.length}`} · ${E(b.type)}</p><div class="lesson"><section class="panel"><div class="eyebrow">The position</div><div class="math">${E(b.problem)}</div>${StepUp.lessons.review(null,b)}${b.model ? `<div id="model" class="visual"></div>` : ""}<h2>Solution trail</h2><div class="trail">${
       b.steps
         .slice(0, idx)
         .map(

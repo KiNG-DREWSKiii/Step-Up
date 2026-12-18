@@ -56,7 +56,8 @@ StepUp.semester = (() => {
       moves: log.length,
       correct: log.filter((x) => x.right).length,
       hints: log.filter((x) => x.hints).length,
-      unassisted: log.every((x) => x.right && !x.help),
+      conceptUsed: !!s.conceptUsed,
+      unassisted: !s.conceptUsed && log.every((x) => x.right && !x.help),
       methods: log.filter((x) => x.kind === "method").length,
       recognized: log.filter((x) => x.kind === "method" && x.right && !x.help)
         .length,

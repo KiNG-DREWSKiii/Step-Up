@@ -141,10 +141,11 @@ StepUp.renderLibrary = function ({
           ":Independent Practice",
       );
     if (!unit) {
-      html += `<div class="grid">${C[course].map((u) => tile(u, availability(course, u), "unit:" + u, count(course, u) || generated(course, u).length ? "Practice available" : "")).join("")}</div>`;
+      html += `<div class="grid">${C[course].map((u) => tile(u, availability(course, u) + (generated(course, u).some((t) => StepUp.lessons.forSkill(t.id).length) ? " · Learn" : " · Lesson pending"), "unit:" + u, count(course, u) || generated(course, u).length ? "Practice available" : "")).join("")}</div>`;
     } else {
       html +=
         `<h2>${E(unit)}</h2>` +
+        StepUp.lessons.unit(generated(course, unit)) +
         (generated(course, unit).length
           ? '<h3>Generated practice</h3><div class="grid">' +
             generated(course, unit)

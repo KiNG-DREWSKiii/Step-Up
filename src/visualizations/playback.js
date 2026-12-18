@@ -5,11 +5,11 @@ StepUp.playback = (() => {
     basis: "Stretch the eigenvectors",
     phase: "Rotate the phasors",
   };
-  function sample({ id, a, b }, t) {
+  function sample({ id, a, b, harmonic = 2 }, t) {
     if (id === "harmonics") {
       const x = t * tau,
         u = a * Math.cos(x),
-        v = b * Math.sin(2 * x);
+        v = b * Math.sin(harmonic * x);
       return [u, v, u + v];
     }
     if (id === "basis") return [1 + t * (b + a - 1), 1 + t * (b - a - 1)];
@@ -51,7 +51,7 @@ StepUp.playback = (() => {
     let art = line(10, 90, 350, 90, "#496076"),
       caption;
     if (id === "harmonics") {
-      const y = (n) => 90 - (75 * n) / (a + b);
+      const y = (n) => 90 - (75 * n) / (Math.abs(a) + Math.abs(b));
       for (let j = 0; j < 3; j++) {
         const pts = Array.from({ length: 161 }, (_, i) => {
           const f = (t * i) / 160;

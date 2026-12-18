@@ -144,9 +144,130 @@
 #app aside {
   min-width: 0;
 }
-#context{max-width:1120px;margin:0 auto;padding:1rem 1rem 0;align-items:center;gap:.6rem;flex-wrap:wrap;color:var(--muted);font-size:.94rem}
-#context:not([hidden]){display:flex}
-#context button{min-height:44px;padding:.5rem .85rem;overflow-wrap:anywhere}
-#goBack{color:var(--mint);display:flex;align-items:center;gap:.45rem}
-#goBack span{font:1.7rem/1 sans-serif}
-#context>span{overflow-wrap:anywhere}
+#context {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1rem 0;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+#context:not([hidden]) {
+  display: flex;
+}
+#context button {
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  overflow-wrap: anywhere;
+}
+#goBack {
+  color: var(--mint);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+#goBack span {
+  font: 1.7rem/1 sans-serif;
+}
+#context > span {
+  overflow-wrap: anywhere;
+}
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.tracks section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+}
+.tracks h3 {
+  margin: 0 0 0.6rem;
+}
+.tracks .link {
+  display: block;
+  text-align: left;
+  padding: 0.5rem 0;
+  white-space: normal;
+}
+.reader {
+  max-width: 47rem;
+  margin: 0 auto 4rem;
+  line-height: 1.7;
+  font-size: 1.08rem;
+  overflow-wrap: anywhere;
+}
+.reader h1,
+.reader h2 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.reader h2 {
+  margin: 1.6rem 0 0.5rem;
+}
+.reader .lead {
+  font-size: 1.22rem;
+  color: var(--ink);
+}
+.reader .law {
+  background: var(--soft);
+  color: var(--mint);
+  font:
+    1.42rem/1.6 Georgia,
+    serif;
+  padding: 1rem 1.3rem;
+  border-inline-start: 4px solid var(--mint);
+  border-radius: 0.65rem;
+  white-space: normal;
+}
+.reader .example {
+  margin-top: 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.reader .example h2 {
+  font:
+    1.48rem/1.45 Georgia,
+    serif;
+  margin-top: 0.6rem;
+}
+.reader ol {
+  padding-left: 1.5rem;
+  margin-bottom: 0;
+}
+.reader li {
+  padding: 0.35rem 0.2rem;
+}
+.reader li::marker {
+  color: var(--mint);
+  font-weight: bold;
+}
+.reader .motion {
+  max-width: 32rem;
+  margin: 1rem auto;
+}
+.reader .actions button,
+.tracks button,
+.concept-link {
+  white-space: normal;
+  min-height: 44px;
+}
+.concept-link {
+  color: var(--mint);
+  margin: 0.75rem 0.5rem 0.35rem 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reader {
+    animation: lessonIn 0.18s ease-out;
+  }
+  @keyframes lessonIn {
+    from {
+      opacity: 0.6;
+      transform: translateY(4px);
+    }
+  }
+}
