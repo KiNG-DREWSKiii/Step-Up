@@ -409,3 +409,11 @@ aside h3 {
     transition: none !important;
   }
 }
+.study {
+  max-width: 740px;
+  margin: 20px auto;
+}
+.study article {
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+}

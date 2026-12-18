@@ -506,7 +506,7 @@
     "Energy and momentum",
     "flight",
     (a, b) => [
-      `A ${a} kg cart at ${b} m/s sticks to a stationary 1 kg cart. The pair then compresses a spring of stiffness ${a + 1} N/m without friction. Find the maximum compression. Assume negligible external impulse during impact.`,
+      `A ${a} kg cart at ${b} m/s sticks to a stationary 1 kg cart. The pair then compresses an initially relaxed horizontal spring of stiffness ${a + 1} N/m without friction. Find the maximum compression. Assume negligible external impulse during impact.`,
       "Conserve mechanical energy across the sticking impact",
       "Momentum survives the short collision. Mechanical energy is conserved only during the subsequent compression.",
       [

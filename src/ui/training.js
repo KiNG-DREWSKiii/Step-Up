@@ -26,7 +26,7 @@ StepUp.hub = (() => {
     code: "",
   };
   const tabs = () =>
-    `<div class="practice-nav" role="group" aria-label="Practice sections">${["Practice", "Paths", "Tactics", "Rated", "Classroom"].map((x) => btn(x, "page", x, x === page ? "selected" : "")).join("")}</div>`;
+    `<div class="practice-nav" role="group" aria-label="Practice sections">${["Practice", "Paths", "Tactics", "Rated", "Classroom"].map((x) => btn(x, "page", x, x === page ? "selected" : "")).join("")}<button data-act="nav:rush">Rush</button></div>`;
   function steps(list) {
     return list
       .map((t, i) => {

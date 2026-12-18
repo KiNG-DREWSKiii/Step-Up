@@ -341,7 +341,7 @@ StepUp.practice.register(
   3,
   "Orthogonality",
   (a, b) => [
-    `Find mean power over 2π of ${a} cos t + ${b} sin 2t.`,
+    `Find mean power (average squared signal) over one 2π period of ${a} cos t + ${b} sin 2t.`,
     `Average the square using orthogonality`,
     `Square the average signal`,
     `Distinct harmonics have zero average product over a common period.`,
