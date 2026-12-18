@@ -8,7 +8,13 @@ Open `index.html` with the adjacent `src/` directory intact, or run `python -m h
 
 Choose **How does error shrink?** on Learn for a six-lesson sequence. Start with three sensor readings, fit a constant predictor, and explore how a step size changes the error. Use **Think first** to attempt each move before revealing choices. Try a step of 0.75 in the Euler lesson and compare the first two numerical temperatures with the blue reference curve.
 
-## Coverage
+## Phase 4 practice
+
+Choose **Practice** in the header. Try **Calculus II → Substitution with bounds** to compare two solution routes, or **Visual Challenges → Control Systems → Inverse response from a right-half-plane zero** to place a zero relative to a double pole. Choose a specific skill and seed from 0 through 24 to reproduce a prompt. Practice uses browser-local skill evidence separately from library XP.
+
+The generator adds 103 structures and 2,575 validated seeded prompts across 33 courses. Together with the original library, 43 courses and 116 course-unit pairs now have practice. See the [detailed report](PROGRESS.md#phase-4--intelligent-mathematical-practice), [template inventory](INVENTORY.md) and [verification scope](VERIFY.md#phase-4-validation).
+
+## Preserved library coverage
 
 | Measure | V3 | Current |
 | --- | ---: | ---: |
@@ -31,14 +37,20 @@ Classic scripts load in dependency order from `index.html` so local file use nee
 | --- | --- |
 | src/curriculum.js | Course units, discipline paths and bank registry |
 | src/problems/ | Original bank and guided sequence |
-| src/math/validation.js | Choice grading and shuffle |
+| src/math/validation.js | Library choice grading and shuffle |
+| src/practice/engine.js | Seed mapping, routes and choice construction |
+| src/practice/math.js, engineering.js, computing.js | Authored problem structures and reasoning steps |
+| src/practice/answers.js, mastery.js | Restricted expression parser, evidence and recommendations |
+| src/ui/practice.js, src/visualizations/challenges.js | Practice modes and interactive targets |
 | src/visualizations/ | SVG rendering, slider interaction and convergence plots |
 | src/ui/ | Shared controls, library, progress, review and lesson views |
 | src/app.js | Navigation, lesson state and event handling |
 | src/progress.js | V3 storage compatibility, daily activity and review data |
 | src/styles.css | Responsive layout, color and typography |
 
-To add an exercise, append it to a bank or register a new script in index.html before app.js. Use a unique positive integer ID and an existing course and unit. Each step has a question, one accepted answer, two plausible distractors and an explanation. Keep IDs and step order stable because progress uses problem ID and zero-based move index. Use a new ID if changing the skill assessed at a saved position. Include an independent derivation and test the answer sequence.
+To add a fixed library exercise, append it to a bank or register a new script in index.html before app.js. Use a unique positive integer ID and an existing course and unit. Each step has a question, one accepted answer, two plausible distractors and an explanation. Keep IDs and step order stable because progress uses problem ID and zero-based move index. Use a new ID if changing the skill assessed at a saved position. Include an independent derivation and test the answer sequence.
+
+For a generated exercise, register the structure in a practice module with a stable skill key, descriptive topic, mapped course and unit, difficulty 1–5, prerequisite, builder and optional model. The builder returns the prompt, valid strategy, invalid strategy, toolkit rule, moves and optional second route. Each move supplies its question, answer, misconception, explanation and optional unit. Add a separate reference in tests/practice/checks.mjs, extend independent checks and rebuild INVENTORY.md. Keep fixture keys stable because pending reviews point to route and move indices.
 
 ## Tests
 
@@ -48,6 +60,7 @@ Use Node 24 and Python 3.12. The first command needs only Node. The Python depen
 node --test --test-isolation=none tests/*.test.mjs
 python -m pip install sympy==1.14.0 playwright==1.56.0
 python tests/symbolic.py
+python tests/practice/independent.py
 python -m playwright install chromium
 python tests/browser.py
 ```
