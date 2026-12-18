@@ -8,11 +8,17 @@ Open `index.html` with the adjacent `src/` directory intact, or run `python -m h
 
 Choose **How does error shrink?** on Learn for a six-lesson sequence. Start with three sensor readings, fit a constant predictor, and explore how a step size changes the error. Use **Think first** to attempt each move before revealing choices. Try a step of 0.75 in the Euler lesson and compare the first two numerical temperatures with the blue reference curve.
 
-## Phase 4 practice
+## Phase 5 · Practice
+
+Choose **Practice → Paths** for a course sequence or **Practice → Tactics** for examples across courses. Try **Calculus II → A logarithm inside a substitution**. After picking a method, expand **Other valid next moves** at the shared opening calculation. Complete the problem to compare routes, replay your decisions or retry one move.
+
+**Rated** is an optional, independent final-answer assessment. Read the rules before placement. **Classroom** is a local assignment prototype. Use anonymous codes. There is no server, student authentication or shared roster. Leaving a lesson ends its replay, but stored progress and rating history remain on this browser.
+
+There are 119 generated structures with 2,975 seeds plus 156 preserved exercises. Across both libraries, 43 courses and 119 course-unit pairs have exercises. See [Phase 5 results and pilot procedure](PROGRESS.md#phase-5), [verification and limits](VERIFY.md#phase-5) and [the full inventory](INVENTORY.md).
+
+### Unrated practice
 
 Choose **Practice** in the header. Try **Calculus II → Substitution with bounds** to compare two solution routes, or **Visual Challenges → Control Systems → Inverse response from a right-half-plane zero** to place a zero relative to a double pole. Choose a specific skill and seed from 0 through 24 to reproduce a prompt. Practice uses browser-local skill evidence separately from library XP.
-
-The generator adds 103 structures and 2,575 validated seeded prompts across 33 courses. Together with the original library, 43 courses and 116 course-unit pairs now have practice. See the [detailed report](PROGRESS.md#phase-4--intelligent-mathematical-practice), [template inventory](INVENTORY.md) and [verification scope](VERIFY.md#phase-4-validation).
 
 ## Preserved library coverage
 
@@ -39,7 +45,10 @@ Classic scripts load in dependency order from `index.html` so local file use nee
 | src/problems/ | Original bank and guided sequence |
 | src/math/validation.js | Library choice grading and shuffle |
 | src/practice/engine.js | Seed mapping, routes and choice construction |
-| src/practice/math.js, engineering.js, computing.js | Authored problem structures and reasoning steps |
+| src/practice/math.js, engineering.js, computing.js, pilot.js | Authored problem structures and reasoning steps |
+| src/practice/graph.js, alternatives.js | State transitions and additional solution methods |
+| src/practice/tactics.js, ratings.js, classroom.js | Tactics, independent assessment and local assignments |
+| src/ui/training.js, analysis.js | Training sections and move replay |
 | src/practice/answers.js, mastery.js | Restricted expression parser, evidence and recommendations |
 | src/ui/practice.js, src/visualizations/challenges.js | Practice modes and interactive targets |
 | src/visualizations/ | SVG rendering, slider interaction and convergence plots |
@@ -61,6 +70,7 @@ node --test --test-isolation=none tests/*.test.mjs
 python -m pip install sympy==1.14.0 playwright==1.56.0
 python tests/symbolic.py
 python tests/practice/independent.py
+python tests/practice/branches.py
 python -m playwright install chromium
 python tests/browser.py
 ```

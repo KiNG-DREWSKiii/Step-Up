@@ -85,3 +85,63 @@ Local results include 11 passing Node tests, 61 preserved symbolic checks, 600 g
 1. Pilot recognition and delayed transfer with students. Review high-miss choices and calibrate the four Mastery families before expanding difficulty labels.
 2. Add later branch points, especially substitutions after partial fractions and stability analysis with competing methods. Expand domain-aware algebra and units with negative test cases.
 3. Add independent derivations for remaining numerical reference families, more physical boundary cases, and transfer problems in the sparsest units. Test touch and assistive technology on actual devices.
+
+## Phase 5
+
+Development started from 374ff1f on development/reasoning. The baseline inventory reproduced exactly. Before edits, the 11 Node tests, library and generated symbolic suites, and the Chromium regression all passed. Phase 4 entries above are historical.
+
+### Results
+
+| Measure | Phase 4 | Phase 5 |
+| --- | ---: | ---: |
+| Generated structures | 103 | 119 |
+| Generated prompts | 2,575 | 2,975 |
+| Preserved exercises | 156 | 156 |
+| Courses with any practice | 43 | 43 |
+| Course-unit pairs with practice | 116 | 119 |
+| Two-route structures | 7 | 30 |
+| Visual models across both systems | 25 | 32 |
+
+The catalog remains 125 courses. See [INVENTORY.md](INVENTORY.md) for the 33 courses and 100 units with generated practice, item estimates, prerequisites, tags and difficulty breakdown. A seed changes the data within a structure. A route, replay, mode or assignment does not add another exercise.
+
+### Pilot sequences
+
+Practice → Paths offers ten sequences across the pilot disciplines. Each step offers guided or typed practice, plus a visual task where available. The sequences include Circuits I and II separately, and Data Structures and Algorithms separately. Practice → Tactics connects 24 motifs to conditions, a misconception, a rule or example identity, and exercises across courses. Every generated skill has at least one tag.
+
+| Area | New reasoning work |
+| --- | --- |
+| Calculus II | Logarithmic substitution followed by parts, odd sine power reduction, convergence before evaluating a logarithmic tail |
+| Differential equations | Reciprocal versus separation for logistic growth, repeated roots with initial velocity, forced and complementary modes |
+| Linear algebra | Change of basis to apply a symmetric matrix power, alternate projection and singular value arguments |
+| Circuits and signals | Alternative load optimization and admittance solutions, deriving two poles from a differential equation, principal phase, piecewise ramp convolution |
+| Electromagnetics | Spherical flux versus radial divergence, Stokes’ theorem on a tilted disk |
+| Mechanics | Sticking impact followed by spring compression, energy and relative-motion alternatives |
+| Computing | Prefix invariant with counterexample, amortized stack cost, optimal change versus greedy |
+
+The seven added controls cover transformed integration bounds, rotating a phasor, setting a concentric Gaussian radius, projecting a vector, finding a projectile apex, locating spring reversal and tracing a running sum. Existing eigenvector, pole-zero, harmonic and other models remain available.
+
+### Reasoning and analysis
+
+The engine compiles paths into states with justified outgoing edges. Seven existing branches remain. Eleven existing exercises gained a second route. Twelve new exercises share an intermediate decision, branch and rejoin a common final calculation. At these shared states **Other valid next moves** changes the continuation. A wrong answer leaves the student on the same decision. Unverified input can be reformatted without consuming the first attempt.
+
+The analysis panel replays answers, rejected moves, unverified entries and route switches with hint and toolkit usage, first-decision accuracy, independent typed performance and related tactics. A step retry can return to analysis without changing the original result. The comparison cost is the number of authored calculations after strategy selection. An extra calculation is reported as such. The app does not infer that it was pointless or claim an optimal proof. The replay lives in memory until the learner leaves. Rated exercises record a single final decision, show score changes and worked methods, and offer an unrated retry.
+
+### Independent assessment
+
+Practice → Rated uses the first three scored submissions in a course as placement. Only final answers are requested. A gradeable response or explicit pass ends the item. A pending prompt resumes after reload. Hints are freely available in ordinary guided and independent practice. Exam Mode retains its original staged assistance. XP, library completion, first-attempt practice evidence, delayed recall and rating history remain separate.
+
+Course and skill ratings start at 1000 and update separately against the item. The six divisions are Foundation, Intermediate, Advanced, Expert, Master and Grandmaster. Thresholds above Foundation are 1050, 1150, 1250, 1350 and 1500. Placement, a first win, a win above one's previous course estimate and reaching Advanced are recognized. Placement plus 1050 unlocks a stretch target and an independent training recommendation. Materials remain open regardless of rating. The same skill and seed cannot earn credit twice. An ordinary practice opening excludes that variant and cancels an identical pending item. A skill allows three scored decisions per rolling 24 hours. See [VERIFY.md](VERIFY.md#phase-5) for formulas and limitations.
+
+### Local assignments
+
+Practice → Classroom filters generated skills by course, optional unit and inclusive difficulty range. Each record includes an anonymous code, due date and one prompt per selected skill. The code, skill and date determine the seed. Reusing them reproduces the variant, and collisions are possible with only 25 seeds. Due dates are informational. The first completed run records assisted and correct first decisions. The instructor view summarizes completions by skill. Records and scores stay in this browser. A code is not a login. Anyone on the same profile can see the assignments and the same practice and rating history. There is no LMS transport, remote instructor dashboard or cheating detection.
+
+### Pilot protocol and blockers
+
+1. Have an instructor check a sample from each chosen course, including both routes and the smallest and largest seeds. Log the skill key, seed and route for any disputed prompt or grading result.
+2. Use separate browser profiles for each participant and only anonymous trial codes. Have students explain an unrated solution aloud, then switch methods and retry a missed decision. Collect unsupported equivalent answers separately from mathematical errors.
+3. Run the optional three-item placement without outside help. Compare estimates with an instructor-marked transfer problem on different data. Retest after at least 24 hours. Ask whether the student recognized the tactic before seeing hints. Do not use provisional ratings for grades.
+4. Test keyboard-only navigation, screen readers and real touch devices. Review student feedback about notation, graph controls, hint dependence and whether recommendations identify actual weaknesses.
+5. Before institutional deployment, establish consent, privacy controls, secure identity and data separation, instructor review and appeal workflows, durable synchronization and a validated assessment model. Calibrate item estimates, divisions and uncertainty with representative data. Broaden intermediate graph choices and proof feedback.
+
+Remaining constraints include 82 courses without practice, limited deep material per unit, a finite seed pool, local data loss if storage is cleared, a bounded grammar, and authored step sequences. Numeric checkpoints do not certify a student's reasoning or free-form proof. A student's independent performance remains self-reported outside the in-app assistance rules.
