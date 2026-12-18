@@ -156,6 +156,8 @@
             ? [rest.slice(0, -1).join(":"), rest.at(-1)]
             : [v, ""];
         level = "All";
+        p.units[course] = unit;
+        StepUp.semester.save();
         break;
 
       case "practice":
@@ -194,6 +196,9 @@
         break;
       case "unit":
         unit = v;
+        p.units[course] = v;
+        StepUp.semester.save();
+
         break;
       case "start":
         open(Number(v));

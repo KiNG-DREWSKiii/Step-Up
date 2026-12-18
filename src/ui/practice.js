@@ -366,6 +366,9 @@ StepUp.renderPractice = (() => {
         session.input = e.target.value;
     };
     el.onchange = (e) => {
+      if (session && (e.target.name === "answer" || e.target.id === "probe"))
+        StepUp.semester.track(session);
+
       const key = e.target.dataset.filter,
         v = e.target.value;
       if (e.target.dataset.hub) {

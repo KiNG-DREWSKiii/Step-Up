@@ -6,6 +6,34 @@ StepUp.mastery = (() => {
   try {
     skills = JSON.parse((StepUp.store ?? localStorage).getItem(key)) || {};
   } catch {}
+  function emptySkill() {
+    return {
+      n: 0,
+      first: 0,
+      hints: 0,
+      misses: 0,
+      methods: 0,
+      recognized: 0,
+      typed: 0,
+      unassisted: 0,
+      retakes: 0,
+      retained: 0,
+      repeats: 0,
+      errors: {},
+    };
+  }
+  // Upgrade partial records lazily, preserving the original key until the next save.
+  for (const [id, old] of Object.entries(skills)) {
+    const skill = { ...emptySkill(), ...old };
+    if (skill.review && !skill.pending) {
+      const { kind, route, index } = skill.review;
+      skill.pending = {
+        [kind === "method" ? kind : kind + ":" + (route ?? 0) + ":" + index]:
+          skill.review,
+      };
+    }
+    skills[id] = skill;
+  }
   const prerequisites = {
     logparts: "substitution",
     "odd-sine": "half-angle",
@@ -87,20 +115,7 @@ StepUp.mastery = (() => {
     { right, help, kind, index, route, error },
     now = Date.now(),
   ) {
-    const s = (skills[ex.id] ??= {
-      n: 0,
-      first: 0,
-      hints: 0,
-      misses: 0,
-      methods: 0,
-      recognized: 0,
-      typed: 0,
-      unassisted: 0,
-      retakes: 0,
-      retained: 0,
-      repeats: 0,
-      errors: {},
-    });
+    const s = (skills[ex.id] ??= emptySkill());
     if (s.last != null && now - s.last >= day) {
       s.retakes++;
       if (right && !help) s.retained++;

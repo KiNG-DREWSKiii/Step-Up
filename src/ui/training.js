@@ -60,9 +60,9 @@ StepUp.hub = (() => {
     const values = [1000, ...entries.map((x) => x[field])];
     const lo = Math.min(...values) - 15,
       hi = Math.max(...values) + 15;
-    return `<svg role="img" aria-label="Rating from 1000 to ${values.at(-1)} over ${entries.length} submissions" viewBox="0 0 350 115"><g fill="#a7b6c9" font-size="11"><text x="0" y="14">${hi}</text><text x="0" y="108">${lo}</text></g>
+    return `<svg role="img" aria-label="Rating from 1000 to ${values.at(-1)} over ${entries.length} submissions" viewBox="0 0 350 115"><g fill="var(--muted)" font-size="11"><text x="0" y="14">${hi}</text><text x="0" y="108">${lo}</text></g>
  ${[10, 57, 104].map((y) => `<path d="M36 ${y}H340" stroke="#405779"/>`).join("")}
- <polyline fill="none" stroke="#70e0bd" stroke-width="2.5" points="${values.map((n, i) => [36 + (304 * i) / Math.max(entries.length, 1), 104 - (94 * (n - lo)) / (hi - lo)].join(",")).join(" ")}"/></svg>`;
+ <polyline fill="none" stroke="var(--mint)" stroke-width="2.5" points="${values.map((n, i) => [36 + (304 * i) / Math.max(entries.length, 1), 104 - (94 * (n - lo)) / (hi - lo)].join(",")).join(" ")}"/></svg>`;
   }
   const delta = (n) => (n > 0 ? "+" + n : String(n));
   function ratings() {
@@ -137,7 +137,7 @@ StepUp.hub = (() => {
   function classroom() {
     const list = C.eligible(draft.course, draft.unit, draft.min, draft.max);
     const fields = levels.map((l, i) => [i, l]);
-    return `<h1>Local classroom</h1><p>Browser-only prototype. Use an anonymous code. Assignments and results stay on this device. No accounts, roster sharing, cheating detection or LMS sync. Practice evidence is shared by this browser.</p>
+    return `<h1>Local classroom</h1><p>Use an anonymous code to simulate an assignment. ${StepUp.store.account?.id ? "This sandbox syncs privately with your account. For shared assignments, open Profile → Private classes." : "Guest assignments and practice evidence stay in this browser."}</p>
  <form id="assignment" class="panel">
  ${picker(
    "course",
@@ -208,7 +208,7 @@ StepUp.hub = (() => {
           code: data.get("code"),
           due: data.get("due"),
         });
-        feedback = "Assignment saved on this browser.";
+        feedback = "Assignment saved in the classroom sandbox.";
       } catch (e) {
         feedback = e.message;
       }

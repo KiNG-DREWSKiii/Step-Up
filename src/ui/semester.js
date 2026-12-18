@@ -68,8 +68,19 @@ StepUp.shell = (() => {
       ? p.courses
       : ["Calculus II", "Linear Algebra", "Circuits I"];
     const pool = templates.filter((t) => list.includes(t.course));
-    const [t, reason, suggested] = recommend(pool.length ? pool : templates);
-    const mode = p.aim === "Build intuition" || !p.aim ? suggested : "Independent Practice";
+    const focus = pool.filter(
+      (t) =>
+        !p.units[t.course] ||
+        p.units[t.course] === t.unit ||
+        stats(t.id).review,
+    );
+    const [t, reason, suggested] = recommend(
+      focus.length ? focus : pool.length ? pool : templates,
+    );
+    const mode =
+      p.aim === "Build intuition" || !p.aim
+        ? suggested
+        : "Independent Practice";
     const weak = pool.filter((x) => stats(x.id).review);
     const [id, n] = daily(),
       today = StepUp.progress.day(),
@@ -110,7 +121,7 @@ StepUp.shell = (() => {
 ${select("Discipline", "major", Object.keys(paths))}<label>Specialization or career path<input name="career" list="paths" placeholder="e.g. Embedded systems" maxlength="80" value="${E(p.career || "")}"></label><datalist id="paths"></datalist>
 ${select("Academic year", "year", ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5+", "Independent study"])}
 ${select("Learning goal", "aim", ["Build intuition", "Practice independently", "Prepare for exams"])}
-<fieldset><legend>Current courses</legend><div id="courses"></div></fieldset>
+<fieldset><legend>Current courses</legend><input type="search" aria-label="Filter courses" placeholder="Find a course…" id="filter-courses"><div id="courses"></div></fieldset>
 ${select("Correct moves per day", "goal", [5, 3, 10, 15, 20])}
 <label><input type="checkbox" name="streak" ${p.streak ? "checked" : ""}> Show consecutive practice days</label>
 <label><input type="checkbox" name="place"> Try optional placement in my first supported course</label><p>Three low-stakes rated questions. You can skip them anytime.</p>
@@ -118,6 +129,7 @@ ${select("Correct moves per day", "goal", [5, 3, 10, 15, 20])}
 <aside><div id="accounts" class="panel form"></div><h2>Supervised study</h2>${btn("Pilot assessments", "nav:pilot")}</aside></div>`;
     const form = $("#semester");
     function update(chosen) {
+      $("#filter-courses").value = "";
       const map = paths[form.elements.major.value];
       $("#paths").innerHTML = Object.keys(map)
         .map((x) => `<option>${E(x)}</option>`)
@@ -136,6 +148,12 @@ ${select("Correct moves per day", "goal", [5, 3, 10, 15, 20])}
         .join("");
     }
     update(p.courses);
+    $("#filter-courses").oninput = (e) => {
+      const query = e.target.value.toLowerCase().trim();
+      for (const label of $("#courses").children)
+        label.hidden = !label.textContent.toLowerCase().includes(query);
+    };
+
     form.elements.major.onchange = () =>
       update(new FormData(form).getAll("course"));
     form.onsubmit = (e) => {

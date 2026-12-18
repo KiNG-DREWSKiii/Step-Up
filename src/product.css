@@ -417,3 +417,6 @@ aside h3 {
   border-top: 1px solid var(--line);
   margin-top: 1rem;
 }
+#courses [hidden] {
+  display: none;
+}

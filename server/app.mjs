@@ -46,9 +46,12 @@ CREATE TABLE IF NOT EXISTS results(job INTEGER REFERENCES jobs ON DELETE CASCADE
             ? {
                 ...j,
                 records: all(
-                  "SELECT name,answer,correct,submitted FROM results JOIN users ON results.user=users.id WHERE job=?",
+                  "SELECT user,name,answer,correct,submitted FROM results JOIN users ON results.user=users.id WHERE job=?",
                   j.id,
-                ),
+                ).map(({ user, ...row }) => ({
+                  ...row,
+                  seed: seed(j.id, user),
+                })),
               }
             : {
                 ...j,

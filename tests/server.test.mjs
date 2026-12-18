@@ -60,6 +60,11 @@ test("Private classrooms, revisions, exports and deletion", async (t) => {
   await a("submit", { job, answer, correct: false });
   await a("submit", { job, answer }, 409);
   assert.equal((await c("classes"))[0].jobs[0].records[0].correct, 1);
+  assert.equal((await c("classes"))[0].jobs[0].records[0].seed, seed);
+  const [peerClass] = await b("join", { room });
+  assert.equal(peerClass.jobs[0].record, undefined);
+  assert.equal(peerClass.jobs[0].records, undefined);
+  assert.equal(JSON.stringify(peerClass).includes("student"), false);
   const second = await client("student", "login");
   const data = { "stepup-semester-v1": JSON.stringify({ note: "</script>" }) };
   await a("save", { revision: 0, data });

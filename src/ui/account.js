@@ -14,7 +14,7 @@ StepUp.account = () => {
   function task(j) {
     const ex = StepUp.practice.generate(j.skill, j.seed);
     const step = ex.paths[0].at(-1);
-    return `<h3>${E(ex.template.topic)}</h3><p>${E(ex.problem)}</p>${j.record ? `<p>Submitted · ${E(j.record.answer)} · ${j.record.correct ? "Correct" : "Revisit this skill"}</p>` : `<form><input type="hidden" name="job" value="${j.id}"><label>${E(step.q)} ${E(step.unit)}<input required name="answer" maxlength="150"></label><small>Enter an expression without units. Include +C where required. One submission.</small><button value="submit">Submit answer</button></form>`}`;
+    return `<h3>${E(ex.template.topic)}</h3><p>${E(ex.problem)}</p>${j.record ? `<p>Submitted · ${E(j.record.answer)} · ${j.record.correct ? "Correct" : "Revisit this skill"}</p>` : `<form><input type="hidden" name="job" value="${j.id}"><label>${E(step.q)} ${E(step.unit)}<input required name="answer" maxlength="150"></label><small>Enter an expression without units. ${step.constant ? "Include +C." : step.exact ? "Give an exact integer." : "Use seven significant digits or more."} One submission.</small><button value="submit">Submit answer</button></form>`}`;
   }
   function summary(r) {
     const skills = [...new Set(r.jobs.map((j) => j.skill))];
@@ -22,7 +22,7 @@ StepUp.account = () => {
       .map((id) => {
         const jobs = r.jobs.filter((j) => j.skill === id),
           records = jobs.flatMap((j) => j.records);
-        return `<details><summary>${E(StepUp.training.find(id).topic)} · ${records.filter((x) => x.correct).length} correct / ${records.length} submitted / ${jobs.length * r.size} assigned</summary>${jobs.map((j) => `<strong>Task ${j.id}</strong>${j.records.map((x) => `<p>${E(x.name)} · ${E(x.answer)} · ${x.correct ? "Correct" : "Review"}</p>`).join("")}`).join("")}</details>`;
+        return `<details><summary>${E(StepUp.training.find(id).topic)} · ${records.filter((x) => x.correct).length} correct / ${records.length} submitted / ${jobs.length * r.size} assigned</summary>${jobs.map((j) => `<strong>Task ${j.id}</strong>${j.records.map((x) => `<p>${E(x.name)} · Seed ${x.seed} · ${E(x.answer)} · ${x.correct ? "Correct" : "Review"}</p>`).join("")}`).join("")}</details>`;
       })
       .join("")}`;
   }

@@ -23,6 +23,14 @@ def journey(browser, url, env):
     page = device()
     q = page.locator
     fits(page)
+    page.evaluate("""localStorage.setItem('stepup-practice-v1',JSON.stringify({dot:{first:3,n:3,hints:0,last:Date.now()}}))""")
+    page.reload()
+    page.evaluate("""StepUp.mastery.record(StepUp.practice.generate('dot',0),
+        {kind:'method',index:-1,route:0,right:false,help:false,error:'try again'})""")
+    assert page.evaluate("StepUp.mastery.stats('dot').n===4 && StepUp.mastery.stats('dot').misses===1")
+    daily=page.evaluate("StepUp.semester.daily()")
+    page.reload()
+    assert daily==page.evaluate("StepUp.semester.daily()")
     q("#slices").press("ArrowRight")
     expect(q("#estimate")).to_contain_text("9 slices")
     q("#theme").click()
@@ -30,6 +38,7 @@ def journey(browser, url, env):
     fits(page)
     q("[name=major]").select_option("Electrical Engineering")
     q("[name=career]").fill("Signal processing")
+    q("#filter-courses").fill("circuit")
     q('[name=course][value="Circuits I"]').check()
     q("[name=place]").check()
     q("#semester button").click()
