@@ -59,7 +59,7 @@ StepUp.shell = (() => {
     ).join(" ");
     $("#sum").innerHTML =
       `<svg viewBox="0 0 380 193" role="img" aria-label="Midpoint rectangles approximate the area under sine from zero to pi"><defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#53ecd1" stop-opacity=".5"/><stop offset="1" stop-color="#0a736a" stop-opacity=".12"/></linearGradient></defs>
-<path d="M15 158H368M30 14V172" stroke="#8cb6bd" fill="none"/>${bars.join("")}<polyline fill="none" stroke="#ffce7a" stroke-width="3" points="${curve}"/>
+<path d="M15 158H368M30 14V172" stroke="#8cb6bd" fill="none"/>${bars.join("")}<path id="sweep" fill="#75ebc855"/><polyline fill="none" stroke="#ffce7a" stroke-width="3" points="${curve}"/>
 <g fill="#f6f8fa" font-family="Georgia" font-size="17"><text x="24" y="183">0</text><text x="175" y="183">π/2</text><text x="345" y="183">π</text><text x="9" y="44">1</text><text x="259" y="33" fill="#ffce7a" font-style="italic">y = sin x</text></g></svg>`;
     $("#estimate").textContent = n + " slices ≈ " + total.toFixed(4);
   }
@@ -114,7 +114,7 @@ StepUp.shell = (() => {
 <h2>${current ? E(current.topic) : library ? E(library.type) : p.major ? E(t.topic) : "Think one move<br>at a time."}</h2>
 <p>${current ? E(current.course) + " · " + E(p.practice.format) : library ? E(library.course) + " · Move " + (p.library.idx + 1) : p.major ? E(reason) : "Pick a strategy, then justify each move. Try a calculus example or choose your courses."}</p>
 <div class="actions">${current ? btn("Resume practice →", "resume", "primary") : library ? btn("Resume lesson →", "continue", "primary") : p.major ? btn("Start practice →", `lesson:${t.id}:${StepUp.mastery.nextSeed(t.id)}:${mode || "Guided Practice"}`, "primary") : btn("Try a guided problem →", "lesson:substitution:0", "primary")}${current && library ? btn("Resume lesson", "continue") : !p.major ? btn("Academic Passport", "nav:profile") : btn("Explore courses", "nav:learn")}</div></div>
-<div class="plotbox"><div id="sum"></div><label><output id="estimate"></output><input type="range" min="2" max="32" value="8" aria-label="Number of midpoint rectangles" id="slices"></label><small>Midpoint sum · Slide to approach the exact area of 2</small></div></section>
+<div class="plotbox"><div id="sum"></div><label><output id="estimate"></output><input type="range" min="2" max="32" value="8" aria-label="Number of midpoint rectangles" id="slices"></label><small>Midpoint sum · Slide to approach the exact area of 2</small><details id="accumulate"><summary>Watch area accumulate</summary>${StepUp.playback.controls()}</details></div></section>
 <div class="columns"><section><div class="heading"><h2>${p.courses.length ? "My courses" : "Suggested courses"}</h2>${btn(p.courses.length ? "Edit semester" : "Choose courses", "nav:profile", "link")}</div>
 <div class="panel rows">${cards}</div>
 <h2>Next steps</h2>${tile("Challenge ladder", "Jump to a unit, check your level or explore the skill map.", "nav:pathway", "Start anywhere")}${tile(t.topic, reason, "lesson:" + t.id + ":" + StepUp.mastery.nextSeed(t.id) + ":" + (mode || "Guided Practice"), "Recommended")}${weak.map((x) => tile(x.topic, x.unit, "practice:" + x.id, "Needs review")).join("")}
@@ -122,7 +122,32 @@ StepUp.shell = (() => {
 <div class="eyebrow">Daily challenge</div><h3>${E(StepUp.training.find(id).topic)}</h3>${btn(p.sessions.some((s) => s.id === id && s.seed === n && s.done && new Date(s.time).toLocaleDateString("en-CA") === today) ? "Completed · Try again" : "Start challenge →", "lesson:" + id + ":" + n, "link")}</section>
 <div class="actions">${btn("Tactic Rush", "nav:rush")}${btn("Review moves", "nav:review")}${StepUp.ratings.local.active ? btn("Pending rating", "placement") : ""}</div></aside></div>`;
     graph(8);
-    $("#slices").oninput = (e) => graph(+e.target.value);
+    const root = $("#accumulate");
+    function sweep(t) {
+      const points = Array.from({ length: 101 }, (_, i) =>
+        [30 + 3.2 * i * t, 158 - 120 * Math.sin((Math.PI * t * i) / 100)].join(
+          " ",
+        ),
+      );
+      $("#sweep").setAttribute(
+        "d",
+        "M30 158L" + points.join("L") + "L" + (30 + 320 * t) + " 158Z",
+      );
+      root.querySelector("output").textContent =
+        "Area from 0 to " +
+        (Math.PI * t).toFixed(2) +
+        " ≈ " +
+        StepUp.playback.sample({}, t)[0].toFixed(4);
+    }
+    StepUp.playback.attach(root, sweep);
+    root.addEventListener("toggle", () => {
+      if (!root.open) sweep(0);
+      else sweep(+root.querySelector("input").value / 1000);
+    });
+    $("#slices").oninput = (e) => {
+      graph(+e.target.value);
+      if (root.open) sweep(+root.querySelector("input").value / 1000);
+    };
   }
   function profile() {
     const a = p.passport,

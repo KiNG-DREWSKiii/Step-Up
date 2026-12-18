@@ -20,6 +20,7 @@ for (const name of [
   "practice/academic",
   "practice/classroom",
   "visualizations/challenges",
+  "visualizations/playback",
 ]) {
   vm.runInContext(readFileSync("src/" + name + ".js", "utf8"), context, {
     filename: name,

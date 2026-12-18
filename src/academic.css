@@ -94,3 +94,39 @@
     min-width: 0;
   }
 }
+.motion,
+.report,
+#accumulate {
+  margin-top: 1rem;
+}
+.motion svg {
+  display: block;
+  background: #102338;
+  border-radius: 1rem;
+  width: 100%;
+}
+.transport {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0.65rem 0;
+  flex-wrap: wrap;
+}
+.transport input {
+  min-width: 3rem;
+  flex: 1;
+  accent-color: #169980;
+}
+.transport button {
+  padding: 0.55rem 0.75rem;
+  min-height: 44px;
+}
+#accumulate summary,
+#accumulate output {
+  color: #fff;
+}
+.motion output,
+#accumulate output {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
