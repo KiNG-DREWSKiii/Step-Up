@@ -191,7 +191,15 @@ StepUp.renderPractice = (() => {
       answer = model.read;
       why = model.why;
     } else {
-      right = StepUp.answers.match(v, step);
+      const result = StepUp.answers.grade(v, step);
+      if (result === "unverified") {
+        s.input = v;
+        s.feedback =
+          "Unable to verify this expression. No attempt counted. Check the domain and parentheses, or enter a numerical value.";
+        render();
+        return;
+      }
+      right = result === "correct";
       why = step.why;
       answer = v + " " + step.unit;
     }

@@ -34,7 +34,12 @@ StepUp.answers = (() => {
       if (
         t === "(" ||
         [
+          "abs",
+          "asin",
+          "acos",
           "sqrt",
+          "min",
+          "max",
           "log",
           "log10",
           "log2",
@@ -47,6 +52,11 @@ StepUp.answers = (() => {
       ) {
         if (t !== "(" && tokens[i++] !== "(") throw Error("Parentheses");
         v = sum();
+        if (t === "min" || t === "max") {
+          if (tokens[i++] !== ",") throw Error("Expected two values");
+          v = [Math[t](scalar(v), scalar(sum()))];
+          t = "(";
+        }
         if (tokens[i++] !== ")") throw Error("Close");
         if (t !== "(") v = [Math[t === "ln" ? "log" : t](scalar(v))];
       } else if (t === "x") v = [0, 1];
@@ -72,7 +82,7 @@ StepUp.answers = (() => {
     }
     function product() {
       let v = atom();
-      while (i < tokens.length && !["+", "-", ")"].includes(tokens[i])) {
+      while (i < tokens.length && !["+", "-", ")", ","].includes(tokens[i])) {
         const t = tokens[i];
         if (t === "*" || t === "/") i++;
         else if (
@@ -81,7 +91,12 @@ StepUp.answers = (() => {
             "x",
             "pi",
             "e",
+            "abs",
+            "asin",
+            "acos",
             "sqrt",
+            "min",
+            "max",
             "sin",
             "cos",
             "exp",
@@ -115,21 +130,32 @@ StepUp.answers = (() => {
       throw Error("Invalid");
     return result;
   }
-  function match(value, step) {
+  function grade(value, step) {
+    let input = String(value).trim();
+    if (input.length > 150) return "unverified";
+    // A free constant must be an additive term, never a factor or denominator.
+    const trailing = /\+\s*c$/i,
+      leading = /^c\s*\+/i;
+    const has = trailing.test(input) || leading.test(input);
+    if (has) input = input.replace(leading, "").replace(trailing, "");
     try {
-      const input = String(value).trim();
-      if (step.constant !== /\+\s*c$/i.test(input)) return false;
-      const p = parse(input.replace(/\+\s*c$/i, "")),
+      const p = parse(input),
         q = parse(step.answer);
-      return Array.from(
-        { length: Math.max(p.length, q.length) },
-        (_, k) =>
-          Math.abs((p[k] ?? 0) - (q[k] ?? 0)) <=
-          (step.exact ? 0 : 1e-13 + 1e-6 * Math.abs(q[k] ?? 0)),
-      ).every(Boolean);
+      if (!!step.constant !== has) return "incorrect";
+      if (p.length > 1 && q.length === 1) return "unverified";
+      for (let i = has ? 1 : 0; i < Math.max(p.length, q.length); i++) {
+        const expected = q[i] ?? 0;
+        if (
+          Math.abs((p[i] ?? 0) - expected) >
+          (step.exact ? 0 : 1e-13 + 1e-6 * Math.abs(expected))
+        )
+          return "incorrect";
+      }
+      return "correct";
     } catch {
-      return false;
+      return "unverified";
     }
   }
-  return { parse, match };
+  const match = (v, s) => grade(v, s) === "correct";
+  return { parse, grade, match };
 })();
