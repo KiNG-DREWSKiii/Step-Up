@@ -164,8 +164,8 @@ StepUp.ratings = (() => {
     };
   }
   const local = create({
-    getItem: (k) => localStorage.getItem(k),
-    setItem: (k, v) => localStorage.setItem(k, v),
+    getItem: (k) => (StepUp.store ?? localStorage).getItem(k),
+    setItem: (k, v) => (StepUp.store ?? localStorage).setItem(k, v),
   });
   return {
     create,

@@ -1,7 +1,9 @@
 StepUp.progress = (() => {
   let S;
   try {
-    S = JSON.parse(localStorage.getItem("stepup-rebuild-v3")) || {};
+    S =
+      JSON.parse((StepUp.store ?? localStorage).getItem("stepup-rebuild-v3")) ||
+      {};
   } catch {
     S = {};
   }
@@ -11,7 +13,10 @@ StepUp.progress = (() => {
   const day = () => new Date().toLocaleDateString("en-CA");
   function save() {
     try {
-      localStorage.setItem("stepup-rebuild-v3", JSON.stringify(S));
+      (StepUp.store ?? localStorage).setItem(
+        "stepup-rebuild-v3",
+        JSON.stringify(S),
+      );
     } catch {}
   }
   return { S, day, save };

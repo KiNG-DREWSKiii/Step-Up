@@ -4,12 +4,12 @@ StepUp.classroom = (() => {
   const key = "stepup-assignments-v1";
   let tasks = [];
   try {
-    tasks = JSON.parse(localStorage.getItem(key)) || [];
+    tasks = JSON.parse((StepUp.store ?? localStorage).getItem(key)) || [];
   } catch {}
   let temporary = false;
   function save() {
     try {
-      localStorage.setItem(key, JSON.stringify(tasks));
+      (StepUp.store ?? localStorage).setItem(key, JSON.stringify(tasks));
     } catch {
       temporary = true;
     }

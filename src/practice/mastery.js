@@ -4,7 +4,7 @@ StepUp.mastery = (() => {
   const { templates, levels } = StepUp.practice;
   let skills = {};
   try {
-    skills = JSON.parse(localStorage.getItem(key)) || {};
+    skills = JSON.parse((StepUp.store ?? localStorage).getItem(key)) || {};
   } catch {}
   const prerequisites = {
     logparts: "substitution",
@@ -129,7 +129,7 @@ StepUp.mastery = (() => {
     } else if (!help) delete s.pending[tag];
     s.review = Object.values(s.pending)[0];
     try {
-      localStorage.setItem(key, JSON.stringify(skills));
+      (StepUp.store ?? localStorage).setItem(key, JSON.stringify(skills));
     } catch {}
   }
   function recommend(pool = templates) {
