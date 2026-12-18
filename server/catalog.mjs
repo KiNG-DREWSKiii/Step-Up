@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 const context = vm.createContext({});
 for (const name of [
   "curriculum",
+  "cloud",
   "practice/answers",
   "practice/engine",
   "practice/math",

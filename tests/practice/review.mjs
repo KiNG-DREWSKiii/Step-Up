@@ -16,7 +16,10 @@ for (const t of S.academic.all) {
   );
   const refs = blind.has(t.id)
     ? JSON.parse(
-        execFileSync("python", ["tests/practice/blind.py",JSON.stringify(items.map(x=>x.problem))]),
+        execFileSync("python", [
+          "tests/practice/blind.py",
+          JSON.stringify(items.map((x) => x.problem)),
+        ]),
       )
     : null;
   const hash = createHash("sha256");

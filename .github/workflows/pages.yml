@@ -25,6 +25,9 @@ jobs:
       - run: python tests/practice/branches.py
       - run: python tests/practice/capstones.py
       - run: node tests/practice/review.mjs
+      - run: npm install --prefix "$RUNNER_TEMP/policy" --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.3.14
+      - run: PGLITE_MODULE="$RUNNER_TEMP/policy/node_modules/@electric-sql/pglite/dist/index.js" node tests/cloud-policy.mjs
+      - run: CHROMIUM="$(command -v google-chrome)" python tests/phase9.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/browser.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/staging.py
       - run: npm install --prefix "$RUNNER_TEMP/audit" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
