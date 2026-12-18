@@ -29,6 +29,10 @@ StepUp.practice = (() => {
           constant,
           exact: [
             "tree",
+            "greedy",
+            "amortized",
+            "prefix",
+            "basis",
             "ordered",
             "recurrence",
             "inversions",

@@ -2,6 +2,10 @@ const { PI: pi, sqrt, exp, log, sin, cos, atan, hypot } = Math;
 const sum = (n, f) =>
   Array.from({ length: n }, (_, i) => f(i)).reduce((x, y) => x + y, 0);
 export default {
+  basis: (a, b) => [b + a, b - a, 0.5, b ** 3 + 3 * b * a * a],
+  stokes: (a, b) => [a + a, 2 * a * 0.8, 2 * a * pi * b * b * 0.8],
+  greedy: (a, b) => [2 * b - (a + b - 1), 2 + b - a, 2, b - a],
+  amortized: (a, b) => [a + b, b - a, b + a + b - a],
   logparts: (a, b, r) => [
     0,
     ...(r ? [(a * a) / 2, (a * a - 1) / 2] : [a * a, b / 2]),
@@ -46,8 +50,8 @@ export default {
   ],
   shift: (a, b, r) => [
     2,
-    ...(r ? [b - (a + 2), b - a] : [a, a + 2]),
-    b - a + (b - a - 2),
+    ...(r ? [Math.max(0, b - (a + 2)), b - a] : [a, Math.min(b, a + 2)]),
+    ((b - a + Math.max(0, b - a - 2)) * Math.min(2, b - a)) / 2,
   ],
   sphere: (a, b, r) => [
     a / b,

@@ -419,28 +419,28 @@
     (a, b) => [
       `x=1 on [${a},${a + 2}] and zero elsewhere. h(t)=max(t,0). Compute (x∗h)(${b}).`,
       "Integrate the ramp outside the pulse support",
-      "Here the observation time exceeds the entire pulse support. The integrand is linear throughout the overlap.",
+      "Causality truncates the pulse at the observation time if the ramp has not reached the later edge.",
       ["Pulse duration?", 2, a + 2, "Subtract the start from the end."],
       [
         "Integrate using pulse time τ",
         ["Lower integration bound?", a, 0, "Respect the delay."],
-        ["Upper integration bound?", a + 2, b, "Use min(t,a+2)."],
+        ["Upper integration bound?", Math.min(a + 2, b), a, "Use min(t,a+2)."],
       ],
       [
         "Measure trapezoid area in ramp time",
         [
           "Shorter ramp height?",
-          b - a - 2,
+          Math.max(0, b - a - 2),
           b - a,
-          "Evaluate at the later pulse edge.",
+          "At the upper overlap edge the ramp cannot be negative.",
         ],
         ["Taller ramp height?", b - a, b, "Evaluate at the earlier edge."],
       ],
       [
         "Convolution?",
-        2 * (b - a - 1),
+        ((b - a) ** 2 - Math.max(0, b - a - 2) ** 2) / 2,
         2 * (b - a),
-        "The area is width two times the ramp height at the midpoint.",
+        "Multiply the average of the two heights by the overlap width min(2,t−a).",
       ],
     ],
   );
@@ -603,3 +603,136 @@
     ],
   );
 })();
+StepUp.practice.register(
+  "basis",
+  "Diagonalization of a symmetric map",
+  "Linear Algebra",
+  "Eigenvalues",
+  4,
+  "Eigenvectors",
+  (a, b) => [
+    `A=[[ ${b}, ${a} ],[ ${a}, ${b} ]]. Find the first coordinate of A³(1,0)ᵀ.`,
+    "Resolve the input into symmetric and antisymmetric eigenvectors",
+    "Cube each entry separately",
+    "A preserves the lines y=x and y=−x. Its powers scale those directions independently.",
+    [
+      ["Eigenvalue along (1,1)?", a + b, b, "Add either row."],
+      [
+        "Eigenvalue along (1,−1)?",
+        b - a,
+        a - b,
+        "The off-diagonal term reverses sign.",
+      ],
+      [
+        "Coefficient of (1,1) in the input?",
+        0.5,
+        1,
+        "Half the sum of the two eigenvectors gives (1,0).",
+      ],
+      [
+        "First coordinate after three applications?",
+        ((a + b) ** 3 + (b - a) ** 3) / 2,
+        b ** 3,
+        "Cube each eigenvalue and average the first components.",
+      ],
+    ],
+  ],
+);
+StepUp.practice.register(
+  "stokes",
+  "Circulation on a tilted loop",
+  "Electromagnetics",
+  "Vector calculus",
+  4,
+  "Cross products",
+  (a, b) => [
+    `F=(−${a}y, ${a}x,0). A disk of radius ${b} has unit normal (3/5,0,4/5). Find circulation in the right-hand orientation.`,
+    "Take the flux of curl through the disk",
+    "Use divergence flux for an open surface",
+    "Stokes’ theorem relates the tangential integral around a closed boundary to curl projected onto its oriented surface.",
+    [
+      ["Vertical curl component?", 2 * a, 0, "Subtract ∂Fₓ/∂y from ∂Fᵧ/∂x."],
+      [
+        "Curl dotted with the unit normal?",
+        (8 * a) / 5,
+        (6 * a) / 5,
+        "Only the vertical component contributes.",
+      ],
+      [
+        "Circulation?",
+        (8 * a * b * b * Math.PI) / 5,
+        2 * a * b * b * Math.PI,
+        "The projected curl is constant. Multiply by the actual disk area.",
+      ],
+    ],
+  ],
+);
+StepUp.practice.register(
+  "greedy",
+  "A counterexample to largest-first change",
+  "Algorithms",
+  "Greedy algorithms",
+  4,
+  "Optimal substructure",
+  (a, b) => [
+    `Coins have denominations 1, ${b}, ${b + a - 1}. Compare largest-first greedy and optimal change for ${2 * b}. Find the number of excess coins greedy uses.`,
+    "Bound the optimum and construct a matching solution",
+    "Assume greedy is optimal because the largest coin fits",
+    "A feasible lower bound attained by a construction proves optimality. One failing amount disproves universal correctness.",
+    [
+      [
+        "Remainder after the largest coin?",
+        b - a + 1,
+        a,
+        "The remainder is positive and smaller than the middle coin.",
+      ],
+      [
+        "Greedy coin count?",
+        b - a + 2,
+        b - a + 1,
+        "Pay every remaining unit with ones.",
+      ],
+      [
+        "Minimum coin count?",
+        2,
+        1,
+        "One coin is too small. Two middle coins work.",
+      ],
+      [
+        "Excess count?",
+        b - a,
+        b - a + 1,
+        "Subtract the optimum. Positive excess is a counterexample.",
+      ],
+    ],
+  ],
+);
+StepUp.practice.register(
+  "amortized",
+  "Accounting for stack operations",
+  "Data Structures",
+  "Stacks and queues",
+  4,
+  "Loop invariants",
+  (a, b) => [
+    `An empty stack receives ${b} pushes and then a request that pops ${a} items or stops if empty. Count each push and successful pop as one. Using potential Φ=size, find total amortized cost.`,
+    "Add the net potential change to actual cost",
+    "Charge each drain as if it always empties a full stack",
+    "A pop spends the potential created by an earlier push. Nonnegative final potential gives an upper bound for actual work.",
+    [
+      [
+        "Actual operations?",
+        a + b,
+        b,
+        "The stack contains enough entries for every requested pop.",
+      ],
+      ["Final potential?", b - a, b, "Each pop removes one stored credit."],
+      [
+        "Total amortized cost?",
+        2 * b,
+        b + a,
+        "Actual cost plus the telescoping change is twice the push count. Across arbitrary such sequences a drain has zero amortized cost.",
+      ],
+    ],
+  ],
+);
