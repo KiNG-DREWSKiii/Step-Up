@@ -180,7 +180,7 @@ StepUp.journey = function (saved = {}) {
     save();
     show(
       "Independent check",
-      `${back}<p>${E(scope(r))} · ${r.log.length + 1} of up to ${r.limit} · ${q.final ? ex.template.level : "Setup"} · Unrated</p>
+      `${btn("Pause and open ladder", "nav:pathway")}<p>${E(scope(r))} · ${r.log.length + 1} of up to ${r.limit} · ${q.final ? ex.template.level : "Setup"} · Unrated</p>
    <section class="panel"><div class="math">${E(ex.problem)}</div><form id="probeForm" class="form"><label>${q.final ? "Final answer" : E(ex.methods[q.route] + " · " + s.q)} ${E(s.unit)}<input name="answer" required maxlength="150" autocomplete="off"></label>
    <p>${s.constant ? "Include +C." : s.exact ? "Enter an exact integer." : "Enter an expression or at least seven significant digits."} Passing counts as missed. A viewed variant leaves the rated pool.</p>
    <p role="status"></p><div class="actions"><button class="primary">Submit answer</button>${action("Pass", "pass")}${action("End without placement", "end")}</div></form></section>`,

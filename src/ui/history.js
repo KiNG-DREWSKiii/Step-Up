@@ -151,9 +151,7 @@ StepUp.history = function ({ capture, restore, enter }) {
           ? ["Resume practice", "resume"]
           : d.hash.startsWith("#/exercise/")
             ? ["Review moves", "nav:review"]
-            : d.hash === "#/check"
-              ? ["Challenge ladder", "nav:pathway"]
-              : null;
+            : null;
       if (act) bar.insertAdjacentHTML("beforeend", StepUp.ui.btn(...act));
     }
   }
@@ -270,6 +268,7 @@ StepUp.history = function ({ capture, restore, enter }) {
   });
   window.addEventListener("pagehide", () => write(entry.id, snapshot()));
   window.addEventListener("popstate", (e) => {
+    if (e.state?.id === entry.id && entry.hash === location.hash) return;
     const s = snapshot();
     s.scroll = scroll;
     write(entry.id, s);
