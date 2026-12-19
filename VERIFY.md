@@ -144,3 +144,19 @@ Run `python tests/navigation.py` and repeat with `ENGINE=firefox` and `ENGINE=we
 Firefox 142 with Playwright 1.56 reproduced a blank history state and an extra entry when using the automation reload method on a fragment URL. Native `location.reload()` retained the original history depth. The navigation journey checks that depth explicitly, including after clearing the browser entry state. The existing product suite still uses the automation method. Guest recovery accepts a missing entry only when the saved tab scope and route match.
 
 The WebKit 2215 build bundled with Playwright 1.56 crashed during repeated history and refresh journeys. Local browser stderr reported a C++ optional-value assertion. Both journeys passed locally under WebKit 2336. CI now pins Playwright 1.62.0 for the unchanged product suite and the new navigation suite. Older WebKit builds and physical iOS devices remain a compatibility risk.
+
+## Phase 11
+
+The full workflow runs the original regression suites and the following extensions. No instructor, second model or external certifier is implied by independent calculations. The independent algorithms use different inputs or methods from the production generators.
+
+| Evidence | Scope | Limits |
+| --- | --- | --- |
+| `python tests/lessons.py` | 62 separate example calculations, skill links and version fingerprints. New fingerprints cover the check, authored prerequisites, model metadata and pseudocode | A reference result does not certify every sentence or exclude every equivalent active prompt |
+| `node --test tests/teaching.test.mjs` | 62 check keys, graph and path links, every legal lab parameter at 101 positions, independent model invariants, execution results and selected intermediate states | Geometry and arithmetic checks do not establish intuitive visual understanding |
+| `node tests/practice/review.mjs` | 68 structures × 25 seeds = 1,700 prompts independently solved from text. All 3,175 generated prompts still have reference checks | 59 families remain reference-only. See the [ledger](verification.json) |
+| `python tests/teaching.py` | Preservation of reasoning and independent practice after assistance, guest migration, offline decks, rating guard, reduced motion and resumption | Repeated with ENGINE=firefox and ENGINE=webkit. Offline checks use Chromium |
+| `python tests/accessibility.py` | 23 views in light and dark themes, axe at 375 px and horizontal overflow checks at seven widths | Automated checks do not replace screen-reader and device testing |
+
+The new question-only solvers cover all existing generated Programming I, Data Structures, Algorithms, Computer Architecture and Machine Learning structures. The knapsack reference enumerates feasible subsets. The teaching trace is separately compared with dynamic programming. Circuit checks use the voltage sum across an ideal series RC pair, binomial tests use normalization and the first moment, and phasor tests use length and the dot product. The tangent sweep initially exceeded its plotting window. Expanding both axes resolved the failed bounds test. Transient comparisons now use expm1 to avoid cancellation near equilibrium. A parser initially mistook the n−1 offset for the recursive increment. It now separates the two quantities.
+
+Use `python tests/teaching.py https://king-drewskiii.github.io/Step-Up/` to repeat the isolated public journey. Run `node tests/practice/inventory.mjs > INVENTORY.md` after curriculum changes. Keep a failed build out of Pages until disagreements are reconciled. Inspect ledger diffs before recording them. The Phase 11 lesson fingerprint includes more fields than Phase 10, so even unchanged worked examples have new hashes. Unchecked pedagogical claims remain pending.

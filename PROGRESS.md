@@ -207,3 +207,28 @@ Built from 094e286 on development/reasoning. [Guest preview](https://king-drewsk
 - Review concept retains the solution trail and marks generated practice as assisted. Rated attempts offer unranked continuation. Placement checks and exam sessions keep their own restrictions.
 - Fixed solution route menu order, absolute-value bars splitting logarithms into extra steps and inconsistent access to the ladder after a check reload. Expanded the printed-question checks to 1,000 prompts and added the lesson reference gate.
 - Human instructional review, physical device and assistive technology testing, broader fixed lesson links and 87 remaining question-only solver families are outstanding. The public preview contains only static student assets. Production promotion requires separate review.
+
+## Phase 11 · Interactive instruction and goal paths
+
+Started from a9a1e35. [Open the public guest preview](https://king-drewskiii.github.io/Step-Up/phase-11/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-11/#/goals) · [Full coverage audit](INVENTORY.md#phase-11-audit-by-discipline-and-unit) · [Living backlog](ROADMAP.md)
+
+The 39 previous lessons and 23 additions share a self-paced player. Each has an example, a check and linked practice. The 18 reusable explorations include ten mathematical models and eight deterministic traces. They appear in 43 lessons. The other 19 lessons use stepped text and equations. Eight introductory paths reuse the same material. No additional scored problem families, runtime AI, arbitrary code execution or mandatory account were introduced.
+
+### Computing audit
+
+| Sequence | What a learner can do | Remaining gap |
+| --- | --- | --- |
+| Programming I | Follow value types, integer operations, Boolean conditions, stride, local calls, array addresses and recursive stack frames | Functions has a check and related recursion practice. There is no separate functions bank |
+| Data Structures | Trace FIFO behavior, count perfect trees, follow linear probing and reason about amortized stack cost | Lists, heaps and graph representations have no dedicated teaching sequence |
+| Algorithms | Search a sorted array, count adjacent swaps, analyze loop cost, compare greedy and subset choices, find shortest routes | Search has fixed exercises. Broader proofs and runnable student code are deferred |
+| Computer Architecture | Interpret signed words, calculate pipeline latency, follow address-to-cache mapping | Instruction sets and a dedicated memory unit remain open |
+| Operating Systems | Trace a ready queue, vary the quantum and predict completion time | Scheduling is introductory and links to FIFO practice. Processes, concurrency, virtual memory and file systems need instruction |
+| Machine Learning | Relate binomial outcomes, log odds, gradients, backpropagation and F₁ | Linear models has an existing fixed exercise. Training a complete model on data is outside this sequence |
+
+The [unit matrix](INVENTORY.md#phase-11-audit-by-discipline-and-unit) distinguishes 527 mapped units from 61 with linked lessons, 119 with bank exercises, 100 with independent generated practice and 49 with lesson labs. The 408 units without bank exercises include some lesson-only introductions. A path is a suggested progression, not a degree or certification.
+
+### Evaluation notes
+
+The navigation regression exposed a collision between instructional state and supervised learning checks. The new data now lives under instruction. The lesson player follows reduced-motion preference changes, and diagram colors now match the input vector and its image. Entering a lesson while rated play is pending requires an explicit choice. Assisted attempts remain distinguishable from clean solves. The repertoire's later-recall label requires two different variants at least a day apart.
+
+The staged guest build completed all eight capstone journeys and followed all 107 quick-review practice links offline. [Verification notes](VERIFY.md#phase-11) explain evidence boundaries. Instructor evaluation, physical touch devices and screen readers remain open. The backlog records dependencies and acceptance criteria for follow-up.

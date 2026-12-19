@@ -58,3 +58,20 @@ The demonstration entry point supplies an optional sandbox factory to the HTTP s
 `src/lessons/library.js` initializes a versioned module list. Applications and foundations register further lessons before the catalog and UI consume it. Each record carries ordered skill IDs, recognition cues, formula, reasoning, conditions, a distinct worked example with explicit steps, misconception and connections. `src/ui/concepts.js` resolves the preferred lesson and related material, links fixed types and mounts interactive examples using the existing playback controls. To add a module, register its ID, verify its practice links, add independent calculations, inspect the rendered example, then update both ledgers as applicable and regenerate the inventory.
 
 The Phase 10 worker caches public files under its own scope. Fragment routes reuse the cached entry document. On first use the guest store copies available learning keys from the active Phase 9 slot, otherwise Phase 8 or the original store. Further writes use `preview10:`. These prefixes separate progress on a shared origin and provide no security boundary. The preview has no required network model or login.
+
+## Phase 11 teaching engine
+
+A lesson is a versioned record in `src/lessons/`. Its title and worked task set the objective. Recognition cues motivate the technique. The formula, justification, conditions, ordered reasoning, warning and applications supply the teaching material. `teaching.js` adds an integer check with a diagnostic cue, optional prerequisite lesson IDs, unit placements and eight ordered goal paths. All refer to the same library IDs. A skill link means the concept is relevant. For example, the scheduling lesson transfers to queue practice. It does not grant OS course credit.
+
+`src/ui/teaching.js` builds the deck from a shared sequence. Explore appears when a model is registered. Previously revealed steps stay visible. The quick reader is still available. The lesson player uses the same session history as practice. A nested chain of reviews tracks the number of entries back to the originating problem. Opening a lesson during rated play offers an explicit choice before retiring that variant. No grade is issued for retirement. Local assessments are self-study evidence and cannot prevent external help.
+
+`src/visualizations/explore.js` exposes bounded parameter ranges and pure functions of parameter and playback position. Ten return geometry and values, eight return trace rows plus inert pseudocode. `src/ui/explorer.js` renders SVG or text and owns the playback timer. Reduced motion advances manually. The renderer escapes all text and never evaluates learner code. No external runtime dependencies were added.
+
+Guest data uses the `preview11:` namespace on the public Phase 11 path. First use reads the initialized Phase 10 slot or falls back through earlier releases. Guest backups include `semester.instruction` keyed by lesson, `lastStudy` and `studyPath`. The existing `study` pilot form remains separate. Progress stores the slide, bookmark, self-reported familiarity, check result, misses and control values. The repertoire reads generated practice sessions and mastery counts separately. It does not infer credit for related subjects. Public builds include only index.html, offline.js and src. The worker caches the scoped shell after a successful load. Avoid private records on the public origin.
+
+### Extending a sequence
+
+1. Register a versioned module and choose its primary practice skill. Add a related placement only when useful.
+2. Add a question, a separately calculated key and a cue. Verify its prerequisite graph is acyclic. Include it in suitable paths.
+3. For a lab, specify units, bounds, caption, state function and numeric or trace invariants. Check the accessible readout and inspect the smallest supported layout.
+4. Reconcile the example and regenerate the lesson ledger and curriculum audit. Run the workflow before publishing. Obtain instructor review before marking any pedagogical status complete.

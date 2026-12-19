@@ -39,3 +39,15 @@ Actions within a screen, such as expanding a rating history, changing a hint lev
 ## Founder walkthrough
 
 Open Practice, choose a course, enter Tactic Rush and use the upper-left button. Confirm the chosen course remains. Open [integration by parts](https://king-drewskiii.github.io/Step-Up/phase-10/#/unit/Calculus%20II/Integration%20by%20parts), choose an independent problem, submit a method and type part of an answer. Open Review concept and refresh. Use Return to Problem, then browser Forward. Ask a student to explain why the transformation in the example works and when it would fail. Record navigation confusion separately from mathematical errors.
+
+## Phase 11 additions
+
+| Entry | Behavior | Recovery |
+| --- | --- | --- |
+| `#/goals` | Home or Courses → Learning paths. Choose a goal, mark familiar topics and jump to any lesson | Remembered goal and familiarity. Direct entry returns to Courses |
+| `#/study/<lesson>` | Practice or quick review → interactive lesson → prerequisite. Use Return to Problem for a direct return across nested lesson pages | Resume the last slide in this browser. Direct entry returns to Courses |
+| `#/skills` | Progress → My repertoire → bookmarked deck, practice or skill map | Direct entry returns to Progress |
+
+Previous and Next move within one deck. Browser Back leaves that deck. Jumping to Guided example starts at the first worked step. A bookmark saves a deck, which reopens at the last slide viewed. Fresh links never include answers or progress. The player and quick review share an active-rating guard. Returning to an older tab or using another device cannot guarantee assessment isolation.
+
+`tests/teaching.py` covers migration from an active preview slot, a partially typed independent exercise, a hint, a quick review, lab controls, a prerequisite, a direct return across several entries, a wrong then correct check, a complete independent solve, a path change, an execution trace and a pending rating. Chromium also opens all slides offline at 320 pixels. Native device gestures and speech output require manual review.

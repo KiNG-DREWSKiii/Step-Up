@@ -53,3 +53,11 @@ See the [Phase 7 checklist](RELEASE.md), [audit](AUDIT.md) and [student session 
 Try the first Home example and request each hint separately. Ask the learner to explain which feature suggested the technique before continuing. Then use the ladder to try a previously unseen application without hints. In Signals and Systems, explore harmonic addition and compare individual heights with their sum. Test recovery with a disposable guest export.
 
 For a supervised evaluation, counterbalance comparable tasks and randomly assign the earlier or revised scaffolding across groups. Record prior familiarity and baseline performance. Predefine first-attempt independent transfer to an unfamiliar structure and unassisted recall on a different seed after at least 24 hours as separate outcomes. Collect technique recognition, aid use and incomplete attempts. Report denominators and attrition. Account for prior coursework, unequal item difficulty and self-selection into hints. Keep student comments on navigation, willingness to return and perceived confidence separate from correctness. Neither elapsed times, streaks, XP nor Rush records establish academic proficiency. The app's descriptive comparisons cannot establish causal learning gains.
+
+## Phase 11 · Five-minute evaluation
+
+1. Open [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-11/#/goals). Choose Software development, mark a familiar topic and open Recursion. Predict the stack before stepping through the trace.
+2. In [Partial fractions](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/fractions), change the second shift. Explain why the two terms add to the green curve. Try the check before reading the example.
+3. Open independent practice, enter a method and begin the next line. Ask for a hint, open the interactive lesson, visit an algebra foundation and return directly to the unfinished answer.
+4. Solve a different variant and inspect Progress → My repertoire. Ask the learner what evidence separates a correct lesson check from an independent solution.
+5. Record any uncertainty about notation, help, back navigation or transfer on the existing pilot sheet. Use synthetic data and keep student identities out of shared screenshots.

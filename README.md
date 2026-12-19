@@ -1,6 +1,10 @@
 # Step Up
 
-[Phase 10 guest preview](https://king-drewskiii.github.io/Step-Up/phase-10/) · [Navigation audit](NAVIGATION.md) · [Instructional coverage](INVENTORY.md#phase-10-instructional-coverage)
+[Phase 11 guest preview](https://king-drewskiii.github.io/Step-Up/phase-11/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-11/#/goals) · [Unit coverage](INVENTORY.md#phase-11-audit-by-discipline-and-unit) · [Roadmap](ROADMAP.md)
+
+Try [a recursive call stack](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/recursive) or [a gradient descent experiment](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/gradient). Choose Explore to adjust the model, then try a check or skip to Apply. Bookmark a deck and find it again in Progress → My repertoire.
+
+[Phase 10 guest preview](https://king-drewskiii.github.io/Step-Up/phase-10/) · [Navigation audit](NAVIGATION.md) · [Instructional coverage](INVENTORY.md#phase-11-instructional-coverage)
 
 [Phase 9 guest preview](https://king-drewskiii.github.io/Step-Up/phase-9/) · [Verification ledger](verification.json) · [Optional sync setup](supabase/README.md)
 
