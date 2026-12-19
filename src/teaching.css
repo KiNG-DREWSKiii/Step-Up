@@ -165,3 +165,9 @@
 #articles summary { padding-block: .5rem; }
 #articles details[open] summary { font-weight: 700; }
 #proof { display: block; width: 100%; font: inherit; margin-block: .5rem; }
+.inspector,.argument { margin-block: 1rem; overflow-wrap:anywhere; }
+.inspector summary { padding-block:.75rem; min-height:44px; cursor:pointer; }
+.inspector details,.argument .claim { padding-inline:.8rem; border-left:3px solid var(--mint); }
+.argument { border-top:1px solid var(--mint); }
+.argument button,.argument select { display:block; width:100%; text-align:left; margin-block:.55rem; white-space:normal; }
+.argument small { display:block; margin-block:.45rem; }

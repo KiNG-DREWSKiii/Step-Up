@@ -340,7 +340,7 @@ StepUp.renderPractice = (() => {
     return `<div class="bar"><span class="tag">${t.level}</span><small>${E(t.course)} · seed ${ex.seed}</small></div>
  <div class="progress"><i style="width:${(100 * (current - Number(!s.accepted))) / total}%"></i></div>
  <p>${E(format)} · ${exam ? "problem " + (exam.round + 1) + " of 3 · " : ""}move ${current} of ${total}</p>
- <div class="lesson"><section class="panel"><div class="eyebrow">Problem</div><div class="math">${E(ex.problem)}</div>${assisted && !exam && kind !== "visual" ? StepUp.playback.panel(ex) : ""}
+ <div class="lesson"><section class="panel"><div class="eyebrow">Problem</div><div class="math">${E(ex.problem)}</div>${StepUp.reasonUI.guided(s)}${assisted && !exam && kind !== "visual" ? StepUp.playback.panel(ex) : ""}
  ${s.trail.length ? '<h2>Solution trail</h2><div class="trail">' + s.trail.map((x) => "<article>" + E(x) + "</article>").join("") + "</div>" : ""}</section>
  <section class="panel">${
    s.done

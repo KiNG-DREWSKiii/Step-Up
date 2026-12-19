@@ -119,7 +119,7 @@ StepUp.teacher = (() => {
         )}</p>${support(id)}`;
       else if (name === "Explore") content = '<div id="experiment"></div>';
       else if (name === "Rule")
-        content = `<h2>Why it works</h2>${formula}<p>${E(m.why)}</p><p><strong>When it applies</strong> · ${E(m.condition)}</p>`;
+        content = `<h2>Why it works</h2>${formula}${StepUp.reasonUI.inspect(id)}<p>${E(m.why)}</p><p><strong>When it applies</strong> · ${E(m.condition)}</p>`;
       else if (name === "Check")
         content = `<h2>Try it without notes</h2><form id="knowledge"><label>${E(question)}<input required inputmode="text" maxlength="16" pattern="(\\+|−|-)?[0-9]+" title="Enter a whole number with an optional sign" aria-describedby="integer" autocomplete="off"></label><small id="integer">Enter a signed or unsigned whole number. This check is unrated.</small><button class="primary">Check my reasoning</button></form>${second ? '<button id="otherForm">Try another question</button>' : ""}<p role="status" id="responseNote">${(second ? r.forms?.[r.form === 1 ? 1 : 0] : r.passed) ? "Previously answered correctly. Try again at any time." : ""}</p><div id="remedy"></div>${explain ? `<label>${E(explain)}<textarea id="proof" rows="3" placeholder="Explain in your own words"></textarea></label><details><summary>Compare your explanation</summary><p>${E(m.why)}</p><small>Self-review only. This explanation is neither graded nor saved.</small></details>` : ""}`;
       else if (name === "Apply") {
@@ -158,6 +158,7 @@ StepUp.teacher = (() => {
         <div class="chapters" role="group" aria-label="Lesson slides">${steps.map((s, k) => `<button data-step="${k}" ${k === i ? 'aria-current="step"' : ""}>${s}</button>`).join("")}</div>
         <section class="panel slide" tabindex="-1" aria-label="${name}">${content}</section>
         <div class="heading pager"><button id="prevSlide" ${!i ? "disabled" : ""}>‹ Previous</button>${i < steps.length - 1 ? `<button class="primary" id="nextSlide">Next · ${steps[i + 1]} ›</button>` : btn("My repertoire", "nav:skills")}</div></article>`;
+      if(name==="Check") StepUp.reasonUI.mount(id,$(".slide"));
       const go = (k) => {
         r.slide = k;
         paint(false);

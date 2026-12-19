@@ -58,6 +58,12 @@ for seed, row in enumerate(bank):
         'cascade': (lambda s:1/(s*s+(a+b)*s+a*b),1)}
     for key,(f,t) in transforms.items():
         verify(key,mp.invertlaplace(f,t))
+    verify("mesh",mp.lu_solve([[a+1,-1],[-1,2]],[b,0])[1])
+    verify("span",sum(x*x for x in mp.lu_solve([[1,1],[1,-1]],[b,a])))
+    verify("geometric",mp.nsum(lambda j:b/mp.power(a,j),[3,mp.inf]))
+    verify("seriesode",mp.diff(lambda t:b*mp.exp(a*t*t/2),0,4)/24)
+    area=lambda w:w*(4*b-2*a*w)
+    verify("optimize",area(mp.findroot(lambda w:mp.diff(area,w),1)))
     assert not row, row.keys()
 print('Checked both endpoints for every branching seed.')
 # Explicitly test the three support regimes and the new nonbranching families.
