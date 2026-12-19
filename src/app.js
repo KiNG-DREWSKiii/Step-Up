@@ -11,6 +11,11 @@
     });
   }
   function render() {
+    if (!active && ["goals", "skills", "study"].includes(view)) {
+      StepUp.shell.nav(view === "skills" ? "progress" : "learn");
+      if (view === "study") return StepUp.teacher.show(concept);
+      return StepUp.teacher[view]();
+    }
     if (view === "theory" && !active) {
       StepUp.shell.nav("learn");
       return StepUp.lessons.show(concept);
@@ -136,6 +141,19 @@
       v = rest.join(":");
     const { p } = StepUp.semester;
     switch (a) {
+      case "skillmap":
+        view = "pathway";
+        active = null;
+        StepUp.shell.nav(view);
+        return StepUp.journey({ id: v });
+      case "study":
+      case "example":
+        active = null;
+        view = "study";
+        concept = v;
+        query = "";
+        StepUp.shell.nav("learn");
+        return StepUp.teacher.show(v, a === "example");
       case "concept":
         active = null;
         view = "theory";
@@ -385,6 +403,11 @@
       StepUp.shell.nav(view);
       return open(+a);
     }
+    if (page === "study" && StepUp.lessons.get(a)) {
+      view = "study";
+      concept = a;
+    }
+    if (["skills", "goals"].includes(page)) view = page;
     if (page === "lesson" && StepUp.lessons.get(a)) {
       view = "theory";
       concept = a;

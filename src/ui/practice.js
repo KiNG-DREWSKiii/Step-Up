@@ -245,7 +245,7 @@ StepUp.renderPractice = (() => {
         index: s.index,
         route: s.route,
         right,
-        help: s.hint > 0 || s.usedTool,
+        help: !!(s.hint > 0 || s.usedTool || s.conceptUsed),
         error: question(s) + " · " + answer.slice(0, 90),
       });
       if (s.exam) {

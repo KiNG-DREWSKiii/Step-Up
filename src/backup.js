@@ -7,11 +7,13 @@ StepUp.backup = (() => {
     "assessment-v1",
     "practice-v1",
   ].map((k) => "stepup-" + k);
-  const base = location.pathname.includes("/phase-10/")
-    ? "preview10:"
-    : location.pathname.includes("/phase-9/")
-      ? "preview9:"
-      : "";
+  const base = location.pathname.includes("/phase-11/")
+    ? "preview11:"
+    : location.pathname.includes("/phase-10/")
+      ? "preview10:"
+      : location.pathname.includes("/phase-9/")
+        ? "preview9:"
+        : "";
   const pointer = base + "stepup-active";
   let slot = "";
   const warn = (message) =>
@@ -27,11 +29,15 @@ StepUp.backup = (() => {
     try {
       if (localStorage.getItem(base + "initialized")) return;
       const source =
-        base === "preview10:" && localStorage.getItem("preview9:initialized")
-          ? "preview9:" + (localStorage.getItem("preview9:stepup-active") || "")
-          : localStorage.getItem("preview8:initialized")
-            ? "preview8:"
-            : "";
+        base === "preview11:" && localStorage.getItem("preview10:initialized")
+          ? "preview10:" +
+            (localStorage.getItem("preview10:stepup-active") || "")
+          : base !== "preview9:" && localStorage.getItem("preview9:initialized")
+            ? "preview9:" +
+              (localStorage.getItem("preview9:stepup-active") || "")
+            : localStorage.getItem("preview8:initialized")
+              ? "preview8:"
+              : "";
       for (const key of keys) {
         const raw = localStorage.getItem(source + key);
         if (raw !== null && localStorage.getItem(prefix + key) === null)
@@ -175,7 +181,7 @@ StepUp.backup = (() => {
     } catch {
       throw Error("Could not save. Check storage space and reload.");
     }
-    history.replaceState(null,"",location.pathname+location.search);
+    history.replaceState(null, "", location.pathname + location.search);
     location.reload();
   }
   function mount(root) {
@@ -213,7 +219,7 @@ StepUp.backup = (() => {
   return { prefix, migrate, mirror, snapshot, mount, restore, validate };
 })();
 if (
-  /\/phase-(9|10)\/$/.test(location.pathname) &&
+  /\/phase-(9|10|11)\/$/.test(location.pathname) &&
   !document.querySelector("#account") &&
   "serviceWorker" in navigator
 ) {

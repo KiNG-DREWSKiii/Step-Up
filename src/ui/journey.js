@@ -150,7 +150,7 @@ StepUp.journey = function (saved = {}) {
       `${back}<p>Follow a branch to explore it. Evidence transfers with the foundation. Each application has its own record.</p><div class="tree">
    ${group("Optional foundations", parents)}
    <section class="panel core"><div class="eyebrow">${E(t.course)} · ${known(id)}</div><h2>${E(A.title(id))}</h2><p>${E([...new Set([t.topic, t.unit])].join(" · "))}</p>${links.map((l) => `<p>${E(l.why)}</p>`).join("")}
-   <div class="actions">${lesson(t)}${t.skills ? "" : test("Check skill", id)}</div></section>
+   ${StepUp.lessons.forSkill(id).slice(0,1).map(m=>btn("Study this technique","study:"+m.id)+StepUp.teacher.support(m.id)).join("")}<div class="actions">${lesson(t)}${t.skills ? "" : test("Check skill", id)}</div></section>
    ${group("Applications", children)}</div>
    <h2>Transferable tactics</h2>${tags(t)
      .map(

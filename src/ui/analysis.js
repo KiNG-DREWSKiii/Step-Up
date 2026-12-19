@@ -13,7 +13,7 @@ StepUp.analysis = (() => {
       why,
       first: !s.tried && ["correct", "incorrect"].includes(status),
       right: status === "correct",
-      help: !!(s.hint || s.usedTool),
+      help: !!(s.hint || s.usedTool || s.conceptUsed),
       hints: s.hint,
       tool: s.usedTool,
     });

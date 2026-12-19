@@ -4,6 +4,8 @@ StepUp.lessons = (() => {
   const { find } = StepUp.training;
   const get = (id) => modules.find((m) => m.id === id);
   const priority = {
+    recursive: "recursive",
+    stride: "stride",
     logparts: "combined",
     repeated: "repeated",
     cyclic: "cyclic",
@@ -45,6 +47,7 @@ StepUp.lessons = (() => {
     if (!list.length) return "";
     return (
       btn("Review concept", "concept:" + list[0].id, "concept-link") +
+      btn("Interactive lesson", "study:" + list[0].id) +
       (list.length > 1
         ? `<details><summary>Related lessons</summary>${list
             .slice(1)
@@ -159,6 +162,8 @@ StepUp.lessons = (() => {
     $("#app").innerHTML =
       `<article class="reader"><div class="eyebrow">Learn · ${E(t.course)}</div><h1 tabindex="-1">${E(m.title)}</h1>
    <p class="lead">${E(m.notice)}</p><div class="law math">${E(m.formula)}</div>
+   <div class="actions">${btn("Interactive lesson", "study:" + id)}${btn("Guided example", "example:" + id)}</div>
+   ${StepUp.teacher.support(id)}
    <h2>Why it works</h2><p>${E(m.why)}</p><p><strong>When to use it</strong> · ${E(m.condition)}</p>
    <section class="panel example"><div class="eyebrow">Worked example</div><h2>${E(m.example)}</h2><div id="illustration"></div><ol>${m.steps.map((s) => `<li>${E(s)}</li>`).join("")}</ol></section>
    <h2>Watch for this</h2><p>${E(m.warning)}</p><h2>Where it appears</h2><p>${E(m.connections)}</p>

@@ -40,6 +40,11 @@ StepUp.history = function ({ capture, restore, enter }) {
       secondary = true;
     };
     if (s.fixed) nested(["exercise", s.fixed.id], s.fixed.type);
+    else if (s.view === "study")
+      nested(["study", s.concept], StepUp.lessons.get(s.concept).title);
+    else if (s.view === "goals") nested(["goals"], "Learning paths");
+    else if (s.view === "skills")
+      nested(["skills"], "My repertoire", "progress");
     else if (s.view === "theory")
       nested(["lesson", s.concept], StepUp.lessons.get(s.concept).title);
     else if (s.view === "learn") {
@@ -103,7 +108,7 @@ StepUp.history = function ({ capture, restore, enter }) {
       document.querySelectorAll("#app .transport input,#slices"),
       (el) => el.value,
     );
-    s.draft = $("#rated-form input, #probeForm input")?.value;
+    s.draft = $("#rated-form input, #probeForm input, #knowledge input")?.value;
     return s;
   }
   function write(id, s) {
@@ -138,7 +143,7 @@ StepUp.history = function ({ capture, restore, enter }) {
     document.title = d.title + " · Step Up";
     const prev = entry.parent;
     const name =
-      prev?.problem && d.hash.startsWith("#/lesson/")
+      prev?.problem && /^#\/(lesson|study)\//.test(d.hash)
         ? "Return to Problem"
         : prev?.title || names[d.fallback];
     bar.hidden = !d.secondary;
@@ -153,6 +158,13 @@ StepUp.history = function ({ capture, restore, enter }) {
         visit(snapshot(), false);
       }
     };
+    if (entry.distance > 1) {
+      bar.insertAdjacentHTML(
+        "beforeend",
+        '<button id="problemReturn">Return to Problem</button>',
+      );
+      $("#problemReturn").onclick = () => history.go(-entry.distance);
+    }
     if (reload) {
       const p = StepUp.semester.p;
       const act =
@@ -170,6 +182,14 @@ StepUp.history = function ({ capture, restore, enter }) {
     entry = {
       ...d,
       parent,
+      distance:
+        push && ["theory", "study"].includes(s.view)
+          ? entry.problem
+            ? 1
+            : entry.distance
+              ? entry.distance + 1
+              : 0
+          : 0,
       id: crypto.randomUUID?.() || String(Math.random()),
       scope: ns,
     };
@@ -203,7 +223,9 @@ StepUp.history = function ({ capture, restore, enter }) {
               el.oninput?.({ target: el });
             }
           });
-        const draft = $("#rated-form input, #probeForm input");
+        const draft = $(
+          "#rated-form input, #probeForm input, #knowledge input",
+        );
         if (draft && data.draft) draft.value = data.draft;
         header(describe(capture()), reload);
         window.scrollTo(0, data.scroll || 0);
@@ -257,7 +279,9 @@ StepUp.history = function ({ capture, restore, enter }) {
         if (restoring || e.target.closest("#context")) return;
         if (!before) before = snapshot();
         if (
-          e.target.closest('[data-act^="concept:"]') &&
+          e.target.closest(
+            '[data-act^="concept:"],[data-act^="study:"],[data-act^="example:"]',
+          ) &&
           before.practice?.session
         ) {
           StepUp.studio.assist();

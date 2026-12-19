@@ -44,7 +44,7 @@ StepUp.renderLibrary = function ({
         );
       })
       .join("");
-    app.innerHTML = `<h1>Progress</h1>
+    app.innerHTML = `<h1>Progress</h1>${btn("My repertoire","nav:skills")}
       <h2>Recent practice</h2>${recent ? '<div class="grid">' + recent + "</div>" : `<p>Try a guided problem, then solve a different version without hints.</p>${btn("Try substitution", "lesson:substitution:0", "primary")}`}
       <h2>Fixed lesson library</h2><div class="stats"><div class="panel"><b>${Object.keys(S.done).length * 10}</b>XP</div><div class="panel"><b>${B.filter(completed).length}</b>Problems</div><div class="panel"><b>${Object.keys(S.review).length}</b>To review</div></div><h2>Today's goal</h2><div class="panel"><div class="progress"><i style="width:${Math.min(100, (StepUp.semester.activity(day()) * 100) / StepUp.semester.p.goal)}%"></i></div><p>${StepUp.semester.activity(day())} / ${StepUp.semester.p.goal} moves</p></div><div class="milestones">${StepUp.shell.milestones()}</div><details><summary>Library completion by course</summary>${Object.keys(
         C,
@@ -141,11 +141,12 @@ StepUp.renderLibrary = function ({
           ":Independent Practice",
       );
     if (!unit) {
-      html += `<div class="grid">${C[course].map((u) => tile(u, availability(course, u) + (generated(course, u).some((t) => StepUp.lessons.forSkill(t.id).length) ? " · Learn" : " · Lesson pending"), "unit:" + u, count(course, u) || generated(course, u).length ? "Practice available" : "")).join("")}</div>`;
+      html += `<div class="grid">${C[course].map((u) => tile(u, availability(course, u) + (StepUp.teaching.forUnit(course,u).length || generated(course, u).some((t) => StepUp.lessons.forSkill(t.id).length) ? " · Learn" : " · Lesson pending"), "unit:" + u, count(course, u) || generated(course, u).length ? "Practice available" : "")).join("")}</div>`;
     } else {
       html +=
         `<h2>${E(unit)}</h2>` +
-        StepUp.lessons.unit(generated(course, unit)) +
+        StepUp.teaching.forUnit(course,unit).map(m=>tile(m.title,"Lesson and check · related practice","study:"+m.id)).join("") +
+        (StepUp.teaching.forUnit(course,unit).length&&!generated(course,unit).length?"":StepUp.lessons.unit(generated(course, unit))) +
         (generated(course, unit).length
           ? '<h3>Generated practice</h3><div class="grid">' +
             generated(course, unit)
@@ -191,7 +192,7 @@ StepUp.renderLibrary = function ({
     const sequence = StepUp.sequence;
     const resume = sequence.find((b) => !completed(b)) ?? sequence[0];
     const finished = sequence.filter(completed).length;
-    html += `<h1>Courses</h1><p>Browse ${Object.keys(P).length} disciplines. Mapped units without exercises are marked.</p><div class="actions">${btn("Integration by parts", "jump:Calculus II:Integration by parts")}${btn("Linear systems", "jump:Linear Algebra:Linear systems")}${btn("Browse disciplines", "disciplines")}</div><section class="panel sequence"><div class="eyebrow">Guided sequence · ${finished} of ${sequence.length} complete</div><h2>How does error shrink?</h2><p>Start with three sensor readings. Fit a model, prove convergence and follow a heat wave as it fades.</p><div class="actions">${btn((finished === sequence.length ? "Repeat" : finished ? "Continue" : "Start") + " · " + resume.course, "start:" + resume.id, "primary")}</div><details><summary>Explore all six lessons</summary><div class="grid">${sequence.map((b, i) => tile(i + 1 + ". " + b.course, b.type, "start:" + b.id, completed(b) ? "✓ Complete" : b.level)).join("")}</div></details></section><h2 id="disciplines" tabindex="-1">Choose your discipline</h2><div class="grid">${Object.entries(
+    html += `<h1>Courses</h1>${btn("Learning paths","nav:goals")}<p>Browse ${Object.keys(P).length} disciplines. Mapped units without exercises are marked.</p><div class="actions">${btn("Integration by parts", "jump:Calculus II:Integration by parts")}${btn("Linear systems", "jump:Linear Algebra:Linear systems")}${btn("Browse disciplines", "disciplines")}</div><section class="panel sequence"><div class="eyebrow">Guided sequence · ${finished} of ${sequence.length} complete</div><h2>How does error shrink?</h2><p>Start with three sensor readings. Fit a model, prove convergence and follow a heat wave as it fades.</p><div class="actions">${btn((finished === sequence.length ? "Repeat" : finished ? "Continue" : "Start") + " · " + resume.course, "start:" + resume.id, "primary")}</div><details><summary>Explore all six lessons</summary><div class="grid">${sequence.map((b, i) => tile(i + 1 + ". " + b.course, b.type, "start:" + b.id, completed(b) ? "✓ Complete" : b.level)).join("")}</div></details></section><h2 id="disciplines" tabindex="-1">Choose your discipline</h2><div class="grid">${Object.entries(
       P,
     )
       .map(([m, ps]) =>
