@@ -212,6 +212,27 @@ StepUp.training = (() => {
     "Prove the empty case and preserve the claim through one update.",
     "branch stack invariant",
   );
+  tactic(
+    "Witness and count",
+    "Which objects actually satisfy the condition?",
+    "Counting ineligible cases.",
+    "Restrict the domain before counting.",
+    "implication blocks endpoints mutation deleted",
+  );
+  tactic(
+    "Eliminate a constraint",
+    "Which relation removes an unknown?",
+    "Forgetting a constraint after substitution.",
+    "Reconstruct and check the original equations.",
+    "optimize sector orthogonal potential seriesode ports state locus",
+  );
+  tactic(
+    "Identify the scale",
+    "What does the requested quantity measure?",
+    "Combining incompatible units or denominators.",
+    "Check the scale before interpreting a statistic or output.",
+    "joint student watts pid",
+  );
   const sequences = [
     [
       "substitution",

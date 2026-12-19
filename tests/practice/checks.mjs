@@ -2,9 +2,60 @@ const { PI: pi, sqrt, exp, log, sin, cos, atan, hypot } = Math;
 const sum = (n, f) =>
   Array.from({ length: n }, (_, i) => f(i)).reduce((x, y) => x + y, 0);
 export default {
+  implication: (a, b) => [a, a >> 1, a - (a >> 1)],
+  blocks: (a, b) => {
+    const sizes = Array.from({ length: a }, (_, i) => b + i + 1);
+    let s = 0,
+      p = 1;
+    for (const x of sizes) {
+      s += x;
+      p *= x;
+    }
+    return [s, p, p - s];
+  },
+  optimize: (a, b, r) =>
+    r
+      ? [2 * b, (2 * b) ** 2, (2 * b * b) / a]
+      : [-4 * a, b / a, (b / a) * (4 * b - 2 * b)],
+  endpoints: (a, b) => [a, b - a, a + b - 1, sum(2 * a, (i) => b - a + i)],
+  sector: (a, b) => [
+    (b * a) / 4,
+    (a * a) / 2,
+    (((a * b) / 4) ** 2 * (b / 4)) / 6,
+  ],
+  orthogonal: (a, b) => [
+    1,
+    1,
+    (a + b) * 0.5,
+    (a - (a + b) / 2) ** 2 + (b - (a + b) / 2) ** 2,
+  ],
+  potential: (a, b) => [1, b * b, (a + b) ** 2 - a * b],
+  seriesode: (a, b, r) =>
+    r
+      ? [a / 2, b, (b * (a / 2) ** 2) / 2]
+      : [0, (a * b) / 2, (a * ((a * b) / 2)) / 4],
+  joint: (a, b) => {
+    let m = (b + 1) / (a + b + 2),
+      p = b / (a + b + 2);
+    return [b / (b + 1), m, p, p - m * m];
+  },
+  student: (a, b) => [9 - 1, a / Math.sqrt(9), b + (a * 2.306) / 3],
+  mutation: (a, b) => [a + b, b, a + b + b],
+  deleted: (a, b) => [(b - 1 + a - 1) % b, a - 1, a],
+  watts: (a, b) => [a * b, b * 3, (a * b) / Math.hypot(a * b, b * 3)],
+  ports: (a, b) => [-1 / (2 + a), 1 - a / (2 + a), b - 1 / (a + 2)],
+  locus: (a, b) => [a + b, -(a + b) * 0.5, ((a + b) / 2) ** 2 - a * b],
+  state: (a, b) => [1, -b, 1 / a],
+  pid: (a, b) => [b + 3 / 2, 2 / 0.5, 3 * a + 1.5 + b + 2 * 4],
   bounds: (a, b) => [a, b - a, Math.sqrt(b - a)],
-  geometric: (a, b) => [b / a, b / a ** 3, b / (a ** 3 - a ** 2)],
-  span: (a, b) => [(b + a) / 2, (b - a) / 2, ((b + a) ** 2 + (b - a) ** 2) / 4],
+  geometric: (a, b, r) =>
+    r
+      ? [b / (1 - 1 / a), b * (1 + 1 / a + 1 / a ** 2), b / (a ** 3 - a ** 2)]
+      : [b / a, b / a ** 3, b / (a ** 3 - a ** 2)],
+  span: (a, b, r) =>
+    r
+      ? [2, a * a + b * b, (a * a + b * b) / 2]
+      : [(b + a) / 2, (b - a) / 2, ((b + a) ** 2 + (b - a) ** 2) / 4],
   decouple: (a, b) => [
     a + b,
     (a + b) / 2,
@@ -24,7 +75,10 @@ export default {
     (b * (b + 1)) / 2,
     b * (2 * b + 1) - (b * (b + 1)) / 2,
   ],
-  mesh: (a, b) => [1 / 2, (2 * b) / (2 * a + 1), b / (2 * a + 1)],
+  mesh: (a, b, r) =>
+    r
+      ? [0.5, b / (1 + 2 * a), b / (1 + 2 * a)]
+      : [1 / 2, (2 * b) / (2 * a + 1), b / (2 * a + 1)],
   sources: (a, b) => [a / 3, a / 3 + b / 3, 3 * ((a + b) / 9) ** 2],
   damping: (a, b) => [a, a * a + b, Math.sqrt(b)],
   phasor: (a, b) => [a * a + 4, b / (a + 4 / a), -b / (2 + (a * a) / 2)],
