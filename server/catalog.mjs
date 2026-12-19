@@ -23,6 +23,8 @@ for (const name of [
   "lessons/applications",
   "lessons/foundations",
   "lessons/extension",
+  "lessons/teaching",
+  "visualizations/explore",
   "practice/classroom",
   "visualizations/challenges",
   "visualizations/playback",
