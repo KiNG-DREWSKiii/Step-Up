@@ -202,6 +202,52 @@ test("Mathematical invariants across every control value and 101 positions", () 
             id,
           );
         switch (id) {
+          case "optimum":
+            close(y, 288 / n - 2 * n * (x - 12 / n) ** 2);
+            break;
+          case "endpoints": {
+            const terms = Array.from(
+              { length: n },
+              (_, i) => x ** (i + 1) / (i + 1),
+            );
+            close(
+              y,
+              terms.reduceRight((s, z) => s + z, 0),
+            );
+            close(
+              l[1][k][1],
+              terms.reduce((s, z) => s + Math.abs(z), 0),
+            );
+            break;
+          }
+          case "sector":
+            close(Math.hypot(x, y), 2 * n * t);
+            if (t) close(Math.atan2(y, x), 2 * t);
+            break;
+          case "orthogonal":
+            close(x + y, (4 + n) * (1 - t));
+            close(x - y, 4 - n);
+            break;
+          case "resonant":
+            close(y, (x * Math.sin(n * x)) / n / 2);
+            assert.ok(Math.abs(y) <= x / (2 * n) + 1e-10);
+            break;
+          case "locus":
+            close((x + 2) * (x + 8) - y * y + n * t, 0);
+            close(y * (2 * x + 10), 0);
+            break;
+          case "piecewise": {
+            const ramp = (u) => Math.max(0, Math.min(u, 2)) ** 2 / 2;
+            close(y, ramp(x) - ramp(x - n));
+            break;
+          }
+          case "bandwidth":
+            close(y, (n * x) ** 2 / ((n * x) ** 2 + (x * x - 16) ** 2));
+            break;
+          case "watts":
+            close(Math.hypot(x, y), Math.sqrt(9 + n * n) * t);
+            close(3 * y, n * x);
+            break;
           case "bounds":
             close(y * y, x - n);
             break;
@@ -322,7 +368,7 @@ test("Mathematical invariants across every control value and 101 positions", () 
         }
       }
   }
-  assert.equal(models.size, 37);
+  assert.equal(models.size, 51);
 });
 test("Execution traces agree with independent end states and intermediate invariants", () => {
   for (const id of [
@@ -465,4 +511,49 @@ test("Core execution states for every lab parameter", () => {
       rows("probing", n).at(-1),
       n < 7 ? "match at " + (n - 5) : "insert at " + Math.max(2, n % 5),
     );
+});
+test("Indexed counts, mutation, probing, covariance and sampled control at every setting", () => {
+  const trace = (k, n) => S.explore[k].model(n, 1).rows;
+  for (let n = 1; n <= 9; n++) {
+    const data = [
+      ...Array(n).fill([0, 0]),
+      [0, 1],
+      [1, 0],
+      ...Array(n).fill([1, 1]),
+    ];
+    const cov =
+      data.reduce((s, [x, y]) => s + (x - 0.5) * (y - 0.5), 0) / data.length;
+    const f = (x) => Number(x.toFixed(3));
+    const j = trace("joint", n);
+    assert.equal(j[3], "Covariance = " + f(cov));
+    assert.equal(j[4], "Correlation = " + f(4 * cov));
+    if (n <= 8) {
+      const a = [12],
+        b = a,
+        c = [...a];
+      b[0] += n;
+      const r = trace("mutation", n);
+      assert.ok(r[2].endsWith("[" + a[0] + "]"));
+      assert.ok(r.at(-1).endsWith("= " + (a[0] + 1 + c[0])));
+    }
+    if (n <= 6) {
+      const a = Array.from({ length: n }, (_, i) => i + 2);
+      assert.equal(
+        trace("notation", n).at(-1),
+        `i = ${n} · sum ${(n * (n + 3)) / 2} · product ${a.reduce((u, v) => u * v)}`,
+      );
+      if (n >= 2) {
+        const slots = [6, 0, 1, 2, 3, 4].slice(0, n),
+          rows = trace("deleted", n);
+        for (let i = 0; i < n - 1; i++)
+          assert.equal(
+            rows[i + 1],
+            `slot ${slots[i]} · deleted, keep scanning`,
+          );
+        assert.equal(rows.at(-1), `slot ${n - 2} · found on probe ${n}`);
+      }
+    }
+  }
+  for (let n = 0; n <= 6; n++)
+    assert.equal(trace("pid", n).at(-1), "Output = " + (4.5 * n + 1));
 });

@@ -1113,5 +1113,400 @@ return absent`,
       `With replacement · ${fmt(18 * (n / 10) ** 2 - 2)} credits`,
     ],
   );
+  // Indexed traces and plots share the existing playback engine.
+  register(
+    "optimum",
+    "Optimize a fence budget",
+    "Width cost",
+    1,
+    6,
+    3,
+    "Spend 48 credits. Each of two widths costs c per metre and length costs one. Position spans every feasible width.",
+    (n, t) => {
+      const w = (24 * t) / n,
+        f = (x) => x * (48 - 2 * n * x);
+      return plot(
+        [0, 24 / n, 0, 320 / n],
+        [curve(f, 0, 24 / n)],
+        w,
+        f(w),
+        `Width ${fmt(w)} m · length ${fmt(48 - 2 * n * w)} m · area ${fmt(f(w))} m²`,
+      );
+    },
+  );
+  register(
+    "endpoints ratioTest",
+    "Compare two series endpoints",
+    "Terms",
+    1,
+    40,
+    8,
+    "For Σ zⁿ/n, move z from −1 to 1. Blue is the signed partial sum and gold the partial sum of magnitudes. Compare both endpoints while increasing the term count.",
+    (n, t) => {
+      const sum = (z) => {
+          let s = 0;
+          for (let i = 1; i <= n; i++) s += z ** i / i;
+          return s;
+        },
+        x = 2 * t - 1;
+      return plot(
+        [-1, 1, -1.1, 4.5],
+        [curve(sum, -1, 1), curve((z) => sum(Math.abs(z)), -1, 1)],
+        x,
+        sum(x),
+        `z = ${fmt(x)} · sum ${fmt(sum(x))} · absolute sum ${fmt(sum(Math.abs(x)))}`,
+      );
+    },
+  );
+  register(
+    "sector",
+    "Sweep a spiral",
+    "Radial scale",
+    1,
+    5,
+    3,
+    "Trace r=aθ from angle zero to two radians. Gold joins the point to the pole. The area readout uses the exact sector integral.",
+    (n, t) => {
+      const at = (u) => [n * u * Math.cos(u), n * u * Math.sin(u)],
+        angle = 2 * t,
+        [x, y] = at(angle);
+      return plot(
+        [-n, 1.1 * n, -0.1 * n, 2 * n],
+        [
+          Array.from({ length: 101 }, (_, k) => at((angle * k) / 100)),
+          line(x, y),
+        ],
+        x,
+        y,
+        `θ = ${fmt(angle)} rad · radius ${fmt(n * angle)} m · area ${fmt((n * n * angle ** 3) / 6)} m²`,
+      );
+    },
+  );
+  register(
+    "orthogonal",
+    "Remove the parallel component",
+    "Second coordinate",
+    0,
+    6,
+    5,
+    "Blue points to (4,b). Subtract a fraction of its projection on (1,1). Gold shows what remains. The green line is the projection direction.",
+    (n, t) => {
+      const p = ((4 + n) * t) / 2,
+        x = 4 - p,
+        y = n - p;
+      return plot(
+        [-3, 7, -3, 7],
+        [
+          line(4, n),
+          line(x, y),
+          [
+            [-3, -3],
+            [7, 7],
+          ],
+        ],
+        x,
+        y,
+        `Removed ${fmt(t * 100)}% · residual (${fmt(x)}, ${fmt(y)}) · dot with (1,1) = ${fmt(x + y)}`,
+      );
+    },
+  );
+  register(
+    "resonant",
+    "Drive at resonance",
+    "Angular frequency",
+    1,
+    5,
+    2,
+    "Unit cosine drive, no damping, zero initial data. Blue is displacement. Gold and green bound the growing oscillation. Time is normalized.",
+    (n, t) => {
+      const x = 8 * t,
+        f = (u) => (u * Math.sin(n * u)) / (2 * n);
+      return plot(
+        [0, 8, -4, 4],
+        [curve(f, 0, 8), line(8, 4 / n), line(8, -4 / n)],
+        x,
+        f(x),
+        `Time ${fmt(x)} · y = ${fmt(f(x))} · envelope ${fmt(x / (2 * n))}`,
+      );
+    },
+  );
+  register(
+    "locus",
+    "Find the breakaway point",
+    "Gain K",
+    0,
+    25,
+    9,
+    "Open poles −2 and −8. Position sweeps gain from zero to K. Blue and gold show the two poles in the complex plane. Horizontal is real and vertical imaginary.",
+    (n, t) => {
+      const pole = (g, sign) => [
+          -5 + sign * Math.sqrt(Math.max(0, 9 - g)),
+          sign * Math.sqrt(Math.max(0, g - 9)),
+        ],
+        g = n * t,
+        [x, y] = pole(g, 1);
+      const branch = (s) =>
+        [
+          ...Array.from({ length: 101 }, (_, i) => (g * i) / 100),
+          ...(g > 9 ? [9] : []),
+        ]
+          .sort((a, b) => a - b)
+          .map((k) => pole(k, s));
+      return plot(
+        [-10, 0, -5, 5],
+        [branch(1), branch(-1)],
+        x,
+        y,
+        `Gain ${fmt(g)} · poles ${fmt(x)} + ${fmt(y)}i and ${fmt(-10 - x)} − ${fmt(y)}i`,
+      );
+    },
+  );
+  register(
+    "piecewise",
+    "Slide a box across a ramp",
+    "Window width",
+    1,
+    3,
+    1,
+    "Blue is the ramp on [0,2]. Gold is a unit-height box ending at time t. The shaded ramp area gives the convolution. Both signals vanish outside their supports.",
+    (n, t) => {
+      const x = (2 + n) * t,
+        lo = Math.max(0, x - n),
+        hi = Math.min(x, 2),
+        y = (hi ** 2 - lo ** 2) / 2;
+      return plot(
+        [-3, 5, 0, 2.2],
+        [
+          [
+            [0, 0],
+            [2, 2],
+            [2, 0],
+          ],
+          [
+            [x - n, 0],
+            [x - n, 1],
+            [x, 1],
+            [x, 0],
+          ],
+        ],
+        x,
+        y,
+        `t = ${fmt(x)} · overlap [${fmt(lo)}, ${fmt(hi)}] · area ${fmt(y)}`,
+        [
+          [
+            [lo, 0],
+            [lo, lo],
+            [hi, hi],
+            [hi, 0],
+          ],
+        ],
+      );
+    },
+  );
+  register(
+    "bandwidth",
+    "Locate the half-power points",
+    "Resistance (Ω)",
+    1,
+    6,
+    2,
+    "Series load with L=1 H, C=1/16 F. Sweep drive frequency from DC to 10 rad/s. Blue shows power divided by peak power. Gold marks half power.",
+    (n, t) => {
+      const x = 10 * t,
+        f = (u) => (u === 0 ? 0 : (n * n) / (n * n + (u - 16 / u) ** 2));
+      return plot(
+        [0, 10, 0, 1.1],
+        [
+          curve(f, 0, 10),
+          [
+            [0, 0.5],
+            [10, 0.5],
+          ],
+        ],
+        x,
+        f(x),
+        `ω = ${fmt(x)} rad/s · relative power ${fmt(f(x))} · bandwidth ${n} rad/s`,
+      );
+    },
+  );
+  register(
+    "watts",
+    "Resolve apparent power",
+    "Reactive power (var)",
+    -8,
+    8,
+    4,
+    "Keep real power at 3 W and adjust signed reactive power. Position scales the complete load from zero to full. Gold shows complex power.",
+    (n, t) => {
+      const x = 3 * t,
+        y = n * t;
+      return plot(
+        [0, 4, -9, 9],
+        [line(x, 0), line(x, y)],
+        x,
+        y,
+        `P = ${fmt(x)} W · Q = ${fmt(y)} var · magnitude ${fmt(Math.hypot(x, y))} VA · PF ${t ? fmt(3 / Math.hypot(3, n)) : "no ratio at zero load"}`,
+      );
+    },
+  );
+  trace(
+    "mutation",
+    "Observe a shared write",
+    "Increment",
+    1,
+    8,
+    3,
+    "A and B refer to object 1. C is a separate shallow copy of a single integer list.",
+    (n) => [
+      "parse “12” → A → #1 [12]",
+      "B → #1 · C → #2 [12]",
+      `B[0] += ${n} · #1 [${12 + n}]`,
+      `B → #3 [1] · A still reads ${12 + n}`,
+      `A + B + C entries = ${25 + n}`,
+    ],
+  );
+  trace(
+    "deleted",
+    "Search past deletion",
+    "Colliding keys",
+    2,
+    6,
+    3,
+    "Insert keys with home slot 6 in a seven-slot table. Delete all except the last, then look up that key.",
+    (n) => {
+      const positions = Array.from({ length: n }, (_, i) => (i + 6) % 7);
+      return [
+        `Insert at ${positions.join(", ")}`,
+        ...positions
+          .slice(0, -1)
+          .map((j) => `slot ${j} · deleted, keep scanning`),
+        `slot ${positions.at(-1)} · found on probe ${n}`,
+      ];
+    },
+  );
+  trace(
+    "joint",
+    "Change a joint distribution",
+    "Count in each diagonal cell",
+    1,
+    9,
+    3,
+    "Both off-diagonal counts stay at 1. The two marginal probabilities stay at one half. Trace what changes.",
+    (n) => [
+      `Rows [${n},1] and [1,${n}]`,
+      `P(Y=1 given X=1) = ${n}/${n + 1}`,
+      `E[XY] = ${n}/${2 * n + 2}`,
+      `Covariance = ${fmt(n / (2 * n + 2) - 0.25)}`,
+      `Correlation = ${fmt((n - 1) / (n + 1))}`,
+    ],
+  );
+  trace(
+    "pid",
+    "Compare three feedback terms",
+    "Current error",
+    0,
+    6,
+    2,
+    "Use P=2, I=1, D=1 with h=0.5, previous error 1 and previous integral 3. No saturation.",
+    (n) => [
+      `P term = ${2 * n}`,
+      `Integral term = 3 + ${n}/2 = ${3 + n / 2}`,
+      `Derivative term = ${2 * (n - 1)}`,
+      `Output = ${2 * n + 3 + n / 2 + 2 * (n - 1)}`,
+    ],
+  );
+  trace(
+    "notation",
+    "Expand an indexed expression",
+    "Last index",
+    1,
+    6,
+    3,
+    "Bin i has i+1 labels. Contrast total labels with the number of complete selections.",
+    (n) => {
+      let total = 0,
+        product = 1;
+      const rows = ["Empty prefix · sum 0 · product 1"];
+      for (let i = 1; i <= n; i++) {
+        total += i + 1;
+        product *= i + 1;
+        rows.push(`i = ${i} · sum ${total} · product ${product}`);
+      }
+      return rows;
+    },
+  );
+  for (const [id, target, position, prompt, reason] of [
+    [
+      "optimum",
+      3,
+      50,
+      "Set cost to 3. Predict which fraction of the feasible width maximizes area.",
+      "At half the width range the two spending shares match. Moving either way loses area.",
+    ],
+    [
+      "endpoints",
+      40,
+      0,
+      "At the left endpoint compare 8 terms with 40. Contrast the right endpoint.",
+      "Alternating signs keep the signed sum close to −ln 2. The harmonic absolute sum continues growing. A finite plot cannot prove convergence.",
+    ],
+    [
+      "sector",
+      3,
+      100,
+      "Set scale 3 and trace the entire sweep. Predict what doubling angle from 1 does to area.",
+      "Radius grows linearly, but integrating squared radius makes area grow with the cube of the angle.",
+    ],
+    [
+      "orthogonal",
+      4,
+      100,
+      "Set b=4 and remove the entire projection. What vector remains?",
+      "The input is parallel to (1,1). The zero remainder cannot be normalized to a new basis direction.",
+    ],
+    [
+      "locus",
+      9,
+      100,
+      "Set K=9 and sweep to the end. Where do the roots meet?",
+      "The discriminant vanishes. Higher gain separates imaginary parts while keeping the same negative real part.",
+    ],
+    [
+      "piecewise",
+      1,
+      100,
+      "Use width one. Predict the last time of positive-width overlap and sweep to the end.",
+      "At t=3 only one point is shared. It contributes zero area.",
+    ],
+    [
+      "bandwidth",
+      2,
+      40,
+      "Set 2 Ω and find the frequency of peak current.",
+      "At 4 rad/s reactances cancel. Resistance controls width but leaves the peak frequency fixed.",
+    ],
+    [
+      "watts",
+      0,
+      100,
+      "Remove reactive power and compare apparent to real power at full load.",
+      "The phasor lies on the positive real axis. The ratio is one.",
+    ],
+    [
+      "joint",
+      1,
+      100,
+      "Make all four counts equal. Predict the correlation.",
+      "The joint table factors into marginals. This implies zero correlation, but the converse is false in general.",
+    ],
+    [
+      "pid",
+      1,
+      100,
+      "Set the current error equal to the previous error. Which term vanishes?",
+      "A constant error removes the derivative contribution. Integral action can still grow.",
+    ],
+  ])
+    labs[id].guide = { target, position, prompt, reason };
   return labs;
 })();
