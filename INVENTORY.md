@@ -4,19 +4,19 @@ Phase 6 adds seven recognition decks, a daily selection and private assignments 
 
 Rebuild with `node tests/practice/inventory.mjs > INVENTORY.md` after running the validation suites. Each row has 25 seeds numbered 0–24. Routes and practice modes do not increase the exercise count.
 
-- Generated coverage spans 33 courses and 100 course-unit pairs.
+- Generated coverage spans 34 courses and 109 course-unit pairs.
 - Library coverage spans 35 courses and 46 course-unit pairs.
-- Combined coverage spans 43 courses and 119 course-unit pairs.
-- 119 structures yield 2975 generated prompts.
-- 30 structures have two routes. Across all seeds there are 9100 worked moves counting both routes and excluding method selection.
+- Combined coverage spans 44 courses and 125 course-unit pairs.
+- 131 structures yield 3275 generated prompts.
+- 30 structures have two routes. Across all seeds there are 10025 worked moves counting both routes and excluding method selection.
 
-- 22 generated visuals, 24 cross-course tactics and 10 pilot paths. Ratings are starting estimates shared by all seeds of a structure.
+- 22 generated visuals, 26 cross-course tactics and 10 pilot paths. Ratings are starting estimates shared by all seeds of a structure.
 
 | Difficulty | Structures | Exercises |
 | --- | ---: | ---: |
 | Foundation | 8 | 200 |
-| Application | 39 | 975 |
-| Intermediate | 38 | 950 |
+| Application | 46 | 1150 |
+| Intermediate | 43 | 1075 |
 | Exam | 27 | 675 |
 | Mastery | 7 | 175 |
 
@@ -141,10 +141,22 @@ Rebuild with `node tests/practice/inventory.mjs > INVENTORY.md` after running th
 | Electromagnetics | Vector calculus | Circulation on a tilted loop | Exam | Cross products | — | 1 | 1315 | Coordinate transformations, Projection and orientation | `stokes` |
 | Algorithms | Greedy algorithms | A counterexample to largest-first change | Exam | Optimal substructure | — | 1 | 1310 | Verification, Comparing feasible solutions | `greedy` |
 | Data Structures | Stacks and queues | Accounting for stack operations | Exam | Loop invariants | — | 1 | 1315 | Invariants, Counting work | `amortized` |
+| Programming I | Functions | Local bindings | Application | Variables | — | 1 | 965 | State and ownership | `scope` |
+| Operating Systems | Scheduling | Round-robin waiting time | Intermediate | FIFO queues | — | 1 | 1145 | State and ownership | `round-robin` |
+| Data Structures | Lists | Splice a linked chain | Application | Links and indices | — | 1 | 965 | State and ownership | `splice-list` |
+| Data Structures | Heaps | Repair a min-heap | Intermediate | Zero-based arrays | — | 1 | 1150 | State and ownership | `sift` |
+| Data Structures | Graphs | Graph storage | Application | Sets and arrays | — | 1 | 965 | State and ownership | `edges` |
+| Algorithms | Graph algorithms | Breadth-first traversal | Intermediate | FIFO queues | — | 1 | 1150 | State and ownership | `breadth` |
+| Algorithms | Searching | Binary search bounds | Application | Half-open intervals | — | 1 | 950 | State and ownership | `binary-locate` |
+| Digital Logic | Boolean algebra | Boolean gating | Application | Integer comparisons | — | 1 | 965 | State and ownership | `gates` |
+| Statistics | Regression | Fit a line with intercept | Intermediate | Means and slopes | — | 1 | 1145 | Weighted inputs | `fit` |
+| Machine Learning | Linear models | Differentiate training loss | Intermediate | Chain rule | — | 1 | 1130 | Weighted inputs | `loss` |
+| Linear Algebra | Matrices | Matrix prediction | Application | Dot products | — | 1 | 965 | Weighted inputs | `matvec` |
+| Circuits I | Ohm law | Sensor voltage divider | Application | Ohm’s law | — | 1 | 965 | Weighted inputs | `divider` |
 
 ## Phase 8 unranked capstones
 
-The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 127 structures and 3,175 seeded prompts. Checks sample the original bank.
+The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 139 structures and 3,475 seeded prompts. Checks sample the original bank.
 
 | Course | Unit | Challenge | Skill IDs | ID |
 | --- | --- | --- | --- | --- |
@@ -159,9 +171,9 @@ The original totals above exclude the following eight structures. Each has 25 se
 
 ## Phase 9 review coverage
 
-No problems added. The [version ledger](verification.json) covers all 127 generated structures. All 25 variants per structure have reference checks. Separate question-only solvers cover substitution, forcing, eigendirection, harmonics, node, flux, collision, routing and all eight capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).
+Phase 9 began independent printed-prompt verification. The current [version ledger](verification.json) covers every structure, including capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).
 
-## Phase 11 instructional coverage
+## Phase 12 instructional coverage
 
 Each lesson has a separate worked example and a [reference calculation](lesson-verification.json). A link means that the lesson teaches a relevant technique. It does not certify complete instruction for the entire unit. Instructor review is pending for every lesson.
 
@@ -169,663 +181,687 @@ Each lesson has a separate worked example and a [reference calculation](lesson-v
 | --- | ---: | --- |
 | Calculus I | 4 / 6 | removable, splice |
 | Calculus II | 15 / 15 | — |
-| Calculus III | 0 / 7 | dot, directional, triangle, divergence, work, circulation, polar |
-| Linear Algebra | 7 / 7 | — |
+| Calculus III | 2 / 7 | triangle, divergence, work, circulation, polar |
+| Linear Algebra | 8 / 8 | — |
 | Differential Equations | 8 / 8 | — |
 | Probability | 1 / 4 | ordered, draws, waiting |
-| Statistics | 0 / 3 | variance, z-score, posterior |
+| Statistics | 2 / 4 | z-score, posterior |
 | Discrete Mathematics | 0 / 3 | union, bipartite, recurrence |
-| Numerical Methods | 0 / 3 | newton, interpolation, quadrature |
+| Numerical Methods | 2 / 3 | quadrature |
 | Complex Analysis | 1 / 2 | residue |
 | Optimization | 1 / 1 | — |
-| Circuits I | 6 / 6 | — |
+| Circuits I | 7 / 7 | — |
 | Circuits II | 0 / 2 | impedance, resonance |
-| Electronics I | 0 / 2 | diode, saturation |
+| Electronics I | 1 / 2 | saturation |
 | Electronics II | 0 / 1 | inverter |
 | Signals and Systems | 7 / 7 | — |
-| Digital Logic | 0 / 2 | adder, counter |
-| Control Systems | 1 / 4 | closed-loop, routh, gain |
+| Digital Logic | 1 / 3 | adder, counter |
+| Control Systems | 2 / 4 | routh, gain |
 | Power Systems | 0 / 2 | wye, per-unit |
 | Communication Systems | 0 / 2 | sidebands, capacity |
 | Electromagnetics | 5 / 5 | — |
 | Physics I: Mechanics | 5 / 5 | — |
 | Classical Mechanics | 0 / 1 | lagrange |
 | Physics II: Electricity and Magnetism | 0 / 2 | stored, induction |
-| Thermodynamics | 0 / 2 | carnot, entropy |
+| Thermodynamics | 1 / 2 | entropy |
 | Physics III: Waves and Optics | 1 / 2 | lens |
 | Quantum Mechanics | 1 / 2 | wavefunction |
-| Programming I | 4 / 4 | — |
-| Data Structures | 4 / 4 | — |
-| Algorithms | 6 / 6 | — |
+| Programming I | 5 / 5 | — |
+| Data Structures | 7 / 7 | — |
+| Algorithms | 8 / 8 | — |
 | Computer Architecture | 3 / 3 | — |
-| Machine Learning | 3 / 3 | — |
+| Machine Learning | 4 / 4 | — |
 | Fluid Mechanics | 0 / 1 | bernoulli |
+| Operating Systems | 1 / 1 | — |
 
 | Lesson | Version | Practice links in order |
 | --- | --- | --- |
-| [Change the variable](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/substitution) | 1 | substitution, nested, logparts, odd-sine |
-| [Move a derivative](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/parts) | 1 | parts, logparts, repeated, cyclic, improper |
-| [Reduce a polynomial in stages](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/repeated) | 1 | repeated, parts |
-| [When an integral returns](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/cyclic) | 1 | cyclic |
-| [Split a rational expression](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/fractions) | 1 | fractions, division, reciprocal, cascade, zero, summit-dose |
-| [Divide before decomposing](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/division) | 1 | division, fractions |
-| [Choose a trigonometric identity](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/identity) | 1 | half-angle, odd-sine |
-| [Combine substitution and parts](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/combined) | 1 | logparts, improper |
-| [Test an infinite tail](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/tail) | 1 | tail, improper, summit-dose |
-| [Separate equilibrium and transient](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/forcing) | 1 | forcing, modes, summit-ramp, discharge |
-| [Separate variables safely](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/separation) | 1 | blowup, reciprocal |
-| [Find the natural modes](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/modes) | 1 | oscillator, double-root |
-| [Read a causal transform](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/laplace) | 1 | laplace, cascade |
-| [See the directions that survive](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/eigen) | 1 | eigendirection, basis, summit-mix |
-| [Find the closest point on a line](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/projection) | 1 | projection |
-| [Account for every branch](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/node) | 1 | node, ohm, loading, summit-charge |
-| [Follow a circuit transient](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/storage) | 1 | discharge, inductive, summit-charge |
-| [Why different waves separate](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/harmonics) | 1 | harmonics, summit-filter |
-| [Read a filter as a rotation](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/phase) | 1 | phase, summit-filter |
-| [Choose a Gaussian surface](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/flux) | 1 | flux, sphere, summit-field |
-| [Separate impact from motion](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/momentum) | 1 | collision, impact, summit-cart, trajectory |
-| [Keep the cheapest valid path](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/routing) | 1 | routing, summit-network |
-| [Choose a sufficient state](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/knapsack) | 1 | knapsack, greedy, summit-network |
-| [Match a function near a point](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/taylor) | 1 | taylor |
-| [Choose a branch for a radical](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/radical) | 1 | trig-sub |
-| [Eliminate without losing solutions](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/elimination) | 1 | elimination |
-| [Measure oriented area](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/area) | 1 | area |
-| [Find the greatest stretch](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/singular) | 1 | singular |
-| [Slide one signal past another](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/overlap) | 1 | overlap, shift |
-| [Recognize indistinguishable samples](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/alias) | 1 | alias |
-| [Connect wave speed and wavelength](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/propagation) | 1 | propagation |
-| [Turn circulation into surface flux](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/stokes) | 1 | stokes |
-| [Measure rotational leverage](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/torque) | 1 | torque |
-| [Count the disorder](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/inversions) | 1 | inversions |
-| [Prove a running total](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/prefix) | 1 | prefix |
-| [Track the oldest waiting item](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/fifo) | 1 | fifo |
-| [Count levels in a perfect tree](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/tree) | 1 | tree |
-| [Follow a circular probe sequence](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/probing) | 1 | probing |
-| [Pay for future stack removals](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/amortized) | 1 | amortized |
-| [Store values and split integers](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/remainder) | 1 | remainder |
-| [Count visits to a loop](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/stride) | 1 | stride |
-| [Separate a call from its result](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/functions) | 1 | recursive |
-| [Locate an array element in memory](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/indexing) | 1 | indexing |
-| [Unwind a call stack](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/recursive) | 1 | recursive |
-| [Halve a sorted search space](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/search) | 1 | stride |
-| [Test a local choice](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/greedy) | 1 | greedy |
-| [Read a signed bit pattern](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/signed) | 1 | signed |
-| [Overlap work across stages](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/pipeline) | 1 | pipeline |
-| [Map an address to a cache line](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/cache) | 1 | cache |
-| [Share a processor fairly](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/schedule) | 1 | fifo |
-| [Turn odds into a score](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/logit) | 1 | logit |
-| [Pass a sensitivity backward](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/backprop) | 1 | backprop |
-| [Balance missed cases and false alarms](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/fscore) | 1 | fscore |
-| [Recover factors from roots](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/factor) | 1 | fractions |
-| [Keep an equation balanced](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/balance) | 1 | elimination |
-| [Measure a local rate](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/chain) | 1 | chain, tangent |
-| [Accumulate area in strips](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/rectangles) | 1 | rectangles, primitive |
-| [Count independent successes](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/binomial) | 1 | binomial |
-| [Choose a downhill step](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/gradient) | 1 | gradient |
-| [Rotate and divide complex numbers](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/conjugate) | 1 | conjugate, phase |
-| [Read a two-state measurement](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/expectation) | 1 | expectation |
-| [Locate bright optical fringes](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/interference) | 1 | interference |
+| [Change the variable](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/substitution) | 1 | substitution, nested, logparts, odd-sine |
+| [Move a derivative](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/parts) | 1 | parts, logparts, repeated, cyclic, improper |
+| [Reduce a polynomial in stages](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/repeated) | 1 | repeated, parts |
+| [When an integral returns](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/cyclic) | 1 | cyclic |
+| [Split a rational expression](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/fractions) | 1 | fractions, division, reciprocal, cascade, zero, summit-dose |
+| [Divide before decomposing](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/division) | 1 | division, fractions |
+| [Choose a trigonometric identity](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/identity) | 1 | half-angle, odd-sine |
+| [Combine substitution and parts](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/combined) | 1 | logparts, improper |
+| [Test an infinite tail](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/tail) | 1 | tail, improper, summit-dose |
+| [Separate equilibrium and transient](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/forcing) | 1 | forcing, modes, summit-ramp, discharge |
+| [Separate variables safely](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/separation) | 1 | blowup, reciprocal |
+| [Find the natural modes](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/modes) | 1 | oscillator, double-root |
+| [Read a causal transform](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/laplace) | 1 | laplace, cascade |
+| [See the directions that survive](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/eigen) | 1 | eigendirection, basis, summit-mix |
+| [Find the closest point on a line](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/projection) | 1 | projection |
+| [Account for every branch](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/node) | 1 | node, ohm, loading, summit-charge |
+| [Follow a circuit transient](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/storage) | 1 | discharge, inductive, summit-charge |
+| [Why different waves separate](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/harmonics) | 1 | harmonics, summit-filter |
+| [Read a filter as a rotation](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/phase) | 1 | phase, summit-filter |
+| [Choose a Gaussian surface](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/flux) | 1 | flux, sphere, summit-field |
+| [Separate impact from motion](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/momentum) | 1 | collision, impact, summit-cart, trajectory |
+| [Keep the cheapest valid path](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/routing) | 1 | routing, summit-network |
+| [Choose a sufficient state](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/knapsack) | 1 | knapsack, greedy, summit-network |
+| [Match a function near a point](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/taylor) | 1 | taylor |
+| [Choose a branch for a radical](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/radical) | 1 | trig-sub |
+| [Eliminate without losing solutions](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/elimination) | 1 | elimination |
+| [Measure oriented area](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/area) | 1 | area |
+| [Find the greatest stretch](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/singular) | 1 | singular |
+| [Slide one signal past another](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/overlap) | 1 | overlap, shift |
+| [Recognize indistinguishable samples](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/alias) | 1 | alias |
+| [Connect wave speed and wavelength](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/propagation) | 1 | propagation |
+| [Turn circulation into surface flux](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/stokes) | 1 | stokes |
+| [Measure rotational leverage](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/torque) | 1 | torque |
+| [Count the disorder](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/inversions) | 1 | inversions |
+| [Prove a running total](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/prefix) | 1 | prefix |
+| [Track the oldest waiting item](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/fifo) | 1 | fifo |
+| [Count levels in a perfect tree](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/tree) | 1 | tree |
+| [Follow a circular probe sequence](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/probing) | 1 | probing |
+| [Pay for future stack removals](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/amortized) | 1 | amortized |
+| [Store values and split integers](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/remainder) | 1 | remainder |
+| [Count visits to a loop](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/stride) | 1 | stride |
+| [Separate a call from its result](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/functions) | 1 | scope, recursive |
+| [Locate an array element in memory](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/indexing) | 1 | indexing |
+| [Unwind a call stack](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/recursive) | 1 | recursive |
+| [Halve a sorted search space](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/search) | 1 | binary-locate, stride |
+| [Test a local choice](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/greedy) | 1 | greedy |
+| [Read a signed bit pattern](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/signed) | 1 | signed |
+| [Overlap work across stages](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/pipeline) | 1 | pipeline |
+| [Map an address to a cache line](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/cache) | 1 | cache |
+| [Share a processor fairly](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/schedule) | 1 | round-robin, fifo |
+| [Turn odds into a score](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/logit) | 1 | logit |
+| [Pass a sensitivity backward](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/backprop) | 1 | backprop |
+| [Balance missed cases and false alarms](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/fscore) | 1 | fscore |
+| [Recover factors from roots](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/factor) | 1 | fractions |
+| [Keep an equation balanced](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/balance) | 1 | elimination |
+| [Measure a local rate](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/chain) | 1 | chain, tangent |
+| [Accumulate area in strips](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/rectangles) | 1 | rectangles, primitive |
+| [Count independent successes](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/binomial) | 1 | binomial |
+| [Choose a downhill step](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/gradient) | 1 | gradient |
+| [Rotate and divide complex numbers](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/conjugate) | 1 | conjugate, phase |
+| [Read a two-state measurement](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/expectation) | 1 | expectation |
+| [Locate bright optical fringes](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/interference) | 1 | interference |
+| [Functions, slopes and intercepts](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/affine) | 1 | interpolation |
+| [Vectors as weighted sums](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/dot) | 1 | dot |
+| [Matrix transformations and predictions](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/matvec) | 1 | matvec |
+| [Estimate spread from a sample](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/variance) | 1 | variance |
+| [Fit a line to noisy measurements](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/fit) | 1 | fit |
+| [Differentiate a prediction error](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/loss) | 1 | loss |
+| [Decide with Boolean expressions](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/gates) | 1 | gates |
+| [Rewire a linked list](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/list) | 1 | splice-list |
+| [Restore a heap after insertion](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/heap) | 1 | sift |
+| [Choose a graph representation](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/edges) | 1 | edges |
+| [Explore a graph in waves](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/breadth) | 1 | breadth |
+| [Design a voltage divider](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/divider) | 1 | divider |
+| [Invert exponential growth](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/logs) | 1 | nested |
+| [Measure change along a direction](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/directional) | 1 | directional |
+| [Approximate a zero with a tangent](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/newton) | 1 | newton |
+| [Model a restoring force](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/oscillator) | 1 | oscillator |
+| [Test a conducting diode model](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/diode) | 1 | diode |
+| [Close a feedback loop](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/feedback) | 1 | closed-loop |
+| [Bound heat engine output](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/carnot) | 1 | carnot |
 
-All lessons have a separate whole-number check. Interactive labs are listed by unit below. Selected fixed exercise types also link to lessons through the mapping in src/ui/concepts.js. Fixed-only units have no guaranteed instructional coverage.
+All lessons have a separate integer check. Interactive labs are listed by unit below. Selected fixed exercise types also link to lessons through the mapping in src/ui/concepts.js. Fixed-only units have no guaranteed instructional coverage.
 
-## Phase 11 question-only verification
+## Phase 12 question-only verification
 
-**reference grid** (59) — removable, splice, primitive, nested, dot, directional, triangle, divergence, work, circulation, blowup, oscillator, laplace, variance, z-score, posterior, union, bipartite, recurrence, newton, interpolation, quadrature, residue, polar, loading, discharge, inductive, impedance, resonance, diode, saturation, inverter, adder, counter, closed-loop, routh, gain, wye, per-unit, sidebands, capacity, lagrange, stored, induction, carnot, entropy, wavefunction, zero, bernoulli, logparts, odd-sine, improper, reciprocal, double-root, modes, cascade, phase, sphere, impact.
-**printed prompt + reference grid** (68) — chain, tangent, rectangles, substitution, parts, repeated, cyclic, fractions, division, half-angle, trig-sub, tail, taylor, elimination, area, eigendirection, projection, singular, forcing, ordered, draws, waiting, binomial, conjugate, gradient, ohm, node, overlap, harmonics, alias, flux, propagation, trajectory, collision, torque, interference, lens, expectation, remainder, stride, indexing, recursive, fifo, tree, probing, inversions, knapsack, routing, signed, pipeline, cache, logit, backprop, fscore, shift, prefix, basis, stokes, greedy, amortized, summit-dose, summit-ramp, summit-mix, summit-filter, summit-charge, summit-field, summit-cart, summit-network.
+**printed prompt + reference grid** (139) — removable, splice, chain, tangent, primitive, rectangles, substitution, parts, repeated, cyclic, fractions, division, half-angle, trig-sub, tail, nested, taylor, dot, directional, triangle, divergence, work, circulation, elimination, area, eigendirection, projection, singular, blowup, forcing, oscillator, laplace, ordered, draws, waiting, binomial, variance, z-score, posterior, union, bipartite, recurrence, newton, interpolation, quadrature, conjugate, residue, gradient, polar, ohm, node, loading, discharge, inductive, impedance, resonance, diode, saturation, inverter, overlap, harmonics, alias, adder, counter, closed-loop, routh, gain, wye, per-unit, sidebands, capacity, flux, propagation, trajectory, collision, torque, lagrange, stored, induction, carnot, entropy, interference, lens, wavefunction, expectation, zero, remainder, stride, indexing, recursive, fifo, tree, probing, inversions, knapsack, routing, signed, pipeline, cache, logit, backprop, fscore, bernoulli, logparts, odd-sine, improper, reciprocal, double-root, modes, cascade, phase, shift, sphere, impact, prefix, basis, stokes, greedy, amortized, scope, round-robin, splice-list, sift, edges, breadth, binary-locate, gates, fit, loss, matvec, divider, summit-dose, summit-ramp, summit-mix, summit-filter, summit-charge, summit-field, summit-cart, summit-network.
 
-## Phase 11 audit by discipline and unit
+## Phase 12 audit by discipline and unit
 
-16 disciplines share 125 courses and 527 units. 61 units link to lessons with guided examples, 49 to a lesson lab, 119 to at least one fixed or generated exercise and 100 to independent generated practice. 408 have no bank exercises. 83 generated structures have concept links. A unit may link to more than one technique.
+16 disciplines share 125 courses and 527 units. 74 units link to lessons with guided examples, 51 to a lesson lab, 125 to at least one fixed or generated exercise and 109 to independent generated practice. 402 have no bank exercises. 103 generated structures have concept links. A unit may link to more than one technique.
 
 Each course counts once per discipline even when several specializations share it. Totals overlap across disciplines. Blank coverage is represented by zero or a dash. Human pedagogical review is pending throughout.
 
 | Discipline | Courses | Mapped units | Learn + example | Lab | Practice | Independent |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mathematics | 21 | 111 | 32 | 28 | 60 | 54 |
-| Physics | 21 | 113 | 32 | 25 | 57 | 52 |
-| Computer Science | 29 | 144 | 43 | 35 | 67 | 62 |
-| Electrical Engineering | 38 | 193 | 47 | 37 | 82 | 75 |
-| Mechanical Engineering | 23 | 121 | 28 | 24 | 56 | 48 |
-| Civil Engineering | 24 | 118 | 27 | 23 | 50 | 43 |
-| Chemical Engineering | 19 | 96 | 27 | 23 | 46 | 42 |
-| Aerospace Engineering | 19 | 97 | 28 | 24 | 52 | 46 |
-| Biomedical Engineering | 18 | 97 | 37 | 32 | 56 | 52 |
-| Computer Engineering | 18 | 98 | 31 | 25 | 54 | 49 |
-| Industrial Engineering | 18 | 93 | 28 | 24 | 50 | 46 |
-| Materials Engineering | 15 | 79 | 27 | 23 | 45 | 42 |
-| Environmental Engineering | 17 | 90 | 27 | 23 | 48 | 44 |
-| Nuclear Engineering | 15 | 80 | 27 | 23 | 49 | 44 |
-| Petroleum & Mining Engineering | 15 | 80 | 27 | 23 | 47 | 43 |
-| Agricultural Engineering | 15 | 81 | 27 | 23 | 48 | 43 |
+| Mathematics | 21 | 111 | 39 | 30 | 62 | 57 |
+| Physics | 21 | 113 | 37 | 25 | 58 | 53 |
+| Computer Science | 29 | 144 | 53 | 37 | 73 | 70 |
+| Electrical Engineering | 38 | 193 | 53 | 37 | 84 | 78 |
+| Mechanical Engineering | 23 | 121 | 33 | 24 | 57 | 49 |
+| Civil Engineering | 24 | 118 | 31 | 23 | 51 | 44 |
+| Chemical Engineering | 19 | 96 | 31 | 23 | 47 | 43 |
+| Aerospace Engineering | 19 | 97 | 32 | 24 | 53 | 47 |
+| Biomedical Engineering | 18 | 97 | 41 | 32 | 57 | 53 |
+| Computer Engineering | 18 | 98 | 37 | 25 | 56 | 52 |
+| Industrial Engineering | 18 | 93 | 34 | 25 | 52 | 48 |
+| Materials Engineering | 15 | 79 | 31 | 23 | 46 | 43 |
+| Environmental Engineering | 17 | 90 | 32 | 23 | 49 | 45 |
+| Nuclear Engineering | 15 | 80 | 32 | 23 | 50 | 45 |
+| Petroleum & Mining Engineering | 15 | 80 | 31 | 23 | 48 | 44 |
+| Agricultural Engineering | 15 | 81 | 31 | 23 | 49 | 44 |
+- Comprehensive · 4
+- Partial · 121
+- Mapped · 402
 
-The unit ledger shows linked lessons and worked examples, numbers of fixed exercises and generated challenge structures, and available visual resources. A lab is a parameterized diagram or execution trace. Model indicates a bank visualization. Example references are in the lesson ledger. Math lists the count of question-only solvers over generated structures, all of which also have reference checks. Fixed exercises have separate regression and symbolic checks. A lesson-only unit may link to practice in another unit. A comprehension check never counts as a bank exercise.
+Mapped means curriculum only. Partial includes isolated exercises, related lessons and incomplete sequences. Comprehensive describes **content for the named objectives only**. It requires direct lessons with prerequisites, theory and conditions, an equation or definition, a worked example, a lab and a checked probe. Every generated structure in that unit must link to direct instruction and pass printed-question verification. At least one guided bank route and a project that exercises the objective must exist. Human approval is a separate gate. No unit has received it.
 
-| Course | Mapped unit | Lessons + examples | Fixed | Independent | Visuals | Math | Pedagogy |
-| --- | --- | --- | ---: | ---: | --- | --- | --- |
-| Calculus I | Limits | — | 0 | 1 | — | 0/1 | Pending |
-| Calculus I | Continuity | — | 0 | 1 | — | 0/1 | Pending |
-| Calculus I | Derivatives | chain | 4 | 1 | 1 lab(s) | 1/1 | Pending |
-| Calculus I | Applications of derivatives | chain | 4 | 1 | 1 lab(s) | 1/1 | Pending |
-| Calculus I | Integration fundamentals | rectangles | 0 | 2 | 1 lab(s), Model | 1/2 | Pending |
-| Calculus II | Substitution | substitution | 6 | 2 | 1 lab(s) | 1/2 | Pending |
-| Calculus II | Integration by parts | substitution, parts, repeated, cyclic, combined | 13 | 4 | 2 lab(s), Model | 3/4 | Pending |
-| Calculus II | Partial fractions | fractions, division, factor | 7 | 2 | 3 lab(s) | 2/2 | Pending |
-| Calculus II | Trigonometric integrals | substitution, identity, radical | 1 | 3 | 2 lab(s) | 2/3 | Pending |
-| Calculus II | Improper integrals | parts, fractions, combined, tail | 0 | 3 | 3 lab(s) | 2/3 | Pending |
-| Calculus II | Sequences and series | — | 0 | 0 | — | — | — |
-| Calculus II | Power series | taylor | 1 | 1 | 1 lab(s), Model | 1/1 | Pending |
-| Calculus II | Polar and parametric curves | — | 0 | 0 | — | — | — |
-| Calculus III | Vectors | — | 0 | 1 | — | 0/1 | Pending |
-| Calculus III | Partial derivatives | — | 4 | 1 | — | 0/1 | Pending |
-| Calculus III | Multiple integrals | — | 0 | 2 | Model | 0/2 | Pending |
-| Calculus III | Vector fields | — | 0 | 1 | Model | 0/1 | Pending |
-| Calculus III | Line integrals | — | 0 | 1 | — | 0/1 | Pending |
-| Calculus III | Surface integrals | — | 0 | 0 | — | — | — |
-| Calculus III | Integral theorems | — | 0 | 1 | — | 0/1 | Pending |
-| Linear Algebra | Linear systems | elimination, balance | 0 | 1 | — | 1/1 | Pending |
-| Linear Algebra | Matrices | area | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Linear Algebra | Vector spaces | — | 0 | 0 | — | — | — |
-| Linear Algebra | Eigenvalues | eigen | 6 | 3 | 1 lab(s), Model | 3/3 | Pending |
-| Linear Algebra | Orthogonality | projection | 0 | 1 | 1 lab(s), Model | 1/1 | Pending |
-| Linear Algebra | SVD | singular | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Differential Equations | Separable equations | fractions, separation | 6 | 2 | 2 lab(s), Model | 0/2 | Pending |
-| Differential Equations | Linear first-order equations | forcing | 6 | 3 | 1 lab(s), Model | 2/3 | Pending |
-| Differential Equations | Exact equations | — | 0 | 0 | — | — | — |
-| Differential Equations | Second-order equations | modes | 1 | 2 | 1 lab(s) | 0/2 | Pending |
-| Differential Equations | Laplace transforms | laplace | 0 | 1 | 1 lab(s), Model | 0/1 | Pending |
-| Differential Equations | Systems | — | 0 | 0 | — | — | — |
-| Differential Equations | Series solutions | — | 0 | 0 | — | — | — |
-| Probability | Counting | — | 0 | 1 | — | 1/1 | Pending |
-| Probability | Conditional probability | — | 6 | 1 | — | 1/1 | Pending |
-| Probability | Random variables | — | 0 | 0 | — | — | — |
-| Probability | Expectation | — | 4 | 1 | — | 1/1 | Pending |
-| Probability | Distributions | binomial | 0 | 1 | 1 lab(s), Model | 1/1 | Pending |
-| Probability | Joint distributions | — | 0 | 0 | — | — | — |
-| Statistics | Sampling | — | 0 | 0 | — | — | — |
-| Statistics | Estimation | — | 1 | 1 | — | 0/1 | Pending |
-| Statistics | Hypothesis testing | — | 0 | 1 | — | 0/1 | Pending |
-| Statistics | Regression | — | 0 | 0 | — | — | — |
-| Statistics | Bayesian inference | — | 0 | 1 | — | 0/1 | Pending |
-| Discrete Mathematics | Logic | — | 0 | 0 | — | — | — |
-| Discrete Mathematics | Sets | — | 0 | 1 | — | 0/1 | Pending |
-| Discrete Mathematics | Proofs | — | 0 | 0 | — | — | — |
-| Discrete Mathematics | Combinatorics | — | 0 | 0 | — | — | — |
-| Discrete Mathematics | Graphs | — | 0 | 1 | — | 0/1 | Pending |
-| Discrete Mathematics | Recurrences | — | 0 | 1 | — | 0/1 | Pending |
-| Numerical Methods | Root finding | — | 0 | 1 | — | 0/1 | Pending |
-| Numerical Methods | Interpolation | — | 0 | 1 | — | 0/1 | Pending |
-| Numerical Methods | Numerical integration | — | 0 | 1 | — | 0/1 | Pending |
-| Numerical Methods | Linear systems | — | 0 | 0 | — | — | — |
-| Numerical Methods | ODE solvers | — | 1 | 0 | Model | Fixed | Pending |
-| Numerical Methods | Error analysis | — | 0 | 0 | — | — | — |
-| Real Analysis | Sequences | — | 1 | 0 | — | Fixed | Pending |
-| Real Analysis | Continuity | — | 0 | 0 | — | — | — |
-| Real Analysis | Differentiation | — | 0 | 0 | — | — | — |
-| Real Analysis | Integration | — | 0 | 0 | — | — | — |
-| Real Analysis | Uniform convergence | — | 0 | 0 | — | — | — |
-| Abstract Algebra | Groups | — | 0 | 0 | — | — | — |
-| Abstract Algebra | Rings | — | 0 | 0 | — | — | — |
-| Abstract Algebra | Fields | — | 0 | 0 | — | — | — |
-| Abstract Algebra | Homomorphisms | — | 0 | 0 | — | — | — |
-| Complex Analysis | Complex arithmetic | conjugate | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Complex Analysis | Analytic functions | — | 0 | 0 | — | — | — |
-| Complex Analysis | Contour integration | — | 0 | 0 | — | — | — |
-| Complex Analysis | Residues | — | 0 | 1 | — | 0/1 | Pending |
-| Topology | Metric spaces | — | 0 | 0 | — | — | — |
-| Topology | Open sets | — | 0 | 0 | — | — | — |
-| Topology | Compactness | — | 0 | 0 | — | — | — |
-| Topology | Connectedness | — | 0 | 0 | — | — | — |
-| Number Theory | Divisibility | — | 0 | 0 | — | — | — |
-| Number Theory | Congruences | — | 0 | 0 | — | — | — |
-| Number Theory | Primes | — | 0 | 0 | — | — | — |
-| Number Theory | Diophantine equations | — | 0 | 0 | — | — | — |
-| Optimization | Convexity | — | 0 | 0 | — | — | — |
-| Optimization | Linear programming | — | 0 | 0 | — | — | — |
-| Optimization | Gradient methods | gradient | 1 | 1 | 1 lab(s), Model | 1/1 | Pending |
-| Optimization | Constrained optimization | — | 0 | 0 | — | — | — |
-| PDEs | Classification | — | 0 | 0 | — | — | — |
-| PDEs | Heat equation | — | 1 | 0 | Model | Fixed | Pending |
-| PDEs | Wave equation | — | 0 | 0 | — | — | — |
-| PDEs | Laplace equation | — | 0 | 0 | — | — | — |
-| PDEs | Boundary conditions | — | 0 | 0 | — | — | — |
-| Programming I | Variables | remainder | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Programming I | Control flow | stride, search | 0 | 1 | 2 lab(s) | 1/1 | Pending |
-| Programming I | Functions | functions | 0 | 0 | 1 lab(s) | Example | Pending |
-| Programming I | Arrays | indexing | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Programming I | Recursion | functions, recursive | 1 | 1 | 2 lab(s) | 1/1 | Pending |
-| Programming II | Classes | — | 0 | 0 | — | — | — |
-| Programming II | Interfaces | — | 0 | 0 | — | — | — |
-| Programming II | Exceptions | — | 0 | 0 | — | — | — |
-| Programming II | Testing | — | 0 | 0 | — | — | — |
-| Data Structures | Lists | — | 0 | 0 | — | — | — |
-| Data Structures | Stacks and queues | fifo, amortized, schedule | 4 | 2 | 2 lab(s) | 2/2 | Pending |
-| Data Structures | Trees | tree | 0 | 1 | — | 1/1 | Pending |
-| Data Structures | Hash tables | probing | 0 | 1 | — | 1/1 | Pending |
-| Data Structures | Heaps | — | 0 | 0 | — | — | — |
-| Data Structures | Graphs | — | 0 | 0 | — | — | — |
-| Algorithms | Searching | search | 6 | 0 | 1 lab(s), Model | Fixed | Pending |
-| Algorithms | Sorting | inversions | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Algorithms | Complexity | prefix, amortized | 1 | 1 | 1 lab(s), Model | 1/1 | Pending |
-| Algorithms | Dynamic programming | knapsack | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Algorithms | Greedy algorithms | knapsack, greedy | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Algorithms | Graph algorithms | routing, knapsack | 0 | 2 | 1 lab(s) | 2/2 | Pending |
-| Computer Architecture | Binary arithmetic | signed | 4 | 1 | — | 1/1 | Pending |
-| Computer Architecture | Instruction sets | — | 0 | 0 | — | — | — |
-| Computer Architecture | Pipelines | pipeline | 0 | 1 | — | 1/1 | Pending |
-| Computer Architecture | Caches | cache | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Computer Architecture | Memory | — | 0 | 0 | — | — | — |
-| Operating Systems | Processes | — | 0 | 0 | — | — | — |
-| Operating Systems | Scheduling | schedule | 0 | 0 | 1 lab(s) | Example | Pending |
-| Operating Systems | Concurrency | — | 0 | 0 | — | — | — |
-| Operating Systems | Virtual memory | — | 0 | 0 | — | — | — |
-| Operating Systems | File systems | — | 0 | 0 | — | — | — |
-| Computer Networks | Layering | — | 0 | 0 | — | — | — |
-| Computer Networks | Routing | — | 0 | 0 | — | — | — |
-| Computer Networks | Transport | — | 0 | 0 | — | — | — |
-| Computer Networks | Congestion | — | 0 | 0 | — | — | — |
-| Databases | Relational algebra | — | 0 | 0 | — | — | — |
-| Databases | SQL | — | 0 | 0 | — | — | — |
-| Databases | Normalization | — | 0 | 0 | — | — | — |
-| Databases | Transactions | — | 0 | 0 | — | — | — |
-| Theory of Computation | Automata | — | 0 | 0 | — | — | — |
-| Theory of Computation | Regular languages | — | 0 | 0 | — | — | — |
-| Theory of Computation | Context-free languages | — | 0 | 0 | — | — | — |
-| Theory of Computation | Computability | — | 0 | 0 | — | — | — |
-| Software Engineering | Requirements | — | 0 | 0 | — | — | — |
-| Software Engineering | Design patterns | — | 0 | 0 | — | — | — |
-| Software Engineering | Testing | — | 0 | 0 | — | — | — |
-| Software Engineering | Version control | — | 0 | 0 | — | — | — |
-| Machine Learning | Linear models | — | 1 | 0 | Model | Fixed | Pending |
-| Machine Learning | Classification | logit | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Machine Learning | Neural networks | backprop | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Machine Learning | Evaluation | fscore | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Artificial Intelligence | Search | — | 0 | 0 | — | — | — |
-| Artificial Intelligence | Planning | — | 0 | 0 | — | — | — |
-| Artificial Intelligence | Inference | — | 0 | 0 | — | — | — |
-| Artificial Intelligence | Reinforcement learning | — | 0 | 0 | — | — | — |
-| Cybersecurity | Cryptography | — | 0 | 0 | — | — | — |
-| Cybersecurity | Authentication | — | 0 | 0 | — | — | — |
-| Cybersecurity | Threat modeling | — | 0 | 0 | — | — | — |
-| Cybersecurity | Secure systems | — | 0 | 0 | — | — | — |
-| Computer Graphics | Transforms | — | 0 | 0 | — | — | — |
-| Computer Graphics | Projection | — | 0 | 0 | — | — | — |
-| Computer Graphics | Rasterization | — | 0 | 0 | — | — | — |
-| Computer Graphics | Lighting | — | 0 | 0 | — | — | — |
-| Physics I: Mechanics | Kinematics | momentum | 0 | 1 | Model | 1/1 | Pending |
-| Physics I: Mechanics | Newton laws | — | 0 | 0 | — | — | — |
-| Physics I: Mechanics | Work and energy | — | 6 | 0 | Model | Fixed | Pending |
-| Physics I: Mechanics | Momentum | momentum | 0 | 3 | Model | 2/3 | Pending |
-| Physics I: Mechanics | Rotation | torque | 0 | 1 | — | 1/1 | Pending |
-| Physics I: Mechanics | Oscillations | — | 0 | 0 | — | — | — |
-| Physics II: Electricity and Magnetism | Electric fields | — | 0 | 0 | — | — | — |
-| Physics II: Electricity and Magnetism | Gauss law | — | 1 | 0 | — | Fixed | Pending |
-| Physics II: Electricity and Magnetism | Potential | — | 0 | 0 | — | — | — |
-| Physics II: Electricity and Magnetism | Capacitance | — | 0 | 1 | — | 0/1 | Pending |
-| Physics II: Electricity and Magnetism | Magnetic fields | — | 0 | 0 | — | — | — |
-| Physics II: Electricity and Magnetism | Induction | — | 0 | 1 | — | 0/1 | Pending |
-| Physics III: Waves and Optics | Wave equation | — | 0 | 0 | — | — | — |
-| Physics III: Waves and Optics | Interference | interference | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Physics III: Waves and Optics | Diffraction | — | 0 | 0 | — | — | — |
-| Physics III: Waves and Optics | Geometric optics | — | 0 | 1 | — | 1/1 | Pending |
-| Physics III: Waves and Optics | Polarization | — | 0 | 0 | — | — | — |
-| Modern Physics | Relativity | — | 0 | 0 | — | — | — |
-| Modern Physics | Photons | — | 0 | 0 | — | — | — |
-| Modern Physics | Matter waves | — | 0 | 0 | — | — | — |
-| Modern Physics | Atomic structure | — | 0 | 0 | — | — | — |
-| Classical Mechanics | Lagrangian mechanics | — | 0 | 1 | — | 0/1 | Pending |
-| Classical Mechanics | Hamiltonian mechanics | — | 0 | 0 | — | — | — |
-| Classical Mechanics | Central forces | — | 0 | 0 | — | — | — |
-| Classical Mechanics | Normal modes | — | 0 | 0 | — | — | — |
-| Quantum Mechanics | Wavefunctions | — | 1 | 1 | Model | 0/1 | Pending |
-| Quantum Mechanics | Operators | expectation | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Quantum Mechanics | Schrodinger equation | — | 0 | 0 | — | — | — |
-| Quantum Mechanics | Angular momentum | — | 0 | 0 | — | — | — |
-| Quantum Mechanics | Perturbation theory | — | 0 | 0 | — | — | — |
-| Thermodynamics | State variables | — | 0 | 0 | — | — | — |
-| Thermodynamics | First law | — | 1 | 0 | — | Fixed | Pending |
-| Thermodynamics | Second law | — | 0 | 0 | — | — | — |
-| Thermodynamics | Cycles | — | 0 | 1 | — | 0/1 | Pending |
-| Thermodynamics | Entropy | — | 0 | 1 | — | 0/1 | Pending |
-| Statistical Mechanics | Microstates | — | 0 | 0 | — | — | — |
-| Statistical Mechanics | Ensembles | — | 0 | 0 | — | — | — |
-| Statistical Mechanics | Partition functions | — | 0 | 0 | — | — | — |
-| Statistical Mechanics | Quantum statistics | — | 0 | 0 | — | — | — |
-| Solid State Physics | Crystal structure | — | 0 | 0 | — | — | — |
-| Solid State Physics | Band theory | — | 0 | 0 | — | — | — |
-| Solid State Physics | Phonons | — | 0 | 0 | — | — | — |
-| Solid State Physics | Semiconductors | — | 0 | 0 | — | — | — |
-| Electromagnetics | Coordinate systems | — | 0 | 0 | — | — | — |
-| Electromagnetics | Vector calculus | stokes | 0 | 1 | — | 1/1 | Pending |
-| Electromagnetics | Electrostatics | flux | 0 | 3 | Model | 2/3 | Pending |
-| Electromagnetics | Magnetostatics | — | 0 | 0 | — | — | — |
-| Electromagnetics | Maxwell equations | — | 0 | 0 | — | — | — |
-| Electromagnetics | Plane waves | propagation | 0 | 1 | — | 1/1 | Pending |
-| Electromagnetics | Transmission lines | — | 0 | 0 | — | — | — |
-| Circuits I | Ohm law | node | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Circuits I | Kirchhoff laws | — | 0 | 0 | — | — | — |
-| Circuits I | Nodal analysis | node | 4 | 1 | 1 lab(s) | 1/1 | Pending |
-| Circuits I | Thevenin and Norton | node | 0 | 1 | 1 lab(s) | 0/1 | Pending |
-| Circuits I | RC circuits | forcing, node, storage | 6 | 2 | 3 lab(s), Model | 1/2 | Pending |
-| Circuits I | RL circuits | storage | 0 | 1 | 1 lab(s) | 0/1 | Pending |
-| Circuits II | AC phasors | — | 0 | 0 | — | — | — |
-| Circuits II | Impedance | — | 0 | 1 | — | 0/1 | Pending |
-| Circuits II | RLC circuits | — | 0 | 1 | — | 0/1 | Pending |
-| Circuits II | AC power | — | 0 | 0 | — | — | — |
-| Circuits II | Two-port networks | — | 0 | 0 | — | — | — |
-| Signals and Systems | Signal properties | — | 0 | 0 | — | — | — |
-| Signals and Systems | Convolution | overlap | 1 | 2 | Model | 2/2 | Pending |
-| Signals and Systems | Fourier series | harmonics, phase | 0 | 2 | 2 lab(s), Model | 2/2 | Pending |
-| Signals and Systems | Fourier transform | — | 0 | 0 | — | — | — |
-| Signals and Systems | Laplace transform | fractions, laplace | 0 | 1 | 2 lab(s) | 0/1 | Pending |
-| Signals and Systems | Frequency response | phase, conjugate | 6 | 1 | 2 lab(s), Model | 0/1 | Pending |
-| Signals and Systems | Sampling | alias | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Electronics I | Diodes | — | 0 | 1 | — | 0/1 | Pending |
-| Electronics I | BJT bias | — | 6 | 0 | — | Fixed | Pending |
-| Electronics I | MOSFET bias | — | 0 | 1 | — | 0/1 | Pending |
-| Electronics I | Small-signal amplifiers | — | 0 | 0 | — | — | — |
-| Electronics II | Differential amplifiers | — | 0 | 0 | — | — | — |
-| Electronics II | Feedback | — | 0 | 0 | — | — | — |
-| Electronics II | Frequency response | — | 0 | 0 | — | — | — |
-| Electronics II | Operational amplifiers | — | 0 | 1 | — | 0/1 | Pending |
-| Digital Logic | Boolean algebra | — | 1 | 0 | — | Fixed | Pending |
-| Digital Logic | Karnaugh maps | — | 0 | 0 | — | — | — |
-| Digital Logic | Combinational logic | — | 0 | 1 | — | 0/1 | Pending |
-| Digital Logic | Flip-flops | — | 0 | 0 | — | — | — |
-| Digital Logic | Counters | — | 0 | 1 | — | 0/1 | Pending |
-| Digital Logic | Finite state machines | — | 0 | 0 | — | — | — |
-| Control Systems | Transfer functions | fractions | 0 | 2 | 1 lab(s), Model | 0/2 | Pending |
-| Control Systems | Stability | — | 1 | 1 | — | 0/1 | Pending |
-| Control Systems | Root locus | — | 0 | 0 | — | — | — |
-| Control Systems | Bode plots | — | 0 | 1 | Model | 0/1 | Pending |
-| Control Systems | State space | — | 0 | 0 | — | — | — |
-| Control Systems | PID | — | 0 | 0 | — | — | — |
-| Digital Signal Processing | Discrete-time signals | — | 0 | 0 | — | — | — |
-| Digital Signal Processing | Z transform | — | 0 | 0 | — | — | — |
-| Digital Signal Processing | DFT | — | 4 | 0 | — | Fixed | Pending |
-| Digital Signal Processing | FFT | — | 0 | 0 | — | — | — |
-| Digital Signal Processing | Digital filters | — | 0 | 0 | — | — | — |
-| Power Systems | Three-phase systems | — | 4 | 1 | — | 0/1 | Pending |
-| Power Systems | Per-unit analysis | — | 0 | 1 | — | 0/1 | Pending |
-| Power Systems | Power flow | — | 0 | 0 | — | — | — |
-| Power Systems | Fault analysis | — | 0 | 0 | — | — | — |
-| Power Electronics | Rectifiers | — | 0 | 0 | — | — | — |
-| Power Electronics | DC converters | — | 4 | 0 | — | Fixed | Pending |
-| Power Electronics | Inverters | — | 0 | 0 | — | — | — |
-| Power Electronics | Switching losses | — | 0 | 0 | — | — | — |
-| Electric Machines | Transformers | — | 0 | 0 | — | — | — |
-| Electric Machines | Induction machines | — | 0 | 0 | — | — | — |
-| Electric Machines | Synchronous machines | — | 0 | 0 | — | — | — |
-| Electric Machines | DC machines | — | 0 | 0 | — | — | — |
-| Communication Systems | Modulation | — | 0 | 1 | — | 0/1 | Pending |
-| Communication Systems | Noise | — | 0 | 0 | — | — | — |
-| Communication Systems | Demodulation | — | 0 | 0 | — | — | — |
-| Communication Systems | Digital communications | — | 0 | 1 | — | 0/1 | Pending |
-| RF and Microwave | Transmission lines | — | 0 | 0 | — | — | — |
-| RF and Microwave | Smith chart | — | 0 | 0 | — | — | — |
-| RF and Microwave | S parameters | — | 0 | 0 | — | — | — |
-| RF and Microwave | Matching | — | 0 | 0 | — | — | — |
-| Antennas | Radiation | — | 0 | 0 | — | — | — |
-| Antennas | Dipoles | — | 0 | 0 | — | — | — |
-| Antennas | Arrays | — | 0 | 0 | — | — | — |
-| Antennas | Gain | — | 0 | 0 | — | — | — |
-| Photonics | Waveguides | — | 0 | 0 | — | — | — |
-| Photonics | Interference | — | 0 | 0 | — | — | — |
-| Photonics | Modulators | — | 0 | 0 | — | — | — |
-| Photonics | Photodetectors | — | 0 | 0 | — | — | — |
-| Photonics | Integrated optics | — | 0 | 0 | — | — | — |
-| Semiconductor Devices | Carrier transport | — | 0 | 0 | — | — | — |
-| Semiconductor Devices | PN junctions | — | 0 | 0 | — | — | — |
-| Semiconductor Devices | MOS capacitors | — | 0 | 0 | — | — | — |
-| Semiconductor Devices | Transistors | — | 0 | 0 | — | — | — |
-| Embedded Systems | Microcontrollers | — | 0 | 0 | — | — | — |
-| Embedded Systems | Timers | — | 0 | 0 | — | — | — |
-| Embedded Systems | Interrupts | — | 0 | 0 | — | — | — |
-| Embedded Systems | Serial buses | — | 0 | 0 | — | — | — |
-| Embedded Systems | Real-time systems | — | 0 | 0 | — | — | — |
-| VLSI | CMOS logic | — | 0 | 0 | — | — | — |
-| VLSI | Timing | — | 0 | 0 | — | — | — |
-| VLSI | Layout | — | 0 | 0 | — | — | — |
-| VLSI | Power | — | 0 | 0 | — | — | — |
-| Engineering Statics | Force vectors | — | 0 | 0 | — | — | — |
-| Engineering Statics | Equilibrium | — | 1 | 0 | — | Fixed | Pending |
-| Engineering Statics | Trusses | — | 0 | 0 | — | — | — |
-| Engineering Statics | Centroids | — | 0 | 0 | — | — | — |
-| Engineering Statics | Friction | — | 0 | 0 | — | — | — |
-| Engineering Dynamics | Particle kinetics | — | 0 | 0 | — | — | — |
-| Engineering Dynamics | Rigid body motion | — | 0 | 0 | — | — | — |
-| Engineering Dynamics | Impulse | — | 0 | 0 | — | — | — |
-| Engineering Dynamics | Vibration | — | 0 | 0 | — | — | — |
-| Mechanics of Materials | Stress and strain | — | 0 | 0 | — | — | — |
-| Mechanics of Materials | Axial loading | — | 4 | 0 | — | Fixed | Pending |
-| Mechanics of Materials | Torsion | — | 0 | 0 | — | — | — |
-| Mechanics of Materials | Bending | — | 0 | 0 | — | — | — |
-| Mechanics of Materials | Buckling | — | 0 | 0 | — | — | — |
-| Fluid Mechanics | Fluid statics | — | 0 | 0 | — | — | — |
-| Fluid Mechanics | Continuity | — | 1 | 0 | — | Fixed | Pending |
-| Fluid Mechanics | Bernoulli equation | — | 0 | 1 | — | 0/1 | Pending |
-| Fluid Mechanics | Pipe flow | — | 0 | 0 | — | — | — |
-| Fluid Mechanics | Dimensional analysis | — | 0 | 0 | — | — | — |
-| Heat Transfer | Conduction | — | 4 | 0 | — | Fixed | Pending |
-| Heat Transfer | Convection | — | 0 | 0 | — | — | — |
-| Heat Transfer | Radiation | — | 0 | 0 | — | — | — |
-| Heat Transfer | Heat exchangers | — | 0 | 0 | — | — | — |
-| Machine Design | Failure theories | — | 0 | 0 | — | — | — |
-| Machine Design | Fatigue | — | 0 | 0 | — | — | — |
-| Machine Design | Gears | — | 0 | 0 | — | — | — |
-| Machine Design | Bearings | — | 0 | 0 | — | — | — |
-| Mechanical Vibrations | Free vibration | — | 0 | 0 | — | — | — |
-| Mechanical Vibrations | Forced vibration | — | 0 | 0 | — | — | — |
-| Mechanical Vibrations | Damping | — | 0 | 0 | — | — | — |
-| Mechanical Vibrations | Modal analysis | — | 0 | 0 | — | — | — |
-| Manufacturing | Machining | — | 0 | 0 | — | — | — |
-| Manufacturing | Casting | — | 0 | 0 | — | — | — |
-| Manufacturing | Forming | — | 0 | 0 | — | — | — |
-| Manufacturing | Additive manufacturing | — | 0 | 0 | — | — | — |
-| Materials Science | Crystal structure | — | 0 | 0 | — | — | — |
-| Materials Science | Phase diagrams | — | 0 | 0 | — | — | — |
-| Materials Science | Mechanical properties | — | 0 | 0 | — | — | — |
-| Materials Science | Diffusion | — | 0 | 0 | — | — | — |
-| Engineering Economics | Interest factors | — | 0 | 0 | — | — | — |
-| Engineering Economics | Present worth | — | 4 | 0 | — | Fixed | Pending |
-| Engineering Economics | Annual worth | — | 0 | 0 | — | — | — |
-| Engineering Economics | Rate of return | — | 0 | 0 | — | — | — |
-| Structural Analysis | Beams | — | 0 | 0 | — | — | — |
-| Structural Analysis | Frames | — | 0 | 0 | — | — | — |
-| Structural Analysis | Deflection | — | 0 | 0 | — | — | — |
-| Structural Analysis | Indeterminate structures | — | 0 | 0 | — | — | — |
-| Concrete Design | Flexure | — | 0 | 0 | — | — | — |
-| Concrete Design | Shear | — | 0 | 0 | — | — | — |
-| Concrete Design | Columns | — | 0 | 0 | — | — | — |
-| Concrete Design | Serviceability | — | 0 | 0 | — | — | — |
-| Steel Design | Tension | — | 0 | 0 | — | — | — |
-| Steel Design | Compression | — | 0 | 0 | — | — | — |
-| Steel Design | Bending | — | 0 | 0 | — | — | — |
-| Steel Design | Connections | — | 0 | 0 | — | — | — |
-| Geotechnical Engineering | Soil classification | — | 0 | 0 | — | — | — |
-| Geotechnical Engineering | Effective stress | — | 0 | 0 | — | — | — |
-| Geotechnical Engineering | Consolidation | — | 0 | 0 | — | — | — |
-| Geotechnical Engineering | Bearing capacity | — | 0 | 0 | — | — | — |
-| Transportation Engineering | Traffic flow | — | 0 | 0 | — | — | — |
-| Transportation Engineering | Road design | — | 0 | 0 | — | — | — |
-| Transportation Engineering | Pavement | — | 0 | 0 | — | — | — |
-| Transportation Engineering | Capacity | — | 0 | 0 | — | — | — |
-| Hydrology | Rainfall | — | 0 | 0 | — | — | — |
-| Hydrology | Runoff | — | 0 | 0 | — | — | — |
-| Hydrology | Hydrographs | — | 0 | 0 | — | — | — |
-| Hydrology | Flood frequency | — | 0 | 0 | — | — | — |
-| Environmental Engineering | Mass balance | — | 0 | 0 | — | — | — |
-| Environmental Engineering | Water quality | — | 0 | 0 | — | — | — |
-| Environmental Engineering | Treatment | — | 0 | 0 | — | — | — |
-| Environmental Engineering | Air pollution | — | 0 | 0 | — | — | — |
-| Water Resources | Open channel flow | — | 0 | 0 | — | — | — |
-| Water Resources | Pumps | — | 0 | 0 | — | — | — |
-| Water Resources | Pipe networks | — | 0 | 0 | — | — | — |
-| Chemistry I | Stoichiometry | — | 1 | 0 | — | Fixed | Pending |
-| Chemistry I | Bonding | — | 0 | 0 | — | — | — |
-| Chemistry I | Gases | — | 0 | 0 | — | — | — |
-| Chemistry I | Solutions | — | 0 | 0 | — | — | — |
-| Chemistry II | Equilibrium | — | 0 | 0 | — | — | — |
-| Chemistry II | Acids and bases | — | 0 | 0 | — | — | — |
-| Chemistry II | Kinetics | — | 0 | 0 | — | — | — |
-| Chemistry II | Electrochemistry | — | 0 | 0 | — | — | — |
-| Organic Chemistry | Structure | — | 0 | 0 | — | — | — |
-| Organic Chemistry | Stereochemistry | — | 0 | 0 | — | — | — |
-| Organic Chemistry | Reaction mechanisms | — | 0 | 0 | — | — | — |
-| Chemical Thermodynamics | Phase equilibria | — | 0 | 0 | — | — | — |
-| Chemical Thermodynamics | Chemical potential | — | 0 | 0 | — | — | — |
-| Chemical Thermodynamics | Activity | — | 0 | 0 | — | — | — |
-| Chemical Thermodynamics | Reaction equilibria | — | 0 | 0 | — | — | — |
-| Transport Phenomena | Momentum transport | — | 0 | 0 | — | — | — |
-| Transport Phenomena | Heat transport | — | 0 | 0 | — | — | — |
-| Transport Phenomena | Mass transport | — | 0 | 0 | — | — | — |
-| Chemical Reaction Engineering | Rate laws | — | 0 | 0 | — | — | — |
-| Chemical Reaction Engineering | Batch reactors | — | 0 | 0 | — | — | — |
-| Chemical Reaction Engineering | CSTR | — | 0 | 0 | — | — | — |
-| Chemical Reaction Engineering | PFR | — | 0 | 0 | — | — | — |
-| Separation Processes | Distillation | — | 0 | 0 | — | — | — |
-| Separation Processes | Absorption | — | 0 | 0 | — | — | — |
-| Separation Processes | Extraction | — | 0 | 0 | — | — | — |
-| Separation Processes | Membranes | — | 0 | 0 | — | — | — |
-| Process Control | Dynamic models | — | 0 | 0 | — | — | — |
-| Process Control | Feedback | — | 0 | 0 | — | — | — |
-| Process Control | PID | — | 0 | 0 | — | — | — |
-| Process Control | Stability | — | 0 | 0 | — | — | — |
-| Process Design | Material balances | — | 0 | 0 | — | — | — |
-| Process Design | Energy balances | — | 0 | 0 | — | — | — |
-| Process Design | Flowsheets | — | 0 | 0 | — | — | — |
-| Process Design | Safety | — | 0 | 0 | — | — | — |
-| Aerodynamics | Potential flow | — | 0 | 0 | — | — | — |
-| Aerodynamics | Airfoils | — | 0 | 0 | — | — | — |
-| Aerodynamics | Compressible flow | — | 0 | 0 | — | — | — |
-| Aerodynamics | Shock waves | — | 0 | 0 | — | — | — |
-| Flight Mechanics | Aircraft performance | — | 0 | 0 | — | — | — |
-| Flight Mechanics | Stability | — | 0 | 0 | — | — | — |
-| Flight Mechanics | Flight dynamics | — | 0 | 0 | — | — | — |
-| Propulsion | Nozzles | — | 0 | 0 | — | — | — |
-| Propulsion | Jet cycles | — | 0 | 0 | — | — | — |
-| Propulsion | Rocket performance | — | 0 | 0 | — | — | — |
-| Orbital Mechanics | Kepler laws | — | 0 | 0 | — | — | — |
-| Orbital Mechanics | Orbital energy | — | 4 | 0 | — | Fixed | Pending |
-| Orbital Mechanics | Transfers | — | 0 | 0 | — | — | — |
-| Aerospace Structures | Thin-walled structures | — | 0 | 0 | — | — | — |
-| Aerospace Structures | Buckling | — | 0 | 0 | — | — | — |
-| Aerospace Structures | Composites | — | 0 | 0 | — | — | — |
-| Biology | Cells | — | 0 | 0 | — | — | — |
-| Biology | Genetics | — | 0 | 0 | — | — | — |
-| Biology | Metabolism | — | 0 | 0 | — | — | — |
-| Biology | Physiology | — | 0 | 0 | — | — | — |
-| Biomechanics | Forces in tissues | — | 0 | 0 | — | — | — |
-| Biomechanics | Joint mechanics | — | 0 | 0 | — | — | — |
-| Biomechanics | Biofluid mechanics | — | 0 | 0 | — | — | — |
-| Biomedical Instrumentation | Sensors | — | 0 | 0 | — | — | — |
-| Biomedical Instrumentation | Amplifiers | — | 0 | 0 | — | — | — |
-| Biomedical Instrumentation | Biopotentials | — | 0 | 0 | — | — | — |
-| Biomedical Instrumentation | Filtering | — | 0 | 0 | — | — | — |
-| Biomaterials | Biocompatibility | — | 0 | 0 | — | — | — |
-| Biomaterials | Polymers | — | 0 | 0 | — | — | — |
-| Biomaterials | Implants | — | 0 | 0 | — | — | — |
-| Medical Imaging | X-ray | — | 0 | 0 | — | — | — |
-| Medical Imaging | MRI | — | 0 | 0 | — | — | — |
-| Medical Imaging | Ultrasound | — | 0 | 0 | — | — | — |
-| Medical Imaging | Reconstruction | — | 0 | 0 | — | — | — |
-| Systems Engineering | Requirements | — | 0 | 0 | — | — | — |
-| Systems Engineering | Architecture | — | 0 | 0 | — | — | — |
-| Systems Engineering | Trade studies | — | 0 | 0 | — | — | — |
-| Systems Engineering | Reliability | — | 0 | 0 | — | — | — |
-| Operations Research | Linear programming | — | 0 | 0 | — | — | — |
-| Operations Research | Integer programming | — | 0 | 0 | — | — | — |
-| Operations Research | Queues | — | 0 | 0 | — | — | — |
-| Operations Research | Simulation | — | 0 | 0 | — | — | — |
-| Quality Engineering | Control charts | — | 0 | 0 | — | — | — |
-| Quality Engineering | Process capability | — | 0 | 0 | — | — | — |
-| Quality Engineering | Experimental design | — | 0 | 0 | — | — | — |
-| Supply Chain | Inventory | — | 0 | 0 | — | — | — |
-| Supply Chain | Forecasting | — | 0 | 0 | — | — | — |
-| Supply Chain | Scheduling | — | 0 | 0 | — | — | — |
-| Supply Chain | Logistics | — | 0 | 0 | — | — | — |
-| Human Factors | Ergonomics | — | 0 | 0 | — | — | — |
-| Human Factors | Human performance | — | 0 | 0 | — | — | — |
-| Human Factors | Interface design | — | 0 | 0 | — | — | — |
-| Robotics | Kinematics | — | 0 | 0 | — | — | — |
-| Robotics | Dynamics | — | 0 | 0 | — | — | — |
-| Robotics | Trajectory planning | — | 0 | 0 | — | — | — |
-| Robotics | Feedback | — | 0 | 0 | — | — | — |
-| Robotics | Localization | — | 0 | 0 | — | — | — |
-| Mechatronics | Sensors | — | 0 | 0 | — | — | — |
-| Mechatronics | Actuators | — | 0 | 0 | — | — | — |
-| Mechatronics | Microcontrollers | — | 0 | 0 | — | — | — |
-| Mechatronics | Control | — | 0 | 0 | — | — | — |
-| Composite Materials | Lamina mechanics | — | 0 | 0 | — | — | — |
-| Composite Materials | Laminate theory | — | 0 | 0 | — | — | — |
-| Composite Materials | Failure | — | 0 | 0 | — | — | — |
-| Metallurgy | Phase transformations | — | 0 | 0 | — | — | — |
-| Metallurgy | Heat treatment | — | 0 | 0 | — | — | — |
-| Metallurgy | Corrosion | — | 0 | 0 | — | — | — |
-| Polymer Engineering | Polymer structure | — | 0 | 0 | — | — | — |
-| Polymer Engineering | Rheology | — | 0 | 0 | — | — | — |
-| Polymer Engineering | Processing | — | 0 | 0 | — | — | — |
-| Nuclear Physics | Nuclear structure | — | 0 | 0 | — | — | — |
-| Nuclear Physics | Decay | — | 0 | 0 | — | — | — |
-| Nuclear Physics | Reactions | — | 0 | 0 | — | — | — |
-| Reactor Engineering | Neutron transport | — | 0 | 0 | — | — | — |
-| Reactor Engineering | Criticality | — | 0 | 0 | — | — | — |
-| Reactor Engineering | Reactor kinetics | — | 0 | 0 | — | — | — |
-| Radiation Protection | Dose | — | 0 | 0 | — | — | — |
-| Radiation Protection | Shielding | — | 0 | 0 | — | — | — |
-| Radiation Protection | Detection | — | 0 | 0 | — | — | — |
-| Geology | Minerals | — | 0 | 0 | — | — | — |
-| Geology | Rock mechanics | — | 0 | 0 | — | — | — |
-| Geology | Stratigraphy | — | 0 | 0 | — | — | — |
-| Mining Engineering | Mine planning | — | 0 | 0 | — | — | — |
-| Mining Engineering | Rock excavation | — | 0 | 0 | — | — | — |
-| Mining Engineering | Ventilation | — | 0 | 0 | — | — | — |
-| Petroleum Engineering | Reservoirs | — | 0 | 0 | — | — | — |
-| Petroleum Engineering | Drilling | — | 0 | 0 | — | — | — |
-| Petroleum Engineering | Production | — | 0 | 0 | — | — | — |
-| Renewable Energy | Solar | — | 0 | 0 | — | — | — |
-| Renewable Energy | Wind | — | 0 | 0 | — | — | — |
-| Renewable Energy | Storage | — | 0 | 0 | — | — | — |
-| Renewable Energy | Grid integration | — | 0 | 0 | — | — | — |
-| Energy Systems | Energy balances | — | 0 | 0 | — | — | — |
-| Energy Systems | Efficiency | — | 0 | 0 | — | — | — |
-| Energy Systems | Storage | — | 0 | 0 | — | — | — |
-| Energy Systems | Economics | — | 0 | 0 | — | — | — |
-| Acoustics | Sound waves | — | 0 | 0 | — | — | — |
-| Acoustics | Resonance | — | 0 | 0 | — | — | — |
-| Acoustics | Impedance | — | 0 | 0 | — | — | — |
-| Computational Physics | Numerical models | — | 0 | 0 | — | — | — |
-| Computational Physics | Monte Carlo | — | 0 | 0 | — | — | — |
-| Computational Physics | Simulation | — | 0 | 0 | — | — | — |
-| Mathematical Statistics | Likelihood | — | 0 | 0 | — | — | — |
-| Mathematical Statistics | Sufficiency | — | 0 | 0 | — | — | — |
-| Mathematical Statistics | Estimation | — | 0 | 0 | — | — | — |
-| Mathematical Statistics | Asymptotics | — | 0 | 0 | — | — | — |
-| Information Theory | Entropy | — | 0 | 0 | — | — | — |
-| Information Theory | Mutual information | — | 0 | 0 | — | — | — |
-| Information Theory | Channel capacity | — | 0 | 0 | — | — | — |
-| Parallel Computing | Concurrency | — | 0 | 0 | — | — | — |
-| Parallel Computing | Parallel algorithms | — | 0 | 0 | — | — | — |
-| Parallel Computing | GPU computing | — | 0 | 0 | — | — | — |
-| Distributed Systems | Consensus | — | 0 | 0 | — | — | — |
-| Distributed Systems | Replication | — | 0 | 0 | — | — | — |
-| Distributed Systems | Fault tolerance | — | 0 | 0 | — | — | — |
-| Computer Vision | Image filters | — | 0 | 0 | — | — | — |
-| Computer Vision | Features | — | 0 | 0 | — | — | — |
-| Computer Vision | Geometry | — | 0 | 0 | — | — | — |
-| Computer Vision | Recognition | — | 0 | 0 | — | — | — |
-| Natural Language Processing | Tokenization | — | 0 | 0 | — | — | — |
-| Natural Language Processing | Language models | — | 0 | 0 | — | — | — |
-| Natural Language Processing | Attention | — | 0 | 0 | — | — | — |
-| Engineering Design | Requirements | — | 0 | 0 | — | — | — |
-| Engineering Design | Prototyping | — | 0 | 0 | — | — | — |
-| Engineering Design | Verification | — | 0 | 0 | — | — | — |
-| Engineering Design | Tradeoffs | — | 0 | 0 | — | — | — |
-| Surveying | Coordinates | — | 0 | 0 | — | — | — |
-| Surveying | Leveling | — | 0 | 0 | — | — | — |
-| Surveying | Measurement error | — | 0 | 0 | — | — | — |
-| Agricultural Engineering | Soil water | — | 0 | 0 | — | — | — |
-| Agricultural Engineering | Irrigation | — | 0 | 0 | — | — | — |
-| Agricultural Engineering | Machinery | — | 0 | 0 | — | — | — |
-| Food Engineering | Heat processing | — | 0 | 0 | — | — | — |
-| Food Engineering | Mass transfer | — | 0 | 0 | — | — | — |
-| Food Engineering | Food safety | — | 0 | 0 | — | — | — |
+Read the seven flags left to right as introduction, formal explanation with conditions, equation or definition, worked example, guided bank, independent bank and delayed independent retry eligibility. A dot means no qualifying evidence. The first four flags require direct primary-skill links. A related reading can still appear in Lessons. Prior lists suggested lesson IDs or entry knowledge, falling back to generator requirements when no direct lesson is available. Advanced names a checked project objective, excluding suggested readings. Guided and independent variants share generators. A later seed may repeat a prompt. Math reports independently solved generated structures over total generated structures. Fixed and worked examples use separate checks. A lab is a lesson link, possibly shared. Model denotes an exercise graphic.
+
+| Course | Mapped unit | Support | Lessons + examples | Prior | Seven flags | Advanced | Fixed | Independent | Visuals | Math | Pedagogy |
+| --- | --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| Calculus I | Limits | Partial | — | Factoring | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Calculus I | Continuity | Partial | — | One-sided limits | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Calculus I | Derivatives | Partial | chain | affine | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 4 | 1 | 1 lab(s) | 1/1 | Pending |
+| Calculus I | Applications of derivatives | Partial | chain | Linear equations | · · · · ✓ ✓ ✓ | — | 4 | 1 | 1 lab(s) | 1/1 | Pending |
+| Calculus I | Integration fundamentals | Partial | rectangles | Arithmetic series | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 2 | 1 lab(s), Model | 2/2 | Pending |
+| Calculus II | Substitution | Partial | substitution, logs | chain, affine | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 2 | 1 lab(s) | 2/2 | Pending |
+| Calculus II | Integration by parts | Partial | substitution, parts, repeated, cyclic, combined | chain, rectangles, parts, balance, substitution | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 13 | 4 | 2 lab(s), Model | 4/4 | Pending |
+| Calculus II | Partial fractions | Partial | fractions, division, factor | factor, balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 7 | 2 | 3 lab(s) | 2/2 | Pending |
+| Calculus II | Trigonometric integrals | Partial | substitution, identity, radical | Trigonometry, identity, substitution | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 3 | 2 lab(s) | 3/3 | Pending |
+| Calculus II | Improper integrals | Partial | parts, fractions, combined, tail | parts | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 3 | 3 lab(s) | 3/3 | Pending |
+| Calculus II | Sequences and series | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Calculus II | Power series | Partial | taylor | Derivatives | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | 1 lab(s), Model | 1/1 | Pending |
+| Calculus II | Polar and parametric curves | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Calculus III | Vectors | Partial | dot | affine | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Calculus III | Partial derivatives | Partial | directional | chain, dot | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 4 | 1 | — | 1/1 | Pending |
+| Calculus III | Multiple integrals | Partial | — | Iterated integration, Change of variables | · · · · ✓ ✓ ✓ | — | 0 | 2 | Model | 2/2 | Pending |
+| Calculus III | Vector fields | Partial | — | Partial derivatives | · · · · ✓ ✓ ✓ | — | 0 | 1 | Model | 1/1 | Pending |
+| Calculus III | Line integrals | Partial | — | Chain rule | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Calculus III | Surface integrals | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Calculus III | Integral theorems | Partial | — | Partial derivatives | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Linear Algebra | Linear systems | Partial | elimination, balance | balance, Linear equations | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Linear Algebra | Matrices | Partial | area, matvec | Determinants, dot | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 2 | 2 lab(s) | 2/2 | Pending |
+| Linear Algebra | Vector spaces | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Linear Algebra | Eigenvalues | Partial | eigen | elimination | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 3 | 1 lab(s), Model | 3/3 | Pending |
+| Linear Algebra | Orthogonality | Partial | projection | dot | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s), Model | 1/1 | Pending |
+| Linear Algebra | SVD | Partial | singular | projection | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Differential Equations | Separable equations | Partial | fractions, separation | substitution | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 2 | 2 lab(s), Model | 2/2 | Pending |
+| Differential Equations | Linear first-order equations | Partial | forcing | balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 3 | 1 lab(s), Model | 3/3 | Pending |
+| Differential Equations | Exact equations | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Differential Equations | Second-order equations | Partial | modes, oscillator | factor, identity, chain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 2 | 1 lab(s) | 2/2 | Pending |
+| Differential Equations | Laplace transforms | Partial | laplace | fractions, forcing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s), Model | 1/1 | Pending |
+| Differential Equations | Systems | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Differential Equations | Series solutions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Probability | Counting | Partial | — | Counting | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Probability | Conditional probability | Partial | — | Conditional probability | · · · · ✓ ✓ ✓ | — | 6 | 1 | — | 1/1 | Pending |
+| Probability | Random variables | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Probability | Expectation | Partial | — | Independence | · · · · ✓ ✓ ✓ | — | 4 | 1 | — | 1/1 | Pending |
+| Probability | Distributions | Partial | binomial | Independence | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s), Model | 1/1 | Pending |
+| Probability | Joint distributions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Statistics | Sampling | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Statistics | Estimation | Partial | variance | binomial | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | — | 1/1 | Pending |
+| Statistics | Hypothesis testing | Partial | — | Variance | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Statistics | Regression | Comprehensive | fit | affine, variance, matvec | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | calibrate | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Statistics | Bayesian inference | Partial | — | Conditional probability | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Discrete Mathematics | Logic | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Discrete Mathematics | Sets | Partial | — | Counting | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Discrete Mathematics | Proofs | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Discrete Mathematics | Combinatorics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Discrete Mathematics | Graphs | Partial | — | Counting | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Discrete Mathematics | Recurrences | Partial | — | Geometric series | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Numerical Methods | Root finding | Partial | newton | chain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Numerical Methods | Interpolation | Partial | affine | balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Numerical Methods | Numerical integration | Partial | — | Polynomials | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Numerical Methods | Linear systems | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Numerical Methods | ODE solvers | Partial | — | — | · · · · · · · | — | 1 | 0 | Model | Fixed | Pending |
+| Numerical Methods | Error analysis | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Real Analysis | Sequences | Partial | — | — | · · · · · · · | — | 1 | 0 | — | Fixed | Pending |
+| Real Analysis | Continuity | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Real Analysis | Differentiation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Real Analysis | Integration | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Real Analysis | Uniform convergence | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Abstract Algebra | Groups | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Abstract Algebra | Rings | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Abstract Algebra | Fields | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Abstract Algebra | Homomorphisms | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Complex Analysis | Complex arithmetic | Partial | conjugate | Complex arithmetic | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Complex Analysis | Analytic functions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Complex Analysis | Contour integration | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Complex Analysis | Residues | Partial | — | Contour integration | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Topology | Metric spaces | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Topology | Open sets | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Topology | Compactness | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Topology | Connectedness | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Number Theory | Divisibility | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Number Theory | Congruences | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Number Theory | Primes | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Number Theory | Diophantine equations | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Optimization | Convexity | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Optimization | Linear programming | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Optimization | Gradient methods | Partial | gradient | chain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | 1 lab(s), Model | 1/1 | Pending |
+| Optimization | Constrained optimization | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| PDEs | Classification | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| PDEs | Heat equation | Partial | — | — | · · · · · · · | — | 1 | 0 | Model | Fixed | Pending |
+| PDEs | Wave equation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| PDEs | Laplace equation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| PDEs | Boundary conditions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Programming I | Variables | Partial | remainder | Integer division | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Programming I | Control flow | Partial | stride, search | remainder | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 2 lab(s) | 1/1 | Pending |
+| Programming I | Functions | Partial | functions | remainder | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Programming I | Arrays | Partial | indexing | stride | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Programming I | Recursion | Partial | functions, recursive | functions | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | 2 lab(s) | 1/1 | Pending |
+| Programming II | Classes | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Programming II | Interfaces | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Programming II | Exceptions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Programming II | Testing | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Data Structures | Lists | Partial | list | indexing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Data Structures | Stacks and queues | Partial | fifo, amortized, schedule | indexing, fifo | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 4 | 2 | 2 lab(s) | 2/2 | Pending |
+| Data Structures | Trees | Partial | tree | recursive | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Data Structures | Hash tables | Partial | probing | remainder, indexing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Data Structures | Heaps | Partial | heap | tree, indexing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Data Structures | Graphs | Partial | edges | list | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Algorithms | Searching | Partial | search | indexing, stride | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 1 | 1 lab(s), Model | 1/1 | Pending |
+| Algorithms | Sorting | Comprehensive | inversions | indexing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | sort | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Algorithms | Complexity | Partial | prefix, amortized | stride | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | 1 lab(s), Model | 1/1 | Pending |
+| Algorithms | Dynamic programming | Partial | knapsack | recursive | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Algorithms | Greedy algorithms | Partial | knapsack, greedy | stride | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Algorithms | Graph algorithms | Partial | routing, knapsack, breadth | fifo, edges | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 3 | 1 lab(s) | 3/3 | Pending |
+| Computer Architecture | Binary arithmetic | Partial | signed | remainder | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 4 | 1 | — | 1/1 | Pending |
+| Computer Architecture | Instruction sets | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Architecture | Pipelines | Partial | pipeline | stride | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Computer Architecture | Caches | Partial | cache | indexing, remainder | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Computer Architecture | Memory | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Operating Systems | Processes | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Operating Systems | Scheduling | Partial | schedule | fifo | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Operating Systems | Concurrency | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Operating Systems | Virtual memory | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Operating Systems | File systems | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Networks | Layering | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Networks | Routing | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Networks | Transport | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Networks | Congestion | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Databases | Relational algebra | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Databases | SQL | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Databases | Normalization | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Databases | Transactions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Theory of Computation | Automata | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Theory of Computation | Regular languages | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Theory of Computation | Context-free languages | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Theory of Computation | Computability | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Software Engineering | Requirements | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Software Engineering | Design patterns | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Software Engineering | Testing | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Software Engineering | Version control | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Machine Learning | Linear models | Partial | loss | fit, chain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | 1 lab(s), Model | 1/1 | Pending |
+| Machine Learning | Classification | Partial | logit | binomial | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Machine Learning | Neural networks | Partial | backprop | chain, gradient | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Machine Learning | Evaluation | Partial | fscore | binomial | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Artificial Intelligence | Search | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Artificial Intelligence | Planning | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Artificial Intelligence | Inference | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Artificial Intelligence | Reinforcement learning | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Cybersecurity | Cryptography | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Cybersecurity | Authentication | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Cybersecurity | Threat modeling | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Cybersecurity | Secure systems | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Graphics | Transforms | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Graphics | Projection | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Graphics | Rasterization | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Graphics | Lighting | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Physics I: Mechanics | Kinematics | Partial | momentum | Kinematics | · · · · ✓ ✓ ✓ | — | 0 | 1 | Model | 1/1 | Pending |
+| Physics I: Mechanics | Newton laws | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Physics I: Mechanics | Work and energy | Partial | — | — | · · · · · · · | — | 6 | 0 | Model | Fixed | Pending |
+| Physics I: Mechanics | Momentum | Partial | momentum | Momentum | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 3 | Model | 3/3 | Pending |
+| Physics I: Mechanics | Rotation | Partial | torque | Cross products | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Physics I: Mechanics | Oscillations | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Physics II: Electricity and Magnetism | Electric fields | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Physics II: Electricity and Magnetism | Gauss law | Partial | — | — | · · · · · · · | — | 1 | 0 | — | Fixed | Pending |
+| Physics II: Electricity and Magnetism | Potential | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Physics II: Electricity and Magnetism | Capacitance | Partial | — | Capacitors | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Physics II: Electricity and Magnetism | Magnetic fields | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Physics II: Electricity and Magnetism | Induction | Partial | — | Magnetic flux | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Physics III: Waves and Optics | Wave equation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Physics III: Waves and Optics | Interference | Partial | interference | phase | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Physics III: Waves and Optics | Diffraction | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Physics III: Waves and Optics | Geometric optics | Partial | — | Reciprocals | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Physics III: Waves and Optics | Polarization | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Modern Physics | Relativity | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Modern Physics | Photons | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Modern Physics | Matter waves | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Modern Physics | Atomic structure | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Classical Mechanics | Lagrangian mechanics | Partial | — | Partial derivatives | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Classical Mechanics | Hamiltonian mechanics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Classical Mechanics | Central forces | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Classical Mechanics | Normal modes | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Quantum Mechanics | Wavefunctions | Partial | — | Normalization | · · · · ✓ ✓ ✓ | — | 1 | 1 | Model | 1/1 | Pending |
+| Quantum Mechanics | Operators | Partial | expectation | conjugate, projection | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Quantum Mechanics | Schrodinger equation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Quantum Mechanics | Angular momentum | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Quantum Mechanics | Perturbation theory | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Thermodynamics | State variables | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Thermodynamics | First law | Partial | — | — | · · · · · · · | — | 1 | 0 | — | Fixed | Pending |
+| Thermodynamics | Second law | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Thermodynamics | Cycles | Partial | carnot | balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Thermodynamics | Entropy | Partial | — | Logarithms | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Statistical Mechanics | Microstates | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Statistical Mechanics | Ensembles | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Statistical Mechanics | Partition functions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Statistical Mechanics | Quantum statistics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Solid State Physics | Crystal structure | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Solid State Physics | Band theory | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Solid State Physics | Phonons | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Solid State Physics | Semiconductors | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electromagnetics | Coordinate systems | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electromagnetics | Vector calculus | Partial | stokes | Cross products | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Electromagnetics | Electrostatics | Partial | flux | Gauss law | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 3 | Model | 3/3 | Pending |
+| Electromagnetics | Magnetostatics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electromagnetics | Maxwell equations | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electromagnetics | Plane waves | Partial | propagation | Wave speed | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Electromagnetics | Transmission lines | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Circuits I | Ohm law | Partial | node, divider | balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 2 | 1 lab(s) | 2/2 | Pending |
+| Circuits I | Kirchhoff laws | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Circuits I | Nodal analysis | Partial | node | Kirchhoff laws | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 4 | 1 | 1 lab(s) | 1/1 | Pending |
+| Circuits I | Thevenin and Norton | Partial | node | Thévenin equivalent | · · · · ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Circuits I | RC circuits | Comprehensive | forcing, node, storage | forcing, node | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | timer | 6 | 2 | 3 lab(s), Model | 2/2 | Pending |
+| Circuits I | RL circuits | Partial | storage | Differential equations | · · · · ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Circuits II | AC phasors | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Circuits II | Impedance | Partial | — | Complex numbers | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Circuits II | RLC circuits | Partial | — | Reactance | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Circuits II | AC power | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Circuits II | Two-port networks | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Signals and Systems | Signal properties | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Signals and Systems | Convolution | Partial | overlap | Intervals | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 2 | Model | 2/2 | Pending |
+| Signals and Systems | Fourier series | Comprehensive | harmonics, phase | identity | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | filter | 0 | 2 | 2 lab(s), Model | 2/2 | Pending |
+| Signals and Systems | Fourier transform | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Signals and Systems | Laplace transform | Partial | fractions, laplace | Laplace transforms | · · · · ✓ ✓ ✓ | — | 0 | 1 | 2 lab(s) | 1/1 | Pending |
+| Signals and Systems | Frequency response | Partial | phase, conjugate | conjugate | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 1 | 2 lab(s), Model | 1/1 | Pending |
+| Signals and Systems | Sampling | Partial | alias | Frequency folding | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Electronics I | Diodes | Partial | diode | divider | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Electronics I | BJT bias | Partial | — | — | · · · · · · · | — | 6 | 0 | — | Fixed | Pending |
+| Electronics I | MOSFET bias | Partial | — | Inequalities | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Electronics I | Small-signal amplifiers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electronics II | Differential amplifiers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electronics II | Feedback | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electronics II | Frequency response | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electronics II | Operational amplifiers | Partial | — | Feedback | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Digital Logic | Boolean algebra | Partial | gates | remainder | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | — | 1/1 | Pending |
+| Digital Logic | Karnaugh maps | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Digital Logic | Combinational logic | Partial | — | Binary arithmetic | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Digital Logic | Flip-flops | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Digital Logic | Counters | Partial | — | Modular arithmetic | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Digital Logic | Finite state machines | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Control Systems | Transfer functions | Partial | fractions, feedback | forcing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 2 | 1 lab(s), Model | 2/2 | Pending |
+| Control Systems | Stability | Partial | — | Polynomial roots | · · · · ✓ ✓ ✓ | — | 1 | 1 | — | 1/1 | Pending |
+| Control Systems | Root locus | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Control Systems | Bode plots | Partial | — | Complex modulus | · · · · ✓ ✓ ✓ | — | 0 | 1 | Model | 1/1 | Pending |
+| Control Systems | State space | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Control Systems | PID | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Digital Signal Processing | Discrete-time signals | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Digital Signal Processing | Z transform | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Digital Signal Processing | DFT | Partial | — | — | · · · · · · · | — | 4 | 0 | — | Fixed | Pending |
+| Digital Signal Processing | FFT | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Digital Signal Processing | Digital filters | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Power Systems | Three-phase systems | Partial | — | Phasors | · · · · ✓ ✓ ✓ | — | 4 | 1 | — | 1/1 | Pending |
+| Power Systems | Per-unit analysis | Partial | — | Unit conversion | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Power Systems | Power flow | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Power Systems | Fault analysis | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Power Electronics | Rectifiers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Power Electronics | DC converters | Partial | — | — | · · · · · · · | — | 4 | 0 | — | Fixed | Pending |
+| Power Electronics | Inverters | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Power Electronics | Switching losses | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electric Machines | Transformers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electric Machines | Induction machines | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electric Machines | Synchronous machines | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Electric Machines | DC machines | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Communication Systems | Modulation | Partial | — | Trigonometry | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Communication Systems | Noise | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Communication Systems | Demodulation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Communication Systems | Digital communications | Partial | — | Logarithms | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| RF and Microwave | Transmission lines | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| RF and Microwave | Smith chart | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| RF and Microwave | S parameters | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| RF and Microwave | Matching | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Antennas | Radiation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Antennas | Dipoles | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Antennas | Arrays | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Antennas | Gain | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Photonics | Waveguides | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Photonics | Interference | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Photonics | Modulators | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Photonics | Photodetectors | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Photonics | Integrated optics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Semiconductor Devices | Carrier transport | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Semiconductor Devices | PN junctions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Semiconductor Devices | MOS capacitors | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Semiconductor Devices | Transistors | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Embedded Systems | Microcontrollers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Embedded Systems | Timers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Embedded Systems | Interrupts | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Embedded Systems | Serial buses | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Embedded Systems | Real-time systems | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| VLSI | CMOS logic | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| VLSI | Timing | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| VLSI | Layout | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| VLSI | Power | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Statics | Force vectors | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Statics | Equilibrium | Partial | — | — | · · · · · · · | — | 1 | 0 | — | Fixed | Pending |
+| Engineering Statics | Trusses | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Statics | Centroids | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Statics | Friction | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Dynamics | Particle kinetics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Dynamics | Rigid body motion | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Dynamics | Impulse | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Dynamics | Vibration | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechanics of Materials | Stress and strain | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechanics of Materials | Axial loading | Partial | — | — | · · · · · · · | — | 4 | 0 | — | Fixed | Pending |
+| Mechanics of Materials | Torsion | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechanics of Materials | Bending | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechanics of Materials | Buckling | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Fluid Mechanics | Fluid statics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Fluid Mechanics | Continuity | Partial | — | — | · · · · · · · | — | 1 | 0 | — | Fixed | Pending |
+| Fluid Mechanics | Bernoulli equation | Partial | — | Energy | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Fluid Mechanics | Pipe flow | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Fluid Mechanics | Dimensional analysis | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Heat Transfer | Conduction | Partial | — | — | · · · · · · · | — | 4 | 0 | — | Fixed | Pending |
+| Heat Transfer | Convection | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Heat Transfer | Radiation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Heat Transfer | Heat exchangers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Machine Design | Failure theories | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Machine Design | Fatigue | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Machine Design | Gears | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Machine Design | Bearings | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechanical Vibrations | Free vibration | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechanical Vibrations | Forced vibration | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechanical Vibrations | Damping | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechanical Vibrations | Modal analysis | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Manufacturing | Machining | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Manufacturing | Casting | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Manufacturing | Forming | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Manufacturing | Additive manufacturing | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Materials Science | Crystal structure | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Materials Science | Phase diagrams | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Materials Science | Mechanical properties | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Materials Science | Diffusion | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Economics | Interest factors | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Economics | Present worth | Partial | — | — | · · · · · · · | — | 4 | 0 | — | Fixed | Pending |
+| Engineering Economics | Annual worth | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Economics | Rate of return | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Structural Analysis | Beams | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Structural Analysis | Frames | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Structural Analysis | Deflection | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Structural Analysis | Indeterminate structures | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Concrete Design | Flexure | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Concrete Design | Shear | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Concrete Design | Columns | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Concrete Design | Serviceability | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Steel Design | Tension | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Steel Design | Compression | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Steel Design | Bending | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Steel Design | Connections | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Geotechnical Engineering | Soil classification | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Geotechnical Engineering | Effective stress | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Geotechnical Engineering | Consolidation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Geotechnical Engineering | Bearing capacity | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Transportation Engineering | Traffic flow | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Transportation Engineering | Road design | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Transportation Engineering | Pavement | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Transportation Engineering | Capacity | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Hydrology | Rainfall | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Hydrology | Runoff | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Hydrology | Hydrographs | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Hydrology | Flood frequency | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Environmental Engineering | Mass balance | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Environmental Engineering | Water quality | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Environmental Engineering | Treatment | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Environmental Engineering | Air pollution | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Water Resources | Open channel flow | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Water Resources | Pumps | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Water Resources | Pipe networks | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemistry I | Stoichiometry | Partial | — | — | · · · · · · · | — | 1 | 0 | — | Fixed | Pending |
+| Chemistry I | Bonding | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemistry I | Gases | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemistry I | Solutions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemistry II | Equilibrium | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemistry II | Acids and bases | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemistry II | Kinetics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemistry II | Electrochemistry | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Organic Chemistry | Structure | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Organic Chemistry | Stereochemistry | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Organic Chemistry | Reaction mechanisms | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemical Thermodynamics | Phase equilibria | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemical Thermodynamics | Chemical potential | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemical Thermodynamics | Activity | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemical Thermodynamics | Reaction equilibria | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Transport Phenomena | Momentum transport | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Transport Phenomena | Heat transport | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Transport Phenomena | Mass transport | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemical Reaction Engineering | Rate laws | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemical Reaction Engineering | Batch reactors | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemical Reaction Engineering | CSTR | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Chemical Reaction Engineering | PFR | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Separation Processes | Distillation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Separation Processes | Absorption | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Separation Processes | Extraction | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Separation Processes | Membranes | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Process Control | Dynamic models | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Process Control | Feedback | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Process Control | PID | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Process Control | Stability | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Process Design | Material balances | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Process Design | Energy balances | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Process Design | Flowsheets | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Process Design | Safety | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Aerodynamics | Potential flow | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Aerodynamics | Airfoils | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Aerodynamics | Compressible flow | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Aerodynamics | Shock waves | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Flight Mechanics | Aircraft performance | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Flight Mechanics | Stability | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Flight Mechanics | Flight dynamics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Propulsion | Nozzles | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Propulsion | Jet cycles | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Propulsion | Rocket performance | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Orbital Mechanics | Kepler laws | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Orbital Mechanics | Orbital energy | Partial | — | — | · · · · · · · | — | 4 | 0 | — | Fixed | Pending |
+| Orbital Mechanics | Transfers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Aerospace Structures | Thin-walled structures | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Aerospace Structures | Buckling | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Aerospace Structures | Composites | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biology | Cells | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biology | Genetics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biology | Metabolism | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biology | Physiology | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biomechanics | Forces in tissues | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biomechanics | Joint mechanics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biomechanics | Biofluid mechanics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biomedical Instrumentation | Sensors | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biomedical Instrumentation | Amplifiers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biomedical Instrumentation | Biopotentials | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biomedical Instrumentation | Filtering | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biomaterials | Biocompatibility | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biomaterials | Polymers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Biomaterials | Implants | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Medical Imaging | X-ray | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Medical Imaging | MRI | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Medical Imaging | Ultrasound | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Medical Imaging | Reconstruction | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Systems Engineering | Requirements | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Systems Engineering | Architecture | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Systems Engineering | Trade studies | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Systems Engineering | Reliability | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Operations Research | Linear programming | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Operations Research | Integer programming | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Operations Research | Queues | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Operations Research | Simulation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Quality Engineering | Control charts | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Quality Engineering | Process capability | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Quality Engineering | Experimental design | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Supply Chain | Inventory | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Supply Chain | Forecasting | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Supply Chain | Scheduling | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Supply Chain | Logistics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Human Factors | Ergonomics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Human Factors | Human performance | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Human Factors | Interface design | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Robotics | Kinematics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Robotics | Dynamics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Robotics | Trajectory planning | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Robotics | Feedback | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Robotics | Localization | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechatronics | Sensors | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechatronics | Actuators | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechatronics | Microcontrollers | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mechatronics | Control | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Composite Materials | Lamina mechanics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Composite Materials | Laminate theory | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Composite Materials | Failure | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Metallurgy | Phase transformations | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Metallurgy | Heat treatment | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Metallurgy | Corrosion | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Polymer Engineering | Polymer structure | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Polymer Engineering | Rheology | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Polymer Engineering | Processing | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Nuclear Physics | Nuclear structure | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Nuclear Physics | Decay | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Nuclear Physics | Reactions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Reactor Engineering | Neutron transport | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Reactor Engineering | Criticality | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Reactor Engineering | Reactor kinetics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Radiation Protection | Dose | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Radiation Protection | Shielding | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Radiation Protection | Detection | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Geology | Minerals | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Geology | Rock mechanics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Geology | Stratigraphy | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mining Engineering | Mine planning | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mining Engineering | Rock excavation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mining Engineering | Ventilation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Petroleum Engineering | Reservoirs | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Petroleum Engineering | Drilling | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Petroleum Engineering | Production | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Renewable Energy | Solar | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Renewable Energy | Wind | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Renewable Energy | Storage | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Renewable Energy | Grid integration | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Energy Systems | Energy balances | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Energy Systems | Efficiency | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Energy Systems | Storage | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Energy Systems | Economics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Acoustics | Sound waves | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Acoustics | Resonance | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Acoustics | Impedance | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computational Physics | Numerical models | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computational Physics | Monte Carlo | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computational Physics | Simulation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mathematical Statistics | Likelihood | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mathematical Statistics | Sufficiency | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mathematical Statistics | Estimation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Mathematical Statistics | Asymptotics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Information Theory | Entropy | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Information Theory | Mutual information | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Information Theory | Channel capacity | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Parallel Computing | Concurrency | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Parallel Computing | Parallel algorithms | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Parallel Computing | GPU computing | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Distributed Systems | Consensus | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Distributed Systems | Replication | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Distributed Systems | Fault tolerance | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Vision | Image filters | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Vision | Features | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Vision | Geometry | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Computer Vision | Recognition | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Natural Language Processing | Tokenization | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Natural Language Processing | Language models | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Natural Language Processing | Attention | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Design | Requirements | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Design | Prototyping | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Design | Verification | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Engineering Design | Tradeoffs | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Surveying | Coordinates | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Surveying | Leveling | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Surveying | Measurement error | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Agricultural Engineering | Soil water | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Agricultural Engineering | Irrigation | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Agricultural Engineering | Machinery | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Food Engineering | Heat processing | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Food Engineering | Mass transfer | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Food Engineering | Food safety | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |

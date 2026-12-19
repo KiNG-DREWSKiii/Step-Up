@@ -1,3 +1,4 @@
+import { coverage } from "./coverage.mjs";
 import app from "./load.mjs";
 import { problems } from "../data.mjs";
 const { templates, levels, generate } = app.practice;
@@ -85,7 +86,7 @@ for (const e of examples) {
 
 console.log("\n## Phase 8 unranked capstones\n");
 console.log(
-  "The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 127 structures and 3,175 seeded prompts. Checks sample the original bank.\n",
+  "The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 139 structures and 3,475 seeded prompts. Checks sample the original bank.\n",
 );
 console.log(
   "| Course | Unit | Challenge | Skill IDs | ID |\n| --- | --- | --- | --- | --- |",
@@ -99,10 +100,10 @@ for (const t of app.capstones)
 
 console.log("\n## Phase 9 review coverage\n");
 console.log(
-  "No problems added. The [version ledger](verification.json) covers all 127 generated structures. All 25 variants per structure have reference checks. Separate question-only solvers cover substitution, forcing, eigendirection, harmonics, node, flux, collision, routing and all eight capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).",
+  "Phase 9 began independent printed-prompt verification. The current [version ledger](verification.json) covers every structure, including capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).",
 );
 
-console.log("\n## Phase 11 instructional coverage\n");
+console.log("\n## Phase 12 instructional coverage\n");
 console.log(
   "Each lesson has a separate worked example and a [reference calculation](lesson-verification.json). A link means that the lesson teaches a relevant technique. It does not certify complete instruction for the entire unit. Instructor review is pending for every lesson.\n",
 );
@@ -130,7 +131,7 @@ for (const m of app.library.modules)
   console.log(
     "| [" +
       m.title +
-      "](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/" +
+      "](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/" +
       m.id +
       ") | " +
       m.version +
@@ -139,9 +140,9 @@ for (const m of app.library.modules)
       " |",
   );
 console.log(
-  "\nAll lessons have a separate whole-number check. Interactive labs are listed by unit below. Selected fixed exercise types also link to lessons through the mapping in src/ui/concepts.js. Fixed-only units have no guaranteed instructional coverage.\n",
+  "\nAll lessons have a separate integer check. Interactive labs are listed by unit below. Selected fixed exercise types also link to lessons through the mapping in src/ui/concepts.js. Fixed-only units have no guaranteed instructional coverage.\n",
 );
-console.log("## Phase 11 question-only verification\n");
+console.log("## Phase 12 question-only verification\n");
 const { readFileSync } = await import("node:fs");
 const records = Object.entries(
   JSON.parse(readFileSync(new URL("../../verification.json", import.meta.url))),
@@ -190,7 +191,7 @@ const summary = (rows) => [
   rows.filter((r) => r.generated.length).length,
 ];
 const [mapped, learn, labs, play, challenge] = summary(matrix);
-console.log("\n## Phase 11 audit by discipline and unit\n");
+console.log("\n## Phase 12 audit by discipline and unit\n");
 console.log(
   `${Object.keys(paths).length} disciplines share ${Object.keys(courses).length} courses and ${mapped} units. ${learn} units link to lessons with guided examples, ${labs} to a lesson lab, ${play} to at least one fixed or generated exercise and ${challenge} to independent generated practice. ${mapped - play} have no bank exercises. ${taught.size} generated structures have concept links. A unit may link to more than one technique.\n`,
 );
@@ -212,19 +213,32 @@ for (const [discipline, branches] of Object.entries(paths)) {
       " |",
   );
 }
-console.log(
-  "\nThe unit ledger shows linked lessons and worked examples, numbers of fixed exercises and generated challenge structures, and available visual resources. A lab is a parameterized diagram or execution trace. Model indicates a bank visualization. Example references are in the lesson ledger. Math lists the count of question-only solvers over generated structures, all of which also have reference checks. Fixed exercises have separate regression and symbolic checks. A lesson-only unit may link to practice in another unit. A comprehension check never counts as a bank exercise.\n",
-);
-console.log(
-  "| Course | Mapped unit | Lessons + examples | Fixed | Independent | Visuals | Math | Pedagogy |\n| --- | --- | --- | ---: | ---: | --- | --- | --- |",
-);
-for (const r of matrix) {
+const classified = matrix.map((r) => ({ ...r, ...coverage(r) }));
+for (const status of ["Comprehensive", "Partial", "Mapped"])
+  console.log(
+    "- " +
+      status +
+      " · " +
+      classified.filter((x) => x.status === status).length,
+  );
+console.log(`
+Mapped means curriculum only. Partial includes isolated exercises, related lessons and incomplete sequences. Comprehensive describes **content for the named objectives only**. It requires direct lessons with prerequisites, theory and conditions, an equation or definition, a worked example, a lab and a checked probe. Every generated structure in that unit must link to direct instruction and pass printed-question verification. At least one guided bank route and a project that exercises the objective must exist. Human approval is a separate gate. No unit has received it.
+
+Read the seven flags left to right as introduction, formal explanation with conditions, equation or definition, worked example, guided bank, independent bank and delayed independent retry eligibility. A dot means no qualifying evidence. The first four flags require direct primary-skill links. A related reading can still appear in Lessons. Prior lists suggested lesson IDs or entry knowledge, falling back to generator requirements when no direct lesson is available. Advanced names a checked project objective, excluding suggested readings. Guided and independent variants share generators. A later seed may repeat a prompt. Math reports independently solved generated structures over total generated structures. Fixed and worked examples use separate checks. A lab is a lesson link, possibly shared. Model denotes an exercise graphic.
+
+| Course | Mapped unit | Support | Lessons + examples | Prior | Seven flags | Advanced | Fixed | Independent | Visuals | Math | Pedagogy |
+| --- | --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |`);
+for (const r of classified) {
   console.log(
     "| " +
       [
         r.course,
         r.unit,
+        r.status,
         r.lessons.map((m) => m.id).join(", ") || "—",
+        r.prior,
+        r.flags,
+        r.advanced,
         r.fixed.length,
         r.generated.length,
         [r.labs.length && r.labs.length + " lab(s)", r.visual && "Model"]

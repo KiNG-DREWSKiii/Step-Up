@@ -20,7 +20,19 @@ export function coverage({ generated, lessons, fixed, blind }) {
       ? S.teaching.prerequisites(m.id)
       : [S.training.find(m.skills[0]).prerequisite],
   );
-  const advanced = direct.map((m) => applications[m.id]).filter(Boolean);
+  if (!prior.length) {
+    for (const t of generated) if (t.prerequisite) prior.push(t.prerequisite);
+  }
+  const advanced = direct
+    .filter((m) =>
+      S.applied.projects.some(
+        (p) =>
+          p.id === applications[m.id] &&
+          p.lessons.includes(m.id) &&
+          p.steps.length >= 3,
+      ),
+    )
+    .map((m) => applications[m.id]);
   const complete =
     generated.length > 0 &&
     blind === generated.length &&
