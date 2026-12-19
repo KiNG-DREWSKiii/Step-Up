@@ -46,6 +46,9 @@ StepUp.semester = (() => {
     const day = StepUp.progress.day();
     const prev = p.sessions.find((x) => x.time === s.time);
     const log = s.log.filter((x) => x.first);
+    // Older history entries must never reopen a completed record or
+    // decrease its evidence and award the same moves a second time.
+    if (prev?.done || (prev && prev.moves > log.length)) return;
     const row = {
       time: s.time,
       id: ex.id,

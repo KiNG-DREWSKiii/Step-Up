@@ -125,7 +125,16 @@ StepUp.history = function ({ capture, restore, enter }) {
       return null;
     }
   }
+  // Some engines expose an empty history.state during reload. Keep the
+  // current guest entry in this tab only. Never reuse it for a fresh URL.
+  function remember() {
+    if (!owner)
+      try {
+        sessionStorage.setItem(ns + "current", JSON.stringify(entry));
+      } catch {}
+  }
   function header(d, reload = false) {
+    remember();
     document.title = d.title + " · Step Up";
     const prev = entry.parent;
     const name =
@@ -274,5 +283,14 @@ StepUp.history = function ({ capture, restore, enter }) {
     write(entry.id, s);
     load(e.state);
   });
-  load(history.state, true);
+  let initial = history.state;
+  if (!owner && !initial && performance.getEntriesByType("navigation")[0]?.type === "reload")
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(ns + "current"));
+      if (saved?.scope === ns && saved.hash === location.hash) {
+        initial = saved;
+        history.replaceState(saved, "");
+      }
+    } catch {}
+  load(initial, true);
 };

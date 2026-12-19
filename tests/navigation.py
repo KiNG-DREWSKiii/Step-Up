@@ -46,6 +46,10 @@ def exercise(browser,url):
     click("[data-p=hint]")
     p.fill("#response input","1+")
     trail=p.locator(".trail").inner_text()
+    p.evaluate("history.replaceState(null,'')")
+    p.reload()
+    expect(p.locator("#response input")).to_have_value("1+")
+    assert p.locator(".trail").inner_text()==trail
     click(".concept-link")
     expect(p.locator(".reader h1")).to_have_text("Change the variable")
     fits()
