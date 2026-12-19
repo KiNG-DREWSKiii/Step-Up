@@ -171,7 +171,7 @@ test("Mathematical invariants across every control value and 101 positions", () 
         }
       }
   }
-  assert.equal(models.size, 16);
+  assert.equal(models.size, 18);
 });
 test("Execution traces agree with independent end states and intermediate invariants", () => {
   for (const id of [
@@ -229,5 +229,22 @@ test("Execution traces agree with independent end states and intermediate invari
         assert.equal(rows.length, 1 + Math.ceil(5 / n) + Math.ceil(2 / n));
       }
     }
+  }
+});
+
+test("Integer splitting and subset trace at every capacity", () => {
+  for (let n = 2; n <= 9; n++) {
+    const { rows } = S.explore.remainder.model(n, 1);
+    assert.equal(rows.at(-1), `17 = ${n} × ${Math.floor(17 / n)} + ${17 % n}`);
+  }
+  for (let n = 1; n <= 10; n++) {
+    const dp = Array(n + 1).fill(0);
+    for (const [w, v] of [
+      [3, 5],
+      [2, 3],
+      [4, 7],
+    ])
+      for (let i = n; i >= w; i--) dp[i] = Math.max(dp[i], dp[i - w] + v);
+    assert.ok(S.explore.knapsack.model(n, 1).readout.endsWith("best " + dp[n]));
   }
 });

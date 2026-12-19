@@ -22,7 +22,13 @@ for(const m of modules){
   for(const id of m.skills)for(let n=0;n<25;n++)assert.notEqual(S.practice.generate(id,n).problem,m.example)
 }
 for(const t of S.academic.all.filter(x=>x.course==="Data Structures"||S.capstones.some(c=>x.course===c.course)))assert.ok(modules.some(m=>m.skills.includes(t.id)),t.id)
-console.log(JSON.stringify(modules))
+console.log(JSON.stringify(modules.map(m=>({
+  ...m,
+  check:S.teaching.checks[m.id],
+  needs:S.teaching.prerequisites(m.id),
+  lab:S.explore[m.id],
+  listing:S.explore[m.id]?.model(S.explore[m.id].start,0).code
+}))))
 """
 modules=json.loads(subprocess.check_output(["node","--input-type=module","-e",script]))
 checks={}

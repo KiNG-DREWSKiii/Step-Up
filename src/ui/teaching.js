@@ -20,10 +20,36 @@ StepUp.teacher = (() => {
         " Practice",
       independent ? "primary" : "",
     );
-  const prior = (id) =>
-    prerequisites(id)
-      .slice()
-      .sort((a, b) => Number(!!book[a]?.passed) - Number(!!book[b]?.passed));
+  // Authored dependencies come first. Also surface struggling graph parents
+  // without inferring a specific misconception from an incorrect answer.
+  function prior(id) {
+    const related = StepUp.academic
+      .parents(get(id).skills[0])
+      .filter((k) => StepUp.mastery.stats(k).misses)
+      .map((k) => forSkill(k)[0]?.id)
+      .filter((k) => k && k !== id);
+    const rank = (k) =>
+      book[k]?.passed || book[k]?.known
+        ? 2
+        : book[k]?.misses || related.includes(k)
+          ? 0
+          : 1;
+    return [...new Set([...prerequisites(id), ...related])]
+      .sort((a, b) => rank(a) - rank(b))
+      .slice(0, 3);
+  }
+  function pending(continueLesson) {
+    const rated = StepUp.ratings.local;
+    if (!rated.active) return false;
+    const [id, seed] = rated.active.split("/");
+    $("#app").innerHTML =
+      `<section class="panel"><h1>Rated challenge in progress</h1><p>Keep the challenge independent by finishing it before opening lessons. Switching to study retires this variant without changing your rating.</p><div class="actions">${btn("Open ratings", "placement", "primary")}<button id="leaveRating">Continue unranked and learn</button></div></section>`;
+    $("#leaveRating").onclick = () => {
+      rated.seen({ id, seed: Number(seed) });
+      continueLesson();
+    };
+    return true;
+  }
   function support(id) {
     const choices = prior(id);
     return choices.length
@@ -41,6 +67,7 @@ StepUp.teacher = (() => {
     ];
   }
   function show(id, example = false) {
+    if (pending(() => show(id, example))) return;
     const m = get(id),
       r = record(id),
       steps = slides(m),
@@ -79,7 +106,12 @@ StepUp.teacher = (() => {
       else if (name === "Apply") {
         const path = paths[p.studyPath] || paths[0],
           idx = path?.ids.indexOf(id),
-          next = idx >= 0 ? path.ids[idx + 1] : null;
+          next =
+            idx >= 0
+              ? path.ids
+                  .slice(idx + 1)
+                  .find((k) => !book[k]?.known && !book[k]?.passed)
+              : null;
         const beyond = StepUp.library.modules
           .filter((x) => prerequisites(x.id).includes(id))
           .map((x) => x.id);
@@ -147,7 +179,7 @@ StepUp.teacher = (() => {
       `<h1>Learning paths</h1><p>Choose a goal or start anywhere. Mark familiar topics to skip them in suggestions.</p>
       <label>My goal<select id="pathChoice">${paths.map((x, i) => `<option value="${i}" ${x === choice ? "selected" : ""}>${E(x.name)}</option>`).join("")}</select></label>
       <section class="panel pathIntro"><h2>${E(choice.objective)}</h2><p>Start with ${E(choice.prior.toLowerCase())}. ${E(choice.use)}</p>${btn("My repertoire", "nav:skills")}</section>
-      <div class="road">${ids.map((id, i) => `<div>${tile(i + 1 + " · " + get(id).title, state(id), "study:" + id)}<label><input type="checkbox" value="${id}" ${book[id]?.known ? "checked" : ""}> Familiar</label></div>`).join("")}</div><h2>All lessons</h2><div class="grid">${StepUp.library.modules.map((m) => tile(m.title, state(m.id), "study:" + m.id)).join("")}</div>`;
+      <div class="road">${ids.map((id, i) => `<div>${tile(i + 1 + " · " + get(id).title, state(id), "study:" + id)}<label><input type="checkbox" aria-label="Familiar · ${E(get(id).title)}" value="${id}" ${book[id]?.known ? "checked" : ""}> Familiar</label></div>`).join("")}</div><h2>All lessons</h2><div class="grid">${StepUp.library.modules.map((m) => tile(m.title, state(m.id), "study:" + m.id)).join("")}</div>`;
     $("#pathChoice").onchange = (e) => {
       p.studyPath = Number(e.target.value);
       save();
@@ -163,8 +195,25 @@ StepUp.teacher = (() => {
     );
   }
   function skills() {
-    const path = paths[p.studyPath] || paths[0],
-      next = path.ids.find((id) => !book[id]?.known && !book[id]?.passed);
+    const path = paths[p.studyPath] || paths[0];
+    const known = StepUp.academic.evidence(p);
+    const next = path.ids.find(
+      (id) =>
+        !book[id]?.known &&
+        !book[id]?.passed &&
+        (extra[id] || known(get(id).skills[0]) !== "Demonstrated"),
+    );
+    const revisit = p.sessions
+      .slice()
+      .reverse()
+      .find(
+        (s) =>
+          s.moves &&
+          (s.hints || s.conceptUsed || s.correct < s.moves) &&
+          forSkill(s.id).length &&
+          known(s.id) !== "Demonstrated",
+      );
+    const topic = revisit && forSkill(revisit.id)[0];
     const saved = StepUp.library.modules.filter((m) => book[m.id]?.saved);
     const touched = StepUp.library.modules.filter((m) => book[m.id]?.visited);
     const evidence = StepUp.academic.all
@@ -187,7 +236,11 @@ StepUp.teacher = (() => {
           ),
         );
         const assisted = rows.some(
-          (s) => s.conceptUsed || s.hints || s.mode === "Guided Practice",
+          (s) =>
+            s.conceptUsed ||
+            s.hints ||
+            s.toolUsed ||
+            (s.moves && s.mode === "Guided Practice"),
         );
         const label = held
           ? "Repeated independently after 24h"
@@ -203,9 +256,10 @@ StepUp.teacher = (() => {
     $("#app").innerHTML =
       `<h1>My repertoire</h1><p>Lesson checks show a single correct response. Independent work and later recall use separate practice records.</p>
       ${btn("Learning paths", "nav:goals")}${next ? tile("Next in " + path.name, get(next).title, "study:" + next) : ""}
+      ${topic ? tile("Revisit after assisted or missed moves", topic.title, "study:" + topic.id) : ""}
       <h2>Bookmarks</h2><div class="actions">${saved.map((m) => link(m.id)).join("") || "Bookmark a slide deck to keep it here."}</div>
       <h2>Instruction</h2><div class="grid">${touched.map((m) => tile(m.title, book[m.id].passed ? "Check passed" : "Encountered", "study:" + m.id)).join("") || "Start with a lesson on your path."}</div>
       <h2>Practice evidence</h2><p>Later recall requires two clean independent completions on different variants at least 24 hours apart. The most recent 1,000 sessions are available.</p><div class="grid">${evidence || "Your practice will appear here."}</div>`;
   }
-  return { show, goals, skills, support, slides };
+  return { show, goals, skills, support, slides, pending };
 })();

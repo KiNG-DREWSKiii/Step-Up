@@ -77,6 +77,22 @@ def journey(browser, base):
     expect(p.locator("#app")).to_contain_text("Check passed")
     expect(p.locator("#app")).to_contain_text("Assisted practice")
     expect(p.locator("#app")).not_to_contain_text("Demonstrated independently")
+    click('[data-act^="lesson:fractions:"]')
+    method,values=p.evaluate("""()=>{
+        const s=StepUp.studio.capture().session;
+        return [s.ex.methods[0],s.ex.paths[0].map(step=>step.answer)]
+    }""")
+    p.get_by_text(method,exact=True).click()
+    click("[data-p=next]")
+    for v in values:
+        p.fill("#response input",v)
+        click("#response button")
+        click("[data-p=next]")
+    expect(p.locator("#studio")).to_contain_text("Practice complete")
+    click('nav [data-act="nav:progress"]')
+    click('[data-act="nav:skills"]')
+    expect(p.locator("#app")).to_contain_text("Demonstrated independently")
+    expect(p.locator("#app")).not_to_contain_text("Repeated independently after 24h")
     click('[data-act="nav:goals"]')
     p.select_option("#pathChoice","1")
     click(".road input")
@@ -100,6 +116,30 @@ def journey(browser, base):
                 p.goto(url+"#/study/"+item)
                 slide("Explore")
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(w,item)
+    click('nav [data-act="nav:practice"]')
+    click('[data-p=page][data-value=Rated]')
+    click('[data-p=rank]')
+    p.goto(url+"#/study/chain")
+    expect(p.locator("#leaveRating")).to_be_visible()
+    assert p.locator(".deck").count()==0
+    click("#leaveRating")
+    expect(p.locator(".deck")).to_be_visible()
+    assert p.evaluate("!StepUp.ratings.local.active")
+    if browser.browser_type.name=="chromium":
+        ctx.set_offline(True)
+        p.set_viewport_size({"width":320,"height":800})
+        for item in p.evaluate("StepUp.library.modules.map(m=>m.id)"):
+            p.goto(url+"#/study/"+item)
+            expect(p.locator(".deck h1")).to_have_text(p.evaluate("id=>StepUp.lessons.get(id).title",item))
+            # Exercise all slides at the narrowest width, including every formula.
+            p.evaluate("""()=>{
+              const count=document.querySelectorAll('.chapters button').length
+              for(let i=0;i<count;i++){
+                document.querySelectorAll('.chapters button')[i].click()
+                if(document.documentElement.scrollWidth>innerWidth)throw Error(location.hash+" slide "+i)
+              }
+            }""")
+        ctx.set_offline(False)
     assert original==p.evaluate(key)
     assert not errors,errors
     ctx.close()

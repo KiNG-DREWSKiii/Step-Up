@@ -136,3 +136,16 @@
     }
   }
 }
+#experiment pre {
+  white-space: pre-wrap;
+  padding: 1rem;
+  background: var(--soft);
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+.trace {
+  min-height: 9.5rem;
+}
+#experiment summary {
+  min-height: 44px;
+}

@@ -276,11 +276,51 @@ StepUp.explore = (() => {
       );
     },
   );
+  // Only these fixed listings can appear. They are rendered as text.
+  const listings = {
+    remainder: `q ← 0, r ← 17
+while r ≥ capacity
+  r ← r − capacity
+  q ← q + 1
+return q, r`,
+    knapsack: `best ← 0
+for each subset of items
+  if weight ≤ capacity
+    best ← max(best, value)
+return best`,
+    recursive: `T(n)
+  if n = 0: return 0
+  return n + T(n − 1)`,
+    stride: `i ← 1, total ← 0
+while i ≤ limit
+  total ← total + i
+  i ← i + 1`,
+    indexing: `for r in [0, 1]
+  for c in [0, 1, 2]
+    byte ← 100 + width × (3r + c)
+    line ← floor(byte / 4) mod 4`,
+    search: `lo ← 0, hi ← length(a)
+while lo < hi
+  m ← floor((lo + hi) / 2)
+  if a[m] = target: return m
+  if a[m] < target: lo ← m + 1
+  else: hi ← m
+return absent`,
+    inversions: `while there is an inverted pair
+  i ← first index with a[i] > a[i+1]
+  swap a[i] and a[i+1]`,
+    schedule: `while queue is not empty
+  job ← pop front
+  turn ← min(job.left, quantum)
+  time ← time + turn
+  job.left ← job.left − turn
+  if job.left > 0: append job`,
+  };
   function trace(ids, label, control, min, max, start, caption, run) {
     register(ids, label, control, min, max, start, caption, (n, t) => {
       const rows = run(n),
         i = Math.round(t * (rows.length - 1));
-      return { rows, i, readout: rows[i] };
+      return { rows, i, readout: rows[i], code: listings[ids.split(" ")[0]] };
     });
   }
   trace(
@@ -307,7 +347,7 @@ StepUp.explore = (() => {
     },
   );
   trace(
-    "stride prefix remainder",
+    "stride prefix",
     "Run a loop",
     "Upper limit",
     2,
@@ -400,6 +440,60 @@ StepUp.explore = (() => {
         if (left > used) jobs.push([j, left - used]);
         rows.push(
           `${time}   ran ${j}   [${jobs.map((a) => a.join(" ")).join(", ")}]`,
+        );
+      }
+      return rows;
+    },
+  );
+  trace(
+    "remainder",
+    "Fill complete groups",
+    "Capacity",
+    2,
+    9,
+    5,
+    "Start with 17 tickets. Each full group increases the quotient q and decreases the remainder r. Check that capacity × q + r stays at 17.",
+    (n) => {
+      let q = 0,
+        r = 17;
+      const rows = ["q = 0   r = 17"];
+      while (r >= n) {
+        r -= n;
+        q++;
+        rows.push(`q = ${q}   r = ${r}`);
+      }
+      return [...rows, `17 = ${n} × ${q} + ${r}`];
+    },
+  );
+  trace(
+    "knapsack",
+    "Compare feasible subsets",
+    "Capacity",
+    1,
+    10,
+    5,
+    "A weighs 3 and is worth 5, B weighs 2 and is worth 3, C weighs 4 and is worth 7. Try each subset once. This takes 2ⁿ trials for n items.",
+    (n) => {
+      const rows = [];
+      let best = 0;
+      for (let mask = 0; mask < 8; mask++) {
+        let w = 0,
+          v = 0,
+          name = "";
+        [
+          [3, 5],
+          [2, 3],
+          [4, 7],
+        ].forEach(([weight, value], i) => {
+          if (mask & (1 << i)) {
+            name += "ABC"[i];
+            w += weight;
+            v += value;
+          }
+        });
+        if (w <= n) best = Math.max(best, v);
+        rows.push(
+          `${name || "∅"} · ${w}${w > n ? ">" : "≤"}${n} · ${w > n ? "skip" : "value " + v} · best ${best}`,
         );
       }
       return rows;

@@ -156,6 +156,7 @@ StepUp.lessons = (() => {
     });
   }
   function show(id) {
+    if (StepUp.teacher.pending(() => show(id))) return;
     const m = get(id),
       t = find(m.skills[0]);
     const list = m.skills.map(find);

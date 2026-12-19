@@ -8,6 +8,7 @@ StepUp.explorer = (lab, state, save) => {
     frame = clamp(state.frame, 0, 100, 40),
     timer;
   root.innerHTML = `<h2>${E(lab.label)}</h2><p>${E(lab.caption)}</p>
+    ${lab.model(n, 0).code ? `<details><summary>Follow the pseudocode</summary><pre>${E(lab.model(n, 0).code)}</pre></details>` : ""}
     <div class="blackboard"></div>
     <label>${E(lab.control)} <output id="value"></output><input id="parameter" type="range" min="${lab.min}" max="${lab.max}" value="${n}"></label>
     <label>Position<input id="position" type="range" min="0" max="100" value="${frame}"></label>
@@ -22,10 +23,10 @@ StepUp.explorer = (lab, state, save) => {
     let graphic = "";
     if (data.rows) {
       graphic = `<div class="trace">${data.rows
-        .slice(0, data.i + 1)
+        .slice(Math.max(0, data.i - 4), data.i + 1)
         .map(
           (r, j) =>
-            `<div class="${j === data.i ? "current" : ""}">${E(r)}</div>`,
+            `<div class="${j === Math.min(4, data.i) ? "current" : ""}">${E(r)}</div>`,
         )
         .join("")}</div>`;
     } else {
@@ -47,13 +48,16 @@ StepUp.explorer = (lab, state, save) => {
           [0, d],
         ],
       ];
-      graphic = `<svg viewBox="0 0 600 312" role="img" aria-label="${E(lab.label + " · " + data.readout)}">
+      graphic = `<svg viewBox="0 0 600 332" role="img" aria-label="${E(lab.label + " · " + data.readout)}">
         ${axes.map((z) => `<polyline stroke="#778ca6" stroke-width="1.6" points="${points(z)}"/>`).join("")}
         ${data.areas.map((z, i) => `<polygon stroke="#ffd27c" fill="#ffd27c" fill-opacity="${data.mass && i === data.x ? 0.9 : 0.32}" points="${points(z)}"/>`).join("")}
         ${data.lines.map((z, i) => `<polyline stroke="${colors[i]}" stroke-width="4" stroke-linejoin="round" fill="none" points="${points(z)}"/>`).join("")}
+        <g font-size="22" fill="#dce9ff">${(data.mass?[0,1,2,3,4]:[a,b]).map(u=>`<text x="${xy([u,0])[0]}" y="322" text-anchor="${u===a?"start":u===b?"end":"middle"}">${Number(u.toFixed(2))}</text>`).join("")}</g>
         <circle cx="${x}" cy="${y}" r="7" stroke="#0d1824" stroke-width="2" fill="white"/></svg>`;
     }
-    board.innerHTML = graphic + `<div>${E(data.readout)}</div>`;
+    board.innerHTML =
+      graphic +
+      `<div>${data.rows ? "Step " + (data.i + 1) + " of " + data.rows.length : E(data.readout)}</div>`;
     Object.assign(state, { n, frame });
   }
   function stop() {
