@@ -74,6 +74,14 @@ StepUp.teacher = (() => {
       lab = StepUp.explore[id],
       skill = m.skills[0],
       t = StepUp.training.find(skill);
+    // Old decks gained an Explore slide between Start and Rule.
+    if (
+      ["list", "heap", "edges", "breadth", "probing"].includes(id) &&
+      !r.traceLayout
+    ) {
+      if (r.slide > 0) r.slide++;
+      r.traceLayout = true;
+    }
     const second = StepUp.teaching.variants[id];
     const form = () => (second && r.form === 1 ? second : checks[id]);
     const first = steps.indexOf("Step 1");

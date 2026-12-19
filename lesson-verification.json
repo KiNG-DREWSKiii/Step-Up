@@ -200,7 +200,7 @@
   "inversions": {
     "version": 1,
     "reference": "3",
-    "sha256": "8fcb2df6628d113783ae8dff158ffe1ce8d2a32b663311ba4dae4acfd776e5b1",
+    "sha256": "76b06797b7d4fa3952429c575bdc38c89edffc1d6283394f615cc6923381131c",
     "pedagogy": "human review pending"
   },
   "prefix": {
@@ -224,7 +224,7 @@
   "probing": {
     "version": 1,
     "reference": "4",
-    "sha256": "3323758c134b4f28298855a394f122cfcbe3adf158080f6635ed5cb71731898f",
+    "sha256": "2bfd6e28636e4ed592720cf146fa5ce44e7edab69fb80df8d0c16a08dc25f507",
     "pedagogy": "human review pending"
   },
   "amortized": {
@@ -416,25 +416,25 @@
   "list": {
     "version": 1,
     "reference": "5",
-    "sha256": "96ca2c6c34dafbcfe0cdd61a43cef463c60f69d630b367c3428b2082115bd0a1",
+    "sha256": "e2e25872bd26f8e1863ed3cfb7dfee3c08fa6064c468f65d79b08e44cbfd8ac2",
     "pedagogy": "human review pending"
   },
   "heap": {
     "version": 1,
     "reference": "7",
-    "sha256": "5739566ecfb24d99ffc6b1aaa10df0d7e7c7aa78ee0ee6a3e9aadf03c8e7d2d5",
+    "sha256": "34a4c455466c64bf9b349a8766a6de0555f3419698783c547a64a562864d3346",
     "pedagogy": "human review pending"
   },
   "edges": {
     "version": 1,
     "reference": "17",
-    "sha256": "496393d8120ce6cecd1f6d9ba7f0774091619f9e4c5aef99ad886b96ae91bb9d",
+    "sha256": "1e0bf867f02e8e6fb281679f11b25dcf4d0b3002a32c5f0d8e5230eaf1348a37",
     "pedagogy": "human review pending"
   },
   "breadth": {
     "version": 1,
     "reference": "3",
-    "sha256": "0c7a9b2bdc5e2d148527c79bf8cae0444b6d2ce816aca7fe37ad93a816d04fa6",
+    "sha256": "40f255ce0ede3245091acf012227a269273c813e5461be04f477df14643808db",
     "pedagogy": "human review pending"
   },
   "divider": {
@@ -488,37 +488,37 @@
   "bounds": {
     "version": 1,
     "reference": "3",
-    "sha256": "0baaf25efa118f571d15409502aa719df2f435fed13ee7db5340dd3c12f3ddea",
+    "sha256": "17453847ae7b2dd734950b4f5541d72074089243ed178f3d2ebc7d5644c8ecb4",
     "pedagogy": "human review pending"
   },
   "limit": {
     "version": 1,
     "reference": "8",
-    "sha256": "be2042069206214ee64b17cc0fc5d48e988d3cab33c95f711e21b136a4bbe720",
+    "sha256": "cd5b8e088ff2722317da0bbc3a3a57a893f67028b2837ce8809a14db8b36f271",
     "pedagogy": "human review pending"
   },
   "join": {
     "version": 1,
     "reference": "4",
-    "sha256": "3ff79ab9cf19a225b5e2b2f7159e744592349a5248cf42792ee4e967a7fe4ce4",
+    "sha256": "c4b85397a2a966a61478c05a2db3e1ae400daa38538d7c6f59275c27e17cb6bc",
     "pedagogy": "human review pending"
   },
   "tangent": {
     "version": 1,
     "reference": "46/5",
-    "sha256": "5f32b6f41eea609b41237c32b95949dc420aa43e8eac597798273572ecb9dc65",
+    "sha256": "4cff5429fc4ac208740f39a16596e16b0ddcdaaafdd659cdb4d127529eef3fa8",
     "pedagogy": "human review pending"
   },
   "primitive": {
     "version": 1,
     "reference": "10",
-    "sha256": "a9c0565e22335eac56c742093d9190664ceea958823e7f3de5375ae75db830a7",
+    "sha256": "326bcbd930fca126b09c3359a1104d05ce6f45de46e8b9329f78958a994a876c",
     "pedagogy": "human review pending"
   },
   "geometric": {
     "version": 1,
     "reference": "12",
-    "sha256": "f1b6551c0278b1d31bd2bfe13ff2d86dce188cb6c52285a2f0c805ec10d4afb6",
+    "sha256": "bf8332f0c6cf53cc5ec06d0e5f72712288aae72307f5cf9c4c99cd593a2bba9a",
     "pedagogy": "human review pending"
   },
   "span": {
@@ -530,7 +530,7 @@
   "decouple": {
     "version": 1,
     "reference": "17/4",
-    "sha256": "a06b098d4767778c5161f55f7f37c25164bcb5eba955c09db6f7482628ceab82",
+    "sha256": "5862e16ea0972ce518df36fb018141b80c2ff36a02af27d32bfe44cc2c747312",
     "pedagogy": "human review pending"
   },
   "draws": {
@@ -548,73 +548,73 @@
   "interval": {
     "version": 1,
     "reference": "799/25",
-    "sha256": "9baf04e313198e536948ebce6fcdd2bfb9aea15cd60a22ff797725d1a50ed494",
+    "sha256": "8ac3bdf92a9612468c87fe825ef59e6905d0eaa198be4733245b43e0c6ffcd78",
     "pedagogy": "human review pending"
   },
   "testmean": {
     "version": 1,
     "reference": "2",
-    "sha256": "e4b2e0067c5d4c4d149e47572619215294f07241db4cc8491692ce1be4c5fcad",
+    "sha256": "2229c8922dee77b71461aefa9ad15764c78c8b42d826dc3d9282f2c058d6a5c8",
     "pedagogy": "human review pending"
   },
   "branch": {
     "version": 1,
     "reference": "4",
-    "sha256": "d4d8d1c00cb871cf46c67444826f8696287a8af18e15345df0369adfc8bddda5",
+    "sha256": "75970f0a0b334403a8142ebce0f33303d89b608eba7154775881fd5cf46bce89",
     "pedagogy": "human review pending"
   },
   "stack": {
     "version": 1,
     "reference": "5",
-    "sha256": "e5455113865f1d6c93ec3573aa3b26d1d0f62fc2e949bed072cc6649d80c9bad",
+    "sha256": "5d386319b2afa6a263a7647e7364d5e36f31019e2e36ebb148583e18fa167296",
     "pedagogy": "human review pending"
   },
   "invariant": {
     "version": 1,
     "reference": "26",
-    "sha256": "9eb1b8118a3ef01aff003a51b1e15822dd796b82015b07c6cbdb1dc55fd3f7e4",
+    "sha256": "c90f0985cc8cab4e4b7ed93ccca69b64094271f276a50b769287820dda6bba11",
     "pedagogy": "human review pending"
   },
   "ohm": {
     "version": 1,
     "reference": "6",
-    "sha256": "de98e1a02a8447a20dace9aa37cabafe5f11b01c2003956de3970bf1e7710177",
+    "sha256": "9b3c8e3d00cbf2590f636860122c3ce44f5bb12043b15502cb4cfabeaac65f98",
     "pedagogy": "human review pending"
   },
   "mesh": {
     "version": 1,
     "reference": "2",
-    "sha256": "de18411611a5a2a5140a19fb3a74072de980aa8452035cc01e13233cbad36c5b",
+    "sha256": "d8bac9eff9d66edbb5e4bd7cf26aaaa3b2727a23bb55816d92ce7774cd8d0143",
     "pedagogy": "human review pending"
   },
   "sources": {
     "version": 1,
     "reference": "18",
-    "sha256": "334cd325c7942491e70dc4d537bdd2ff97fb1b134f89776d266b4b49b9319c1a",
+    "sha256": "a3a572018ec44b14ee9805caea660cbaa6a69489a6ae0bd2cb4324bff3b34780",
     "pedagogy": "human review pending"
   },
   "equivalent": {
     "version": 1,
     "reference": "9",
-    "sha256": "987d4ff899e69c1e370fdee08d1a56617647c3fbda9bdc859a6c57cf7abd753d",
+    "sha256": "b83919ab4fa97d70d44872d48f125c23071e4ac92ea4eaa7d238c9a215c1e3c2",
     "pedagogy": "human review pending"
   },
   "inductor": {
     "version": 1,
     "reference": "6",
-    "sha256": "966e6b72601aeb8a6728327cbdbc405ad01b81caca6b0ae29cd2dc0087343a3d",
+    "sha256": "0027a7ff0fc9d2c26a8c69ad9878ae03846d6d88527aa48d3db9ff583271b91a",
     "pedagogy": "human review pending"
   },
   "phasor": {
     "version": 1,
     "reference": "2",
-    "sha256": "673592a868289c3cccf33923e513950c25437cdd88db102b1b4f4c84870e346a",
+    "sha256": "40e365bde7cd93dcccbababe09153ddb31b1c2909d111bd0c52cb9c2c9f42161",
     "pedagogy": "human review pending"
   },
   "damping": {
     "version": 1,
     "reference": "x**2 + 6*x + 25",
-    "sha256": "dde3cce4d80715f875f23a10c78d2b130562e5b7bf3a20e8273c57d86dba7351",
+    "sha256": "4ef10a1c5c607ee40ef4246cd7b3a898410b80ec257e1d2d3c62440c8ef0c18b",
     "pedagogy": "human review pending"
   },
   "warp": {
@@ -626,13 +626,13 @@
   "spectrum": {
     "version": 1,
     "reference": "3/2",
-    "sha256": "0d4a498cfb9b44a8a833f0a7531727eba70a20642a8d47cdd9508c529b1f0bfa",
+    "sha256": "cb4701bf1f5f73e99211b981ceb3b8cdfcfa6964de1923d9592334a6ff6c0196",
     "pedagogy": "human review pending"
   },
   "cascade": {
     "version": 1,
     "reference": "1/8",
-    "sha256": "4c5a7f543895e5fad2eb97747a8a6b329a35059e516906301c184bc8553a58aa",
+    "sha256": "b0441c59664baa0240825b3dda424dbd10a21fa4f3f982e3c8a573384e7b9ead",
     "pedagogy": "human review pending"
   },
   "stability": {

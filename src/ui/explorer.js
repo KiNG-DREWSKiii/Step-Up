@@ -9,7 +9,7 @@ StepUp.explorer = (lab, state, save) => {
     timer;
   root.innerHTML = `<h2>${E(lab.label)}</h2><p>${E(lab.caption)}</p>
     ${lab.model(n, 0).code ? `<details><summary>Follow the pseudocode</summary><pre>${E(lab.model(n, 0).code)}</pre></details>` : ""}
-    ${lab.guide ? `<details><summary>Try an experiment</summary><p>${E(lab.guide.prompt)}</p><p id="finding" role="status"></p></details>` : ""}
+    ${lab.guide ? `<details><summary>Try an experiment</summary><p>${E(lab.guide.prompt)}</p><label>Predict<input id="forecast" placeholder="What will change?"></label><p>Experiment with the sliders. Observe the readout and compare it with your prediction.</p><label>Explain<input id="explain" placeholder="Why did that happen?"></label><details><summary>Compare reasoning</summary><p id="finding" role="status"></p></details><p>Apply the rule to another setting, then check it. Notes clear when you leave this experiment.</p></details>` : ""}
     <div class="blackboard"></div>
     <label>${E(lab.control)} <output id="value"></output><input id="parameter" type="range" min="${lab.min}" max="${lab.max}" value="${n}"></label>
     <label>Position<input id="position" type="range" min="0" max="100" value="${frame}"></label>

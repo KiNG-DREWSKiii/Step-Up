@@ -600,5 +600,500 @@ return absent`,
     for (const lab of Object.values(labs))
       if (lab.model === labs[id].model)
         lab.guide = { target, position, prompt, reason };
+  // Course experiments keep the same model/position interface as the original decks.
+  labs.tangent = { ...labs.chain };
+  labs.primitive = { ...labs.rectangles };
+  labs.phasor = { ...labs.phase };
+  labs.cascade = { ...labs.fractions };
+  register(
+    "bounds",
+    "Walk the real domain",
+    "Shift c",
+    1,
+    5,
+    3,
+    "Slide c to move the start of √(x−c). The marker travels only over real inputs through x=10.",
+    (n, t) => {
+      const x = n + (10 - n) * t,
+        y = Math.sqrt(x - n);
+      return plot(
+        [0, 10, -0.5, 3.5],
+        [curve((u) => Math.sqrt(u - n), n, 10)],
+        x,
+        y,
+        `x = ${fmt(x)} · output ${fmt(y)}`,
+      );
+    },
+  );
+  register(
+    "limit",
+    "Shrink a secant",
+    "Anchor a",
+    1,
+    4,
+    2,
+    "Blue is x². Gold connects a to a+h. At the center, the two points merge and gold shows the limiting tangent.",
+    (n, t) => {
+      const h = 2 * t - 1,
+        x = n + h,
+        m = 2 * n + h;
+      return plot(
+        [0, 5, -2, 26],
+        [
+          curve((u) => u * u, 0, 5),
+          curve((u) => n * n + (u - n) * m, n - 1, n + 1),
+        ],
+        x,
+        x * x,
+        `h = ${fmt(h)} · ${h === 0 ? "limiting slope" : "secant slope"} ${fmt(m)}`,
+      );
+    },
+  );
+  register(
+    "join",
+    "Match a piecewise boundary",
+    "Offset k",
+    0,
+    6,
+    2,
+    "Use 2x+1 below x=3 and x+k from 3 onward. Blue approaches 7 without including it. Gold owns the boundary.",
+    (n, t) => {
+      const x = t * 6,
+        y = x < 3 ? 2 * x + 1 : x + n;
+      return plot(
+        [0, 6, 0, 13],
+        [curve((u) => 2 * u + 1, 0, 3), curve((u) => u + n, 3, 6)],
+        x,
+        y,
+        `x = ${fmt(x)} · f(x) = ${fmt(y)} · jump size ${Math.abs(n - 4)}`,
+      );
+    },
+  );
+  register(
+    "geometric",
+    "Collect a train of pulses",
+    "Ratio denominator",
+    2,
+    6,
+    3,
+    "The first pulse has 24 mJ. Each pulse divides the previous energy by the denominator. Gold marks the infinite sum.",
+    (n, t) => {
+      const k = Math.round(10 * t),
+        total = (24 * n) / (n - 1),
+        points = Array.from({ length: 11 }, (_, i) => [
+          i,
+          total * (1 - n ** -i),
+        ]);
+      return plot(
+        [0, 10, 0, 50],
+        [
+          points,
+          [
+            [0, total],
+            [10, total],
+          ],
+        ],
+        k,
+        points[k][1],
+        `${k} pulses · collected ${fmt(points[k][1])} mJ · remaining ${fmt(total - points[k][1])} mJ`,
+      );
+    },
+  );
+  register(
+    "decouple",
+    "Separate a shared mode",
+    "Initial imbalance",
+    1,
+    8,
+    4,
+    "Start with sum 16. Blue and gold show x and y. Green is their difference, which falls faster than the sum.",
+    (n, t) => {
+      const f = (u, sign) =>
+          (16 * Math.exp(-u) + sign * n * Math.exp(-3 * u)) / 2,
+        x = 3 * t;
+      return plot(
+        [0, 3, 0, 13],
+        [
+          curve((u) => f(u, 1), 0, 3),
+          curve((u) => f(u, -1), 0, 3),
+          curve((u) => n * Math.exp(-3 * u), 0, 3),
+        ],
+        x,
+        f(x, 1),
+        `${fmt(x)} s · x = ${fmt(f(x, 1))} · y = ${fmt(f(x, -1))}`,
+      );
+    },
+  );
+  register(
+    "interval testmean",
+    "Compare sampling intervals",
+    "Square root of sample size",
+    1,
+    10,
+    3,
+    "Mean 14 mm, population SD 3 mm. Blue and green bound the central 95% interval as the sample grows from 1 to 100. Gold marks 12 mm. Position moves along the selected interval.",
+    (n, t) => {
+      const edge = (k, sign) => 14 + (sign * 5.88) / Math.sqrt(k),
+        x = n * n,
+        y = edge(x, 2 * t - 1);
+      return plot(
+        [0, 100, 7, 21],
+        [
+          Array.from({ length: 100 }, (_, i) => [i + 1, edge(i + 1, -1)]),
+          [
+            [0, 12],
+            [100, 12],
+          ],
+          Array.from({ length: 100 }, (_, i) => [i + 1, edge(i + 1, 1)]),
+        ],
+        x,
+        y,
+        `n = ${x} · [${fmt(edge(x, -1))}, ${fmt(edge(x, 1))}] mm · z = ${fmt((2 * n) / 3)}`,
+      );
+    },
+  );
+  register(
+    "ohm mesh equivalent sources",
+    "Load a real source",
+    "Load resistance (Ω)",
+    1,
+    12,
+    2,
+    "A 12 V ideal source in series with 4 Ω drives the load. Blue shows load power. Position compares the selected load with a smaller one, including an ideal short at zero.",
+    (n, t) => {
+      const x = n * t,
+        f = (r) => (144 * r) / (4 + r) ** 2;
+      return plot(
+        [0, 12, 0, 10],
+        [curve(f, 0, 12)],
+        x,
+        f(x),
+        `R = ${fmt(x)} Ω · I = ${fmt(12 / (4 + x))} A · load ${fmt(f(x))} W`,
+      );
+    },
+  );
+  register(
+    "inductor",
+    "Switch a coil",
+    "Inductance (H)",
+    1,
+    6,
+    3,
+    "Across a 12 V step with 2 Ω in series, blue shows current in amperes. Gold marks the steady limit.",
+    (n, t) => {
+      const x = 6 * t,
+        f = (u) => -6 * Math.expm1((-2 * u) / n);
+      return plot(
+        [0, 6, 0, 7],
+        [
+          curve(f, 0, 6),
+          [
+            [0, 6],
+            [6, 6],
+          ],
+        ],
+        x,
+        f(x),
+        `${fmt(x)} s · ${fmt(f(x))} A · slope ${fmt((12 * Math.exp((-2 * x) / n)) / n)} A/s`,
+      );
+    },
+  );
+  register(
+    "damping",
+    "Move through critical damping",
+    "Resistance (Ω)",
+    2,
+    14,
+    6,
+    "L=1 H and C=1/25 F. Start at unit normalized charge with zero current. Watch the source-free response over 3 seconds.",
+    (n, t) => {
+      const a = n / 2,
+        d = Math.sqrt(Math.abs(25 - a * a)),
+        x = 3 * t;
+      const f = (u) =>
+        Math.exp(-a * u) *
+        (a === 5
+          ? 1 + a * u
+          : a < 5
+            ? Math.cos(d * u) + (a * Math.sin(d * u)) / d
+            : Math.cosh(d * u) + (a * Math.sinh(d * u)) / d);
+      return plot(
+        [0, 3, -1, 1.1],
+        [curve(f, 0, 3)],
+        x,
+        f(x),
+        `${a === 5 ? "Critical" : a < 5 ? "Underdamped" : "Overdamped"} · ${fmt(x)} s · q/q₀ = ${fmt(f(x))}`,
+      );
+    },
+  );
+  register(
+    "spectrum",
+    "Inspect the spectrum",
+    "Pulse width (s)",
+    1,
+    5,
+    2,
+    "A centered 1 V pulse gives a real signed transform. Change duration and compare the height at DC and the first positive zero.",
+    (n, t) => {
+      const x = t * 2,
+        f = (u) => (u === 0 ? n : Math.sin(Math.PI * n * u) / (Math.PI * u));
+      return plot(
+        [0, 2, -2, 5.5],
+        [curve(f, 0, 2)],
+        x,
+        f(x),
+        `${fmt(x)} Hz · ${fmt(f(x))} V·s · first null ${fmt(1 / n)} Hz`,
+      );
+    },
+  );
+  trace(
+    "branch",
+    "Follow a conditional",
+    "Threshold",
+    1,
+    6,
+    3,
+    "Visit 1 through 6. Add the index through the threshold, otherwise subtract one.",
+    (n) => {
+      let s = 0,
+        rows = ["total = 0"];
+      for (let i = 1; i <= 6; i++) {
+        const before = s;
+        s += i <= n ? i : -1;
+        rows.push(
+          `i = ${i} · ${i <= n} · ${before} ${i <= n ? "+ " + i : "− 1"} = ${s}`,
+        );
+      }
+      return rows;
+    },
+  );
+  trace(
+    "invariant",
+    "Check a prefix invariant",
+    "Passes",
+    2,
+    8,
+    4,
+    "Each outer pass i runs i increments. Compare the accumulated count to the proposed invariant.",
+    (n) => {
+      let s = 0,
+        rows = ["Before pass 1 · count 0"];
+      for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= i; j++) s++;
+        rows.push(`Pass ${i} · count ${s} · predicted ${(i * (i + 1)) / 2}`);
+      }
+      return rows;
+    },
+  );
+  trace(
+    "stack",
+    "Reverse a block",
+    "Transfers",
+    2,
+    6,
+    3,
+    "Move items from A to B one by one, then pop B. The top is on the right.",
+    (n) => {
+      const a = [1, 2, 3, 4, 5, 6],
+        b = [],
+        state = () => `A [${a}] · B [${b}]`,
+        rows = [state()];
+      for (let i = 0; i < n; i++) {
+        b.push(a.pop());
+        rows.push(state());
+      }
+      rows.push(`pop ${b.pop()} · ${state()}`);
+      return rows;
+    },
+  );
+  trace(
+    "list",
+    "Save a successor",
+    "Cut after node",
+    1,
+    5,
+    2,
+    "Move the suffix of a chain to the front while keeping every node reachable.",
+    (n) => {
+      const a = [1, 2, 3, 4, 5, 6],
+        b = a.splice(n);
+      return [
+        "head → 1 → 2 → 3 → 4 → 5 → 6 → null",
+        `save node ${b[0]}`,
+        `${n}.next ← null`,
+        "6.next ← 1",
+        `head → ${b.concat(a).join(" → ")} → null`,
+      ];
+    },
+  );
+  trace(
+    "heap",
+    "Sift a new key",
+    "Inserted key",
+    1,
+    9,
+    2,
+    "Follow the inserted key in level order. Swap with the parent only for a strict violation.",
+    (n) => {
+      const h = [3, 5, 8, 7, 9, 10, n],
+        rows = [`append · ${h}`];
+      let i = h.length - 1;
+      while (i) {
+        let j = Math.floor((i - 1) / 2);
+        if (h[j] <= h[i]) break;
+        [h[i], h[j]] = [h[j], h[i]];
+        rows.push(`swap ${i} with ${j} · ${h}`);
+        i = j;
+      }
+      rows.push(`stop at ${i} · ${h}`);
+      return rows;
+    },
+  );
+  trace(
+    "probing",
+    "Probe an occupied table",
+    "Key",
+    5,
+    14,
+    7,
+    "Five slots start with 5 and 6 at indices 0 and 1. Use key mod 5 then advance with wraparound. Stop on a match or vacancy.",
+    (n) => {
+      const a = [5, 6, null, null, null],
+        rows = [];
+      let i = n % 5;
+      while (a[i] !== null && a[i] !== n) {
+        rows.push(`${i} holds ${a[i]} · advance`);
+        i = (i + 1) % 5;
+      }
+      rows.push(`${a[i] === null ? "insert" : "match"} at ${i}`);
+      return rows;
+    },
+  );
+  trace(
+    "breadth edges",
+    "Discover vertices once",
+    "Shared leaves",
+    1,
+    5,
+    2,
+    "S points to A and B. Both point to the same numbered leaves in ascending order. Mark when enqueuing.",
+    (n) => {
+      const q = ["S"],
+        seen = new Set(q),
+        rows = ["queue [S]"];
+      while (q.length) {
+        const v = q.shift(),
+          next =
+            v === "S"
+              ? ["A", "B"]
+              : ["A", "B"].includes(v)
+                ? Array.from({ length: n }, (_, i) => i + 1)
+                : [];
+        for (const u of next)
+          if (!seen.has(u)) {
+            seen.add(u);
+            q.push(u);
+          }
+        rows.push(`visit ${v} · queue [${q}]`);
+      }
+      return rows;
+    },
+  );
+  for (const [id, target, position, prompt, reason] of [
+    [
+      "inversions",
+      6,
+      100,
+      "Set the first key to 6. Predict the swaps, then run to the end.",
+      "Six crosses three smaller entries and three crosses two. Each swap removes exactly one inversion.",
+    ],
+    [
+      "limit",
+      3,
+      50,
+      "For a = 3, move to zero offset. Predict the limiting slope.",
+      "The extra h vanishes from 2a+h. This is a limit even though division by zero is undefined.",
+    ],
+    [
+      "join",
+      4,
+      50,
+      "Find the offset that closes the jump, then inspect the midpoint.",
+      "The assigned right value now equals the left limit, but the slopes differ.",
+    ],
+    [
+      "geometric",
+      2,
+      20,
+      "Halve each pulse and stop after two. Predict the remaining fraction.",
+      "The remaining train is a quarter-scale copy of the entire train.",
+    ],
+    [
+      "interval",
+      3,
+      50,
+      "Set the sample size to 9. Does the interval include 12 mm?",
+      "The lower endpoint is 12.04 mm. The two-sided test rejects at the corresponding level.",
+    ],
+    [
+      "ohm",
+      4,
+      100,
+      "Set 4 Ω and move to the end. Predict where power peaks.",
+      "The load equals the internal resistance. Increasing current further costs too much terminal voltage.",
+    ],
+    [
+      "inductor",
+      3,
+      25,
+      "Set 3 H. Move to one quarter of the window.",
+      "One time constant has passed. Current has covered about 63% of its final change.",
+    ],
+    [
+      "damping",
+      10,
+      100,
+      "Locate the boundary between real and complex poles at 10 Ω. Compare neighboring responses.",
+      "The characteristic polynomial becomes (s+5)². Its repeated root gives a linear factor times a decaying exponential.",
+    ],
+    [
+      "spectrum",
+      2,
+      25,
+      "Set width to 2 s and inspect 0.5 Hz.",
+      "One full cycle fits in the window. The signed integral cancels.",
+    ],
+    [
+      "breadth",
+      3,
+      100,
+      "Predict how many times leaf 1 enters the queue with three shared leaves. Run to completion.",
+      "A marks each leaf before B scans it. Each leaf enters once.",
+    ],
+    [
+      "heap",
+      1,
+      100,
+      "Insert 1. Predict its position after two swaps.",
+      "The inserted key is smaller than both ancestors. Only the ancestor path changes.",
+    ],
+    [
+      "stack",
+      4,
+      100,
+      "Move four items. Predict the top of B after its final pop.",
+      "The pop removes 3, exposing 4. The earlier pushes remain in reverse order.",
+    ],
+    [
+      "branch",
+      3,
+      100,
+      "Choose threshold 3 and predict the final total.",
+      "The first three visits contribute six. Three later visits each subtract one.",
+    ],
+  ])
+    for (const lab of Object.values(labs))
+      if (lab.model === labs[id].model)
+        lab.guide = { target, position, prompt, reason };
   return labs;
 })();

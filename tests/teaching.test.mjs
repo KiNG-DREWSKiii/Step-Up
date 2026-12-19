@@ -156,6 +156,62 @@ test("Mathematical invariants across every control value and 101 positions", () 
             id,
           );
         switch (id) {
+          case "bounds":
+            close(y * y, x - n);
+            break;
+          case "limit":
+            close(y, x ** 2);
+            close((l[1][100][1] - l[1][0][1]) / 2, x + n);
+            break;
+          case "join":
+            close(y, x < 3 ? 1 + 2 * x : n + x);
+            break;
+          case "geometric":
+            close(
+              y,
+              Array.from({ length: x }, (_, i) => 24 / n ** i).reduce(
+                (a, b) => a + b,
+                0,
+              ),
+            );
+            break;
+          case "decouple":
+            close(y + l[1][k][1], 16 * Math.exp(-x));
+            close(y - l[1][k][1], l[2][k][1]);
+            break;
+          case "interval":
+            close(x, n * n);
+            close(l[2][x - 1][1] - l[0][x - 1][1], (2 * 1.96 * 3) / n);
+            close(y, l[0][x - 1][1] * (1 - t) + l[2][x - 1][1] * t);
+            break;
+          case "ohm":
+            close(y, x * (12 / (4 + x)) ** 2);
+            assert.ok(y <= 9 + 1e-10);
+            break;
+          case "inductor":
+            close(12 - 2 * y, 12 * Math.exp((-2 * x) / n));
+            break;
+          case "damping": {
+            // Independent normalized state transition by Taylor recurrence.
+            let q = 1,
+              v = 0;
+            for (let step = 0; step < 30; step++) {
+              let u = q,
+                w = v;
+              for (let j = 1; j <= 20; j++) {
+                const dt = x / (30 * j);
+                [u, w] = [w * dt, (-25 * u - n * w) * dt];
+                q += u;
+                v += w;
+              }
+            }
+            close(y, q);
+            break;
+          }
+          case "spectrum":
+            close(x * y * Math.PI, Math.sin(Math.PI * x * n));
+            if (!x) close(y, n);
+            break;
           case "fit":
             close(y, 3 + (n / 10) * (x - 1));
             close(d.error, 1.5 + 2 * (n / 10 - 1.5) ** 2);
@@ -220,7 +276,7 @@ test("Mathematical invariants across every control value and 101 positions", () 
         }
       }
   }
-  assert.equal(models.size, 19);
+  assert.equal(models.size, 36);
 });
 test("Execution traces agree with independent end states and intermediate invariants", () => {
   for (const id of [
@@ -296,4 +352,71 @@ test("Integer splitting and subset trace at every capacity", () => {
       for (let i = n; i >= w; i--) dp[i] = Math.max(dp[i], dp[i - w] + v);
     assert.ok(S.explore.knapsack.model(n, 1).readout.endsWith("best " + dp[n]));
   }
+});
+
+test("Core execution states for every lab parameter", () => {
+  const rows = (id, n) => S.explore[id].model(n, 1).rows;
+  for (let n = 1; n <= 6; n++) {
+    const r = rows("branch", n);
+    for (let i = 1; i <= 6; i++) {
+      const k = Math.min(n, i);
+      assert.ok(r[i].endsWith("= " + ((k * (k + 1)) / 2 - (i - k))));
+    }
+    if (n >= 2) {
+      const a = [1, 2, 3, 4, 5, 6],
+        states = rows("stack", n);
+      for (let j = 0; j <= n; j++)
+        assert.equal(
+          states[j],
+          `A [${a.slice(0, 6 - j)}] · B [${a.slice(6 - j).reverse()}]`,
+        );
+      assert.equal(
+        states.at(-1),
+        `pop ${7 - n} · A [${a.slice(0, 6 - n)}] · B [${a.slice(7 - n).reverse()}]`,
+      );
+    }
+    if (n <= 5) {
+      const state = rows("list", n);
+      assert.equal(state[1], "save node " + (n + 1));
+      assert.equal(state[2], n + ".next ← null");
+      assert.equal(
+        state.at(-1),
+        "head → " +
+          Array.from({ length: 6 }, (_, i) => ((i + n) % 6) + 1).join(" → ") +
+          " → null",
+      );
+      const bfs = rows("breadth", n),
+        leaves = Array.from({ length: n }, (_, i) => i + 1);
+      assert.deepEqual(Array.from(bfs), [
+        "queue [S]",
+        "visit S · queue [A,B]",
+        `visit A · queue [B,${leaves}]`,
+        `visit B · queue [${leaves}]`,
+        ...leaves.map((v) => `visit ${v} · queue [${leaves.slice(v)}]`),
+      ]);
+    }
+  }
+  for (let n = 2; n <= 8; n++)
+    for (let i = 1; i <= n; i++)
+      assert.equal(
+        rows("invariant", n)[i],
+        `Pass ${i} · count ${(i * (i + 1)) / 2} · predicted ${(i * (i + 1)) / 2}`,
+      );
+  for (let n = 1; n <= 9; n++) {
+    const h = rows("heap", n),
+      result =
+        n < 3
+          ? [n, 5, 3, 7, 9, 10, 8]
+          : n < 8
+            ? [3, 5, n, 7, 9, 10, 8]
+            : [3, 5, 8, 7, 9, 10, n];
+    assert.ok(h.at(-1).endsWith(" · " + result));
+    assert.equal(h.length, n < 3 ? 4 : n < 8 ? 3 : 2);
+    if (n < 8) assert.equal(h[1], `swap 6 with 2 · 3,5,${n},7,9,10,8`);
+  }
+  for (let n = 5; n <= 14; n++)
+    assert.equal(
+      rows("probing", n).at(-1),
+      n < 7 ? "match at " + (n - 5) : "insert at " + Math.max(2, n % 5),
+    );
 });
