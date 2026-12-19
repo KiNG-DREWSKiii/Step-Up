@@ -12,6 +12,81 @@ def solve(problem):
     if "maximum compression" in problem or "Denote the two rates" in problem:
         return reference(problem)
     n = [int(v) for v in re.findall('[0-9]+', problem)]
+    if problem.startswith("On the closed input"):
+        low,hi,start=n
+        assert low<=start<=hi
+        return [[start,hi-start,math.sqrt(hi-start)]],""
+    if problem.startswith("A sensor records"):
+        energy,one,r=n
+        assert r>one==1
+        pulses=[Fraction(energy,r**k) for k in range(4)]
+        return [[float(pulses[1]),float(pulses[3]),float(Fraction(energy*r,r-1)-sum(pulses[:3]))]],"mJ"
+    if problem.startswith("Use ordered basis"):
+        x,y=n[-2:]
+        c,d=next((i/2,j/2) for i in range(40) for j in range(40) if i+j==2*x and i-j==2*y)
+        return [[c,d,c*c+d*d]],""
+    if problem.startswith("For x′ ="):
+        p,r,x,y,t=n
+        assert p==r==2
+        # Matrix exponential via even and odd powers of the exchange matrix
+        u=math.log(t)
+        a,b=[exp(-p*u)*(i*math.cosh(u)+j*math.sinh(u)) for i,j in [(x,y),(y,x)]]
+        return [[x+y,a+b,a-b,a]],""
+    if problem.startswith("A bag has"):
+        a,b,win,fee=n
+        draws=[win]*a+[0]*b
+        return [[a/len(draws),sum(draws)/len(draws),sum(v-fee for v in draws)/len(draws)]],"credits"
+    if problem.startswith("For ") and "independent normal readings" in problem:
+        size,sd,mean,one,part=n
+        se=math.sqrt(size*sd**2/size**2)
+        w=se*(one+part/100)
+        return [[se,w,mean+w]],"mm"
+    if problem.startswith("Start total"):
+        lo,end,k=n
+        deltas=[i if i<=k else -1 for i in range(lo,end+1)]
+        return [[sum(deltas[:k]),deltas.count(-1),sum(deltas)]],""
+    if problem.startswith("Push labels"):
+        lo,end,times=n
+        a=list(range(lo,end+1));b=[]
+        for _ in range(times):b.append(a.pop())
+        return [[a[-1],b.pop(),b[-1]]],""
+    if problem.startswith("An outer loop"):
+        lo,end,k,start=n
+        def count(m):return sum(1 for i in range(lo,m+1) for _ in range(start,i+1))
+        return [[count(k),count(end),count(2*end)-count(end)]],""
+    if problem.startswith("Two clockwise"):
+        shared,l,r,v=n
+        parallel=1/(1/r+1/shared)
+        source=v/(l+parallel)
+        voltage=v-l*source
+        return [[voltage/r/source,source,voltage/shared]],"A"
+    if problem.startswith("A node connects through separate"):
+        r,a,b=n
+        v=(a/r+b/r)/(3/r)
+        return [[(a/r)/(3/r),v,v**2/r]],"W"
+    if problem.startswith("A source-free series"):
+        import cmath
+        L,R,one,q=n
+        z=(-R+cmath.sqrt(R*R-4*L*q/one))/(2*L)
+        assert z.imag>0 and z.real<0
+        return [[-z.real,abs(z)**2,z.imag]],"rad/s"
+    if problem.startswith("An RMS"):
+        v,im,r,x=n
+        z=complex(r,x)
+        i=complex(v,im)/z
+        return [[abs(z)**2,i.real,i.imag]],"A"
+    if problem.startswith("x(t) is unity"):
+        lo,hi,a,d=n
+        times=[(x+d)/a for x in range(lo,hi+1)]
+        return [[min(times),max(times),max(times)-min(times)]],"s"
+    if problem.startswith("A centered rectangular"):
+        import cmath
+        v,width,two=n
+        def area(f):
+            z=-two*1j*pi*f
+            return v*(cmath.exp(z*width/2)-cmath.exp(-z*width/2))/z
+        f=next(j/(100*width) for j in range(1,102) if abs(area(j/(100*width)))<1e-9)
+        return [[v*width,area(.25).imag,f]],"Hz"
     if problem.startswith("Positive integers x="):
         x,d=n
         while x>=d:x-=d
@@ -156,7 +231,7 @@ def solve(problem):
         assert period == 2 and 1 < w < 16
         pairs=[(a*math.cos(i*pi/32),b*math.sin(w*i*pi/32)) for i in range(64)]
         return [[sum(2*x*y for x,y in pairs)/64,sum((x+y)**2 for x,y in pairs)/64]], ""
-    if problem.startswith("A node connects"):
+    if problem.startswith("A node connects to"):
         v,r,s = n
         assert min(r,s)>0
         out=v*s/(r+s)

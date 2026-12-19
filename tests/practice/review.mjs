@@ -39,7 +39,7 @@ for (const t of S.academic.all) {
         hints,
       ]),
     );
-    if (refs) assert.equal(ex.paths.length, refs[ex.seed][0].length);
+    if (refs) assert.equal(ex.paths.length, refs[ex.seed][0].length,ex.problem);
     for (const [r, path] of ex.paths.entries()) {
       const ref = refs?.[ex.seed][0][r];
       if (ref) {

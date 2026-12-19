@@ -2,20 +2,66 @@ const { PI: pi, sqrt, exp, log, sin, cos, atan, hypot } = Math;
 const sum = (n, f) =>
   Array.from({ length: n }, (_, i) => f(i)).reduce((x, y) => x + y, 0);
 export default {
-  scope:(a,b)=>[b+a,2*b+2*a,2*(b+a)-b],
-  "round-robin":(a,b)=>[a,a+a,b+a,a+(a-1)],
-  "splice-list":(a,b)=>[a+1,b-a,b],
-  sift:(a,b)=>[b,Math.floor((b-1)/2),10*(Math.floor((b-1)/2)+1)],
-  edges:(a,b)=>[b*b,a+a,b*b-a-a],
-  breadth:(a,b)=>[a,b+a-1,a+a*b],
-  "binary-locate":(a,b)=>{
-    const find=(arr)=>{let m=Math.floor(arr.length/2);return arr[m]===a?1:1+find(arr[m]<a?arr.slice(m+1):arr.slice(0,m))};
-    return [Math.floor(b/2),find(Array.from({length:b},(_,i)=>i))]},
-  gates:(a,b)=>{const all=Array.from({length:b+1},(_,i)=>i),even=all.filter(i=>i%2===0);return [even.length,even.filter(i=>i<a).length,all.filter(i=>i<a||i%2===0).length]},
-  fit:(a,b)=>[b+a+1,a,b+1,b+1+3*a],
-  loss:(a,b)=>[2-b,(1-a)+2*(2-b),0.5+0.1*a+0.2*b],
-  matvec:(a,b)=>[b+a,2-b,Math.hypot(a+b,2-b)**2],
-  divider:(a,b)=>[3+a,b/(3+a),b/(1+a/3)],
+  bounds: (a, b) => [a, b - a, Math.sqrt(b - a)],
+  geometric: (a, b) => [b / a, b / a ** 3, b / (a ** 3 - a ** 2)],
+  span: (a, b) => [(b + a) / 2, (b - a) / 2, ((b + a) ** 2 + (b - a) ** 2) / 4],
+  decouple: (a, b) => [
+    a + b,
+    (a + b) / 2,
+    (b - a) / 8,
+    ((b + a) / 2 + (b - a) / 8) / 2,
+  ],
+  payout: (a, b) => [
+    a / (b + a),
+    (12 * a) / (a + b),
+    (10 * a - 2 * b) / (a + b),
+  ],
+  interval: (a, b) => [3 / a, 5.88 / a, b + 5.88 / a],
+  branch: (a, b) => [(a * (a + 1)) / 2, b - a, (a * (a + 3)) / 2 - b],
+  stack: (a, b) => [b - a, b - a + 1, b - a + 2],
+  invariant: (a, b) => [
+    (a * (a + 1)) / 2,
+    (b * (b + 1)) / 2,
+    b * (2 * b + 1) - (b * (b + 1)) / 2,
+  ],
+  mesh: (a, b) => [1 / 2, (2 * b) / (2 * a + 1), b / (2 * a + 1)],
+  sources: (a, b) => [a / 3, a / 3 + b / 3, 3 * ((a + b) / 9) ** 2],
+  damping: (a, b) => [a, a * a + b, Math.sqrt(b)],
+  phasor: (a, b) => [a * a + 4, b / (a + 4 / a), -b / (2 + (a * a) / 2)],
+  warp: (a, b) => [1 / a, b / a + 1 / a, b / a],
+  spectrum: (a, b) => [b * a, 0, 1 / a],
+  scope: (a, b) => [b + a, 2 * b + 2 * a, 2 * (b + a) - b],
+  "round-robin": (a, b) => [a, a + a, b + a, a + (a - 1)],
+  "splice-list": (a, b) => [a + 1, b - a, b],
+  sift: (a, b) => [
+    b,
+    Math.floor((b - 1) / 2),
+    10 * (Math.floor((b - 1) / 2) + 1),
+  ],
+  edges: (a, b) => [b * b, a + a, b * b - a - a],
+  breadth: (a, b) => [a, b + a - 1, a + a * b],
+  "binary-locate": (a, b) => {
+    const find = (arr) => {
+      let m = Math.floor(arr.length / 2);
+      return arr[m] === a
+        ? 1
+        : 1 + find(arr[m] < a ? arr.slice(m + 1) : arr.slice(0, m));
+    };
+    return [Math.floor(b / 2), find(Array.from({ length: b }, (_, i) => i))];
+  },
+  gates: (a, b) => {
+    const all = Array.from({ length: b + 1 }, (_, i) => i),
+      even = all.filter((i) => i % 2 === 0);
+    return [
+      even.length,
+      even.filter((i) => i < a).length,
+      all.filter((i) => i < a || i % 2 === 0).length,
+    ];
+  },
+  fit: (a, b) => [b + a + 1, a, b + 1, b + 1 + 3 * a],
+  loss: (a, b) => [2 - b, 1 - a + 2 * (2 - b), 0.5 + 0.1 * a + 0.2 * b],
+  matvec: (a, b) => [b + a, 2 - b, Math.hypot(a + b, 2 - b) ** 2],
+  divider: (a, b) => [3 + a, b / (3 + a), b / (1 + a / 3)],
   basis: (a, b) => [b + a, b - a, 0.5, b ** 3 + 3 * b * a * a],
   stokes: (a, b) => [a + a, 2 * a * 0.8, 2 * a * pi * b * b * 0.8],
   greedy: (a, b) => [2 * b - (a + b - 1), 2 + b - a, 2, b - a],

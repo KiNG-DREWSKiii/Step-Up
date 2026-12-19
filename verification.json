@@ -1047,6 +1047,126 @@
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
+  "bounds": {
+    "version": "e7115b0607ee4f5f74a327e113e251f23b39454c044e5cfe2308047842ed174a",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "geometric": {
+    "version": "7a4f2b8082426c0bddee559b8ac712f7c86fb41bb6e2eac64868a9a6b80e911b",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "span": {
+    "version": "e6597884fe05537bbdaa2eccad1b2cd202d0196346a6de349962d9fd8ac6f41c",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "decouple": {
+    "version": "e8baac1b78e76b54582e2963fd0aefb0945d01bd5e3f86c58619673d29d66a5c",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "payout": {
+    "version": "16761f4bd1682a4f782f17a033c3dfbc89a9753202cb41a3784f8872532cc210",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "interval": {
+    "version": "11f55a908a9a5b7759f5853c6130df3053e909f05f5767ead62594bbe576f247",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "branch": {
+    "version": "dc5d6e7d5f60caf0f0820141e7537660861a517af0cf1a23116f876d6d902e32",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "stack": {
+    "version": "8ddb1128cee0a15bf000675ecec8c420a1e254404734589be0d889fdf52747ca",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "invariant": {
+    "version": "c031c9ca3dfe4841a264ca05ffc6bc406128e37c1d381983b286b23882b712ce",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "mesh": {
+    "version": "f91c6d9fd57292d73b1218ac754d3848a492fe57e9d85c796a18f79f93508d25",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "sources": {
+    "version": "11a233203d7562a97b5446d8d8d81eec93dca6117508a6054b94efa4bc9c5317",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "damping": {
+    "version": "010acf11030dcdcaa4502b4a0cd2e484e13bc16e67f7666b89911ab39ec55a95",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "phasor": {
+    "version": "00d83aab97236d1db96b575ecb4c8bf30de0f5fd4bbef117a3ca4196e3002d06",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "warp": {
+    "version": "871440c9596fa12686a2ed4786cd5375f99d619df77ba6043d6df7af06283eec",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "spectrum": {
+    "version": "f0086a8c2b78f8cc0853ea904f05f1210eefd87374662fffce09e36fa9eb0b5c",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
   "summit-dose": {
     "version": "5f664ee7466fb06844b0ab5203c61eab813681c1eadb8457b0b837c511741fc2",
     "seeds": 25,
