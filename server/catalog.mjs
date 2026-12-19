@@ -12,6 +12,7 @@ for (const name of [
   "practice/graph",
   "practice/alternatives",
   "practice/pilot",
+  "practice/applied",
   "practice/mastery",
   "practice/tactics",
   "practice/capstones",

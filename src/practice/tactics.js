@@ -177,6 +177,8 @@ StepUp.training = (() => {
     "The common interval runs from the larger lower bound to the smaller upper bound, if these bounds are ordered.",
     "triangle shift overlap polar logparts",
   );
+  tactic("State and ownership","Which quantities belong to each object before the next operation?","Updating an unrelated object or reusing a discarded entry.","Write the state before and after one operation.","scope round-robin splice-list sift edges breadth binary-locate gates");
+  tactic("Weighted inputs","Which inputs contribute to the measured output, and with what weights?","Ignoring the scale or sign of an input.","Form a sum of weighted contributions before interpreting it.","fit loss matvec divider");
   const sequences = [
     [
       "substitution",

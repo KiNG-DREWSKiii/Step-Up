@@ -50,6 +50,7 @@ StepUp.practice = (() => {
             "fifo",
             "probing",
             "knapsack",
+            "round-robin","splice-list","sift","edges","breadth","binary-locate","gates",
             "routing",
             "bipartite",
             "union",

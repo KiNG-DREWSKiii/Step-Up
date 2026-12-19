@@ -35,6 +35,7 @@ StepUp.mastery = (() => {
     skills[id] = skill;
   }
   const prerequisites = {
+    scope:"remainder", "round-robin":"fifo","splice-list":"indexing",sift:"tree",edges:"indexing",breadth:"edges","binary-locate":"stride",gates:"union",fit:"variance",loss:"chain",matvec:"dot",divider:"ohm",
     logparts: "substitution",
     "odd-sine": "half-angle",
     improper: "tail",

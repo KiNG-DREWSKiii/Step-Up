@@ -8,6 +8,82 @@ from math import pi, sqrt, exp, log
 
 def reference(q):
     n = [int(x) for x in re.findall("[0-9]+", q)]
+    if q.startswith("Caller x"):
+        x,d=n
+        local=x+d
+        return [[local,local*2,local*2-x]],""
+    if q.startswith("One CPU"):
+        size,arrival,a,second,b=n
+        assert arrival==0 and 0<second<size<a and b==size
+        queue=[("A",a),("B",b)]
+        end={}
+        t=0
+        while queue:
+            label,left=queue.pop(0)
+            used=min(left,size)
+            t+=used
+            if used<left:queue.append((label,left-used))
+            else:end[label]=t
+        return [[end["B"]-b,end["B"],end["A"],end["A"]-a+end["B"]-second-b]],"ticks"
+    if q.startswith("Nodes labeled"):
+        start,m,cut,target,_=n
+        chain=list(range(start,m+1))
+        back=chain[cut:]
+        return [[back[0],len(back),(back+chain[:cut]).index(target)+1]],""
+    if q.startswith("A binary min-heap"):
+        import heapq
+        size,step,_,end,new=n
+        keys=list(range(step,end+1,step))
+        assert len(keys)==size
+        heapq.heappush(keys,new)
+        return [[size,(size+1)//2-1,keys[-1]]],""
+    if q.startswith("A simple undirected"):
+        v,e=n
+        return [[v**2,2*e,v**2-2*e]],"bytes"
+    if q.startswith("In a directed graph S"):
+        hubs,leaves=n
+        queue=list(range(hubs))
+        seen=set(queue)
+        count=hubs
+        for j in range(hubs):
+            queue.pop(0)
+            for k in range(hubs,hubs+leaves):
+                count+=1
+                if k not in seen:queue.append(k);seen.add(k)
+            if not j:after=len(queue)
+        return [[hubs,after,count]],""
+    if q.startswith("Search sorted keys"):
+        lo,last,key,_,hi,den=n
+        assert last+1==hi and den==2
+        guesses=[]
+        while lo<hi:
+            mid=(lo+hi)//2
+            guesses.append(mid)
+            if mid==key:break
+            if mid<key:lo=mid+1
+            else:hi=mid
+        return [[guesses[0],len(guesses)]],""
+    if q.startswith("For each integer"):
+        start,end,k=n
+        evens=set(range(start,end+1,2))
+        below=set(range(k))
+        return [[len(evens),len(evens&below),len(evens|below)]],""
+    if q.startswith("Fit y ="):
+        x=n[::2][:3];y=n[1::2]
+        m,c=statistics.linear_regression(x,y)
+        return [[statistics.mean(y),m,c,c+m*n[-1]]],""
+    if q.startswith("A predictor"):
+        _,a,_,b,w,_,_=n
+        f=lambda x:((x-a)**2+(2*x-b)**2)/2
+        slope=(f(w+1)-f(w-1))/2
+        return [[2*w-b,slope,w-slope/10]],""
+    if q.startswith("Apply the matrix with rows"):
+        _,a,_,_,b,_=n
+        y=[b+a,2-b]
+        return [[*y,sum(i*i for i in y)]],""
+    if q.startswith("A ") and "meter draws no current" in q:
+        v,r,s=n
+        return [[r+s,v/(r+s),v/(1+r/s)]],"V"
     if q.startswith("Find lim as"):
         x, k, r, c = n
         assert x == r and r*r == k
