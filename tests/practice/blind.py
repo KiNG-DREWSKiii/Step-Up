@@ -51,6 +51,10 @@ def solve(problem):
         for _ in range(pops):
             if stack:stack.pop();cost+=1
         return [[cost,len(stack),cost+len(stack)]],""
+    if problem.startswith("Capacity ") and "Two items" in problem:
+        capacity,a,u,b,v=n
+        choices=[(i*a+j*b,i*u+j*v) for i in (0,1) for j in (0,1)]
+        return [[a+b,capacity-a,max(val for w,val in choices if w<=capacity)]],""
     if problem.startswith("Coins have denominations"):
         *coins,v=n
         left=v;count=0

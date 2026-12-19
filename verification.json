@@ -755,7 +755,7 @@
     "version": "d8673d9ff8063f07aa1498a8741faca25e84ed0011ef50cca8bcd1b484cc0c85",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
