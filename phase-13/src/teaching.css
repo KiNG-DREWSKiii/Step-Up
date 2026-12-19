@@ -1,0 +1,167 @@
+.deck {
+  max-width: 780px;
+  margin: auto;
+}
+.deck h1 {
+  margin: 0.35em 0 0.6em;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+.deck .heading,
+.chapters,
+.road > div {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.deck .heading,
+.road > div {
+  justify-content: space-between;
+}
+.chapters {
+  margin-bottom: 1rem;
+  gap: 0.28rem;
+}
+.chapters button {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 8px;
+  font-size: 0.91rem;
+  border-radius: 9px;
+}
+.chapters [aria-current],
+#bookmark[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--mint);
+  border-color: var(--mint);
+  font-weight: 700;
+}
+.slide {
+  padding: clamp(15px, 3vw, 32px);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.slide h2 {
+  margin-top: 0;
+  line-height: 1.26;
+}
+.slide:focus {
+  outline: none;
+}
+.pager,
+.pathIntro,
+.road {
+  margin: 1rem 0;
+}
+#knowledge input,
+#pathChoice {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0.5rem;
+}
+#knowledge button {
+  display: block;
+  margin-top: 1rem;
+}
+.derivation li {
+  padding: 0.65rem;
+  border-radius: 8px;
+}
+.derivation [aria-current] {
+  background: var(--soft);
+  border-left: 3px solid var(--mint);
+}
+.blackboard {
+  background: #0b1c31;
+  color: #e6f6ff;
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.blackboard svg {
+  width: 100%;
+  display: block;
+}
+.trace {
+  text-align: left;
+  font: 1rem/1.7 monospace;
+  white-space: pre-wrap;
+}
+.trace .current {
+  background: #174954;
+  color: #9bffe0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+}
+#experiment label {
+  display: block;
+  margin: 0.6rem auto;
+}
+#experiment input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  accent-color: var(--mint);
+}
+.road .tile {
+  flex: 1 1 200px;
+}
+.road label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.road input {
+  width: 20px;
+  height: 20px;
+}
+#context {
+  flex-wrap: wrap;
+}
+#problemReturn {
+  margin-left: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .derivation [aria-current] {
+    animation: derive 0.24s ease-out;
+  }
+  @keyframes derive {
+    from {
+      opacity: 0.55;
+      transform: translateY(5px);
+    }
+  }
+}
+#experiment pre {
+  white-space: pre-wrap;
+  padding: 1rem;
+  background: var(--soft);
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+.trace {
+  min-height: 9.5rem;
+}
+#experiment summary {
+  min-height: 44px;
+}
+
+.deck form label, #lookup {
+  display: block;
+  margin-block: .8rem;
+}
+.deck form select, .deck form input, #lookup {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  min-width: 0;
+  margin-top: .4rem;
+}
+#articles, .deck .panel { overflow-wrap: anywhere; }
+#articles summary { padding-block: .5rem; }
+#articles details[open] summary { font-weight: 700; }
+#proof { display: block; width: 100%; font: inherit; margin-block: .5rem; }
