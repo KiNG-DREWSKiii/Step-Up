@@ -1,6 +1,93 @@
 // Prerequisites are suggestions. No completion gates. Check answers use exact integers.
 StepUp.teaching = (() => {
   const checks = {
+    affine: [
+      "A line joins (1,4) to (3,10). What is f(2)?",
+      7,
+      "Locate the midpoint in both coordinates.",
+    ],
+    dot: ["Find (3,−2)·(4,5).", 2, "Add signed products."],
+    matvec: [
+      "Rows (1,1) and (3,−1) act on (2,4). Second output?",
+      2,
+      "Use only the second row.",
+    ],
+    variance: [
+      "Sample variance of 1, 4, 7?",
+      9,
+      "Average first and divide the squared total by two.",
+    ],
+    fit: [
+      "Fit (0,2), (1,4), (2,8). Give the slope.",
+      3,
+      "The center input has zero weight in the numerator.",
+    ],
+    loss: [
+      "For one sample (3,4) at w = 2, find L′.",
+      6,
+      "Multiply prediction minus target by input.",
+    ],
+    gates: [
+      "How many integers 1 through 6 are odd OR below 3?",
+      4,
+      "Take the union of both sets.",
+    ],
+    list: [
+      "Rotate 1 → 2 → 3 → 4 after node 1. Which label is third?",
+      4,
+      "Write the suffix before the old prefix.",
+    ],
+    heap: [
+      "Append 1 to [4,8,6]. What key ends at index 3?",
+      8,
+      "Trace the first swap.",
+    ],
+    edges: [
+      "Six vertices form a simple cycle. How many neighbor entries?",
+      12,
+      "Count each vertex’s two neighbors.",
+    ],
+    breadth: [
+      "Add S→C to the example. How many hops now reach D on a shortest route?",
+      2,
+      "Rebuild the first layer.",
+    ],
+    divider: [
+      "12 V across 1 kΩ above 3 kΩ. Output in volts?",
+      9,
+      "Use the lower fraction of the total resistance.",
+    ],
+    logs: ["Solve ln(x) = 0 for x.", 1, "Exponentiate both sides."],
+    directional: [
+      "At the same point find the slope along (0,1).",
+      3,
+      "Select the vertical partial.",
+    ],
+    newton: [
+      "For x² − 12 from 2, what is the next estimate?",
+      4,
+      "Divide the residual by twice the input.",
+    ],
+    oscillator: [
+      "Same spring and mass, initial position zero and velocity +4 m/s. Amplitude in metres?",
+      2,
+      "Divide speed by angular frequency.",
+    ],
+    diode: [
+      "At 3.7 V with the same diode and 1 kΩ, give current in mA.",
+      3,
+      "Subtract the drop before dividing.",
+    ],
+    feedback: [
+      "Unity negative feedback with G = 4/(s+3). Closed pole in inverse seconds?",
+      -7,
+      "Add the two rates before finding the zero.",
+    ],
+    carnot: [
+      "At 800 K and 200 K with 100 J input, maximum work in joules?",
+      75,
+      "Subtract the minimum rejected heat.",
+    ],
     substitution: ["If u = x³, what is du/dx at 2?", 12, "Evaluate 3x²."],
     parts: [
       "Take u = x and dv = eˣ dx. What is du/dx?",
@@ -285,6 +372,27 @@ StepUp.teaching = (() => {
     ],
   };
   const needs = {
+    affine: "balance",
+    dot: "affine",
+    matvec: "dot",
+    variance: "binomial",
+    fit: "affine variance matvec",
+    loss: "fit chain",
+    gates: "remainder",
+    list: "indexing",
+    heap: "tree indexing",
+    edges: "list",
+    breadth: "edges fifo",
+    divider: "balance",
+    logs: "affine",
+    directional: "chain dot",
+    newton: "chain",
+    oscillator: "identity chain",
+    diode: "divider",
+    feedback: "forcing",
+    carnot: "balance",
+    chain: "affine",
+    projection: "dot",
     factor: "balance",
     fractions: "factor balance",
     division: "factor",
@@ -335,14 +443,14 @@ StepUp.teaching = (() => {
       "Artificial intelligence fundamentals",
       "Fit and evaluate a binary classifier",
       "Algebra and proportions",
-      "binomial logit chain gradient backprop fscore",
+      "balance affine chain logs dot matvec binomial variance fit loss gradient logit fscore backprop",
       "Choose a fault detection threshold.",
     ],
     [
       "Software development",
       "Trace programs and compare search strategies",
       "Whole numbers",
-      "remainder stride functions indexing recursive search inversions fifo tree probing amortized greedy knapsack routing signed pipeline cache schedule",
+      "remainder gates stride functions indexing list recursive search inversions fifo tree heap probing edges breadth amortized greedy knapsack routing signed pipeline cache schedule",
       "Predict the cost of a work queue.",
     ],
     [
@@ -356,21 +464,21 @@ StepUp.teaching = (() => {
       "Electronics and embedded systems",
       "Connect bits and memory to a sensor response",
       "Arithmetic and units",
-      "signed indexing cache node storage conjugate phase",
+      "remainder gates signed stride indexing cache divider diode node storage conjugate phase",
       "Estimate a sensor settling time.",
     ],
     [
       "Robotics",
       "Resolve forces and reason about motion and control",
       "Coordinates and units",
-      "projection torque momentum forcing eigen routing",
+      "projection torque momentum oscillator forcing feedback eigen routing",
       "Plan a path with changing loads.",
     ],
     [
       "Quantitative computing",
       "Accumulate and optimize numerical estimates",
       "Algebra",
-      "stride prefix binomial rectangles taylor gradient",
+      "stride prefix binomial variance affine chain rectangles taylor newton dot directional gradient",
       "Choose an update size in a numerical model.",
     ],
     [
@@ -395,9 +503,6 @@ StepUp.teaching = (() => {
     use,
   }));
   const extra = {
-    schedule: ["Operating Systems", "Scheduling"],
-    functions: ["Programming I", "Functions"],
-    search: ["Algorithms", "Searching"],
     amortized: ["Algorithms", "Complexity"],
   };
   const prerequisites = (id) => (needs[id] || "").split(" ").filter(Boolean);

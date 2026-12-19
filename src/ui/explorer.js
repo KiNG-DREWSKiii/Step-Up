@@ -9,6 +9,7 @@ StepUp.explorer = (lab, state, save) => {
     timer;
   root.innerHTML = `<h2>${E(lab.label)}</h2><p>${E(lab.caption)}</p>
     ${lab.model(n, 0).code ? `<details><summary>Follow the pseudocode</summary><pre>${E(lab.model(n, 0).code)}</pre></details>` : ""}
+    ${lab.guide ? `<details><summary>Try an experiment</summary><p>${E(lab.guide.prompt)}</p><p id="finding" role="status"></p></details>` : ""}
     <div class="blackboard"></div>
     <label>${E(lab.control)} <output id="value"></output><input id="parameter" type="range" min="${lab.min}" max="${lab.max}" value="${n}"></label>
     <label>Position<input id="position" type="range" min="0" max="100" value="${frame}"></label>
@@ -17,6 +18,17 @@ StepUp.explorer = (lab, state, save) => {
     play = $("#play");
   function draw() {
     const data = lab.model(n, frame / 100);
+    const g = lab.guide;
+    if (g)
+      $("#finding").textContent =
+        n === g.target && (g.position === null || frame === g.position)
+          ? g.reason
+          : "Position " +
+            frame +
+            "% · " +
+            (n === g.target
+              ? "Explore the curve or trace."
+              : "Try changing " + lab.control.toLowerCase() + ".");
     $("#position").value = frame;
     $("#value").textContent = n;
     $("#position").setAttribute("aria-valuetext", data.readout);
@@ -52,7 +64,16 @@ StepUp.explorer = (lab, state, save) => {
         ${axes.map((z) => `<polyline stroke="#778ca6" stroke-width="1.6" points="${points(z)}"/>`).join("")}
         ${data.areas.map((z, i) => `<polygon stroke="#ffd27c" fill="#ffd27c" fill-opacity="${data.mass && i === data.x ? 0.9 : 0.32}" points="${points(z)}"/>`).join("")}
         ${data.lines.map((z, i) => `<polyline stroke="${colors[i]}" stroke-width="4" stroke-linejoin="round" fill="none" points="${points(z)}"/>`).join("")}
-        <g font-size="22" fill="#dce9ff">${(data.mass?[0,1,2,3,4]:[a,b]).map(u=>`<text x="${xy([u,0])[0]}" y="322" text-anchor="${u===a?"start":u===b?"end":"middle"}">${Number(u.toFixed(2))}</text>`).join("")}</g>
+        ${(data.samples || [])
+          .map(
+            ([u, v]) =>
+              `<polyline points="${points([
+                [u, v],
+                [u, data.lines[0][u * 50][1]],
+              ])}" stroke="#ffd27c" stroke-width="3"/><circle cx="${xy([u, v])[0]}" cy="${xy([u, v])[1]}" r="6" fill="#ffd27c"/>`,
+          )
+          .join("")}
+        <g font-size="22" fill="#dce9ff">${(data.mass ? [0, 1, 2, 3, 4] : [a, b]).map((u) => `<text x="${xy([u, 0])[0]}" y="322" text-anchor="${u === a ? "start" : u === b ? "end" : "middle"}">${Number(u.toFixed(2))}</text>`).join("")}</g>
         <circle cx="${x}" cy="${y}" r="7" stroke="#0d1824" stroke-width="2" fill="white"/></svg>`;
     }
     board.innerHTML =

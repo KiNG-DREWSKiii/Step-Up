@@ -7,6 +7,25 @@ const close = (a, b) =>
 test("Lesson checks, authored prerequisites, paths and placement links", () => {
   const ids = new Set(S.library.modules.map((m) => m.id));
   const answers = {
+    affine: (4 + 10) / 2,
+    dot: 12 - 10,
+    matvec: 6 - 4,
+    variance: 18 / 2,
+    fit: (8 - 2) / 2,
+    loss: 3 * (6 - 4),
+    gates: new Set([1, 3, 5, 1, 2]).size,
+    list: [2, 3, 4, 1][2],
+    heap: 8,
+    edges: 6 * 2,
+    breadth: 2,
+    divider: (12 * 3) / 4,
+    logs: Math.exp(0),
+    directional: 3,
+    newton: 2 + 8 / 4,
+    oscillator: 4 / 2,
+    diode: Math.round(3.7 - 0.7),
+    feedback: -(3 + 4),
+    carnot: 100 * (1 - 200 / 800),
     substitution: 3 * 2 ** 2,
     parts: 1,
     repeated: 3,
@@ -111,6 +130,10 @@ test("Mathematical invariants across every control value and 101 positions", () 
             id,
           );
         switch (id) {
+          case "fit":
+            close(y, 3 + (n / 10) * (x - 1));
+            close(d.error, 1.5 + 2 * (n / 10 - 1.5) ** 2);
+            break;
           case "chain":
             close(y, n * x * x);
             close((l[1][100][1] - l[1][0][1]) / 0.9, 2 * n * x);
@@ -171,7 +194,7 @@ test("Mathematical invariants across every control value and 101 positions", () 
         }
       }
   }
-  assert.equal(models.size, 18);
+  assert.equal(models.size, 19);
 });
 test("Execution traces agree with independent end states and intermediate invariants", () => {
   for (const id of [

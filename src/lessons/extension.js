@@ -36,7 +36,7 @@
   add(
     "functions",
     "Separate a call from its result",
-    "recursive",
+    "scope recursive",
     "A call lends a function values and a place to return to. Each invocation owns its local names.",
     "double(n) = n + n",
     "Evaluate the argument before entering the function. Replace the call with its returned value and continue the caller’s expression.",
@@ -87,7 +87,7 @@
   add(
     "search",
     "Halve a sorted search space",
-    "stride",
+    "binary-locate stride",
     "A comparison with the middle item can eliminate a whole side of a sorted array.",
     "mid = floor((lo + hi)/2)",
     "Keep a half-open interval [lo,hi). If the middle item is too small, everything to its left is too small too. Otherwise retain only smaller indices if the middle is too large.",
@@ -172,7 +172,7 @@
   add(
     "schedule",
     "Share a processor fairly",
-    "fifo",
+    "round-robin fifo",
     "A runnable process is a task waiting for CPU time. A timer lets the scheduler rotate a ready queue.",
     "turn = min(quantum, remaining work)",
     "Run the front job for one turn. Subtract service from its remaining work and append it only if unfinished.",

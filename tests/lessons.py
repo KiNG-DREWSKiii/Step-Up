@@ -137,6 +137,38 @@ verify("gradient",(x-s.Rational(3,4)*s.diff(x*x,x)).subs(x,-2),1)
 verify("conjugate",(3+s.I)/(1+s.I),2-s.I)
 verify("expectation",abs(2*s.I)**2/s.Integer(5),s.Rational(4,5))
 verify("interference",s.Rational(2*600*1000,300000),4)
+verify("affine",s.interpolate([(1,2),(5,10)],x).subs(x,3),6)
+verify("dot",s.Matrix([2,-3]).dot(s.Matrix([4,1])),5)
+assert s.Matrix([[1,2],[-1,1]])*s.Matrix([2,3])==s.Matrix([8,1])
+verify("matvec",2*(-1)+3,1)
+verify("variance",sum((i-4)**2 for i in (2,4,6))//2,4)
+X=s.Matrix([[0,1],[1,1],[2,1]])
+beta=X.solve_least_squares(s.Matrix([1,4,4]))
+assert list(beta)==[s.Rational(3,2)]*2
+verify("fit",sum(beta),3)
+L=((x-2)**2+(2*x-6)**2)/2
+assert L.subs(x,2)==2 and s.diff(L,x).subs(x,2)==-4
+verify("loss",L.subs(x,s.Rational(12,5)),s.Rational(4,5))
+verify("gates",sum(i%2==0 or i>2 for i in range(6)),5)
+verify("list",("ABCDE"[2:]+"ABCDE"[:2]).index("B")+1,5)
+import heapq
+h=[3,7,5,9]
+heapq.heappush(h,2)
+assert h==[2,3,5,9,7]
+verify("heap",h[-1],7)
+verify("edges",sum(abs(i-j)!=1 for i in range(5) for j in range(5)),17)
+G=s.Matrix([[0,1,1,0,0],[0,0,0,1,0],[0,0,0,1,0],[0,0,0,0,1],[0]*5])
+verify("breadth",next(i for i in range(5) if (G**i)[0,4]),3)
+verify("divider",s.solve((9-x)/2-x,x)[0],3)
+verify("logs",s.integrate(1/(x*(2+s.log(x))),(x,1,s.E)),s.log(s.Rational(3,2)))
+verify("directional",s.diff((2+3*x/5)**2+3*(1+4*x/5),x).subs(x,0),s.Rational(24,5))
+verify("newton",s.solve(-1+4*(x-2),x)[0]**2-5,s.Rational(1,16))
+f=3*s.sin(2*x)
+assert s.diff(f,x).subs(x,0)==6 and 2*s.diff(f,x,2)+8*f==0
+verify("oscillator",f.subs(x,s.pi/4),3)
+verify("diode",s.solve(2*x+s.Rational(7,10)-5,x)[0],s.Rational(43,20))
+verify("feedback",s.solve(s.cancel(1+3/(x+2)),x)[0],-5)
+verify("carnot",900-s.solve(x/300-s.Rational(900,600),x)[0],450)
 assert len(modules)==len(checks)
 ledger={m["id"]:dict(version=m["version"],reference=checks[m["id"]],sha256=hashlib.sha256(json.dumps(m,sort_keys=True).encode()).hexdigest(),pedagogy="human review pending") for m in modules}
 file=Path("lesson-verification.json")

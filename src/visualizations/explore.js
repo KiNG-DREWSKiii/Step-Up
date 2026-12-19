@@ -499,5 +499,106 @@ return absent`,
       return rows;
     },
   );
+  register(
+    "fit loss",
+    "Fit the sensor readings",
+    "Slope in tenths",
+    0,
+    40,
+    10,
+    "For (0,1), (1,4), (2,4), every line goes through (1,3). This chooses the best intercept for each slope. Gold segments show vertical errors. Sweep the marker to predict a reading.",
+    (n, t) => {
+      const m = n / 10,
+        f = (x) => 3 + m * (x - 1),
+        samples = [
+          [0, 1],
+          [1, 4],
+          [2, 4],
+        ],
+        x = 2 * t,
+        error = samples.reduce((s, [u, v]) => s + (v - f(u)) ** 2, 0);
+      return {
+        ...plot(
+          [0, 2, -2, 8],
+          [curve(f, 0, 2)],
+          x,
+          f(x),
+          `m = ${m}, b = ${fmt(f(0))} · f(${fmt(x)}) = ${fmt(f(x))} · squared error sum = ${fmt(error)}`,
+        ),
+        samples,
+        error,
+      };
+    },
+  );
+  labs.matvec = { ...labs.eigen };
+  // Targets describe reproducible observations, never mastery evidence.
+  for (const [id, target, position, prompt, reason] of [
+    [
+      "chain",
+      3,
+      50,
+      "Set a to 3. Find the horizontal tangent.",
+      "At x = 0 the derivative 6x vanishes even though the curve bends.",
+    ],
+    [
+      "rectangles",
+      24,
+      100,
+      "Compare full sums with 1 strip and then 24.",
+      "Right endpoints overestimate this increasing curve. Narrow strips reduce the excess above 8/3.",
+    ],
+    [
+      "eigen",
+      4,
+      25,
+      "With scale 4, find the first upward vertical vector.",
+      "The horizontal component vanishes. The vertical direction has eigenvalue 1.",
+    ],
+    [
+      "storage",
+      4,
+      25,
+      "Set 4 kΩ. Stop at one time constant.",
+      "4 kΩ times 1 μF gives 4 ms. The capacitor reaches 6(1−exp(−1)) volts.",
+    ],
+    [
+      "harmonics",
+      3,
+      25,
+      "Set n to 3. Inspect one quarter cycle.",
+      "At π/2 the added sine is −1 before scaling. The sum falls to 1/2.",
+    ],
+    [
+      "search",
+      6,
+      100,
+      "Search for 6. Follow the final interval.",
+      "The lower and upper bounds meet. The insertion position lies between 5 and 7.",
+    ],
+    [
+      "binomial",
+      50,
+      50,
+      "For fair trials accumulate through two successes.",
+      "The first three counts total 1+4+6 outcomes out of 16.",
+    ],
+    [
+      "gradient",
+      100,
+      100,
+      "Use 100 percent and run to the end.",
+      "Each update subtracts twice x. Sign alternates and loss stays fixed.",
+    ],
+    [
+      "fit",
+      15,
+      null,
+      "Find the slope giving the smallest squared error sum. Compare its neighbors.",
+      "At 1.5 the residuals sum to zero and their dot product with inputs is zero. Positive curvature guarantees the minimum.",
+    ],
+  ])
+    for (const lab of Object.values(labs))
+      if (lab.model === labs[id].model)
+        lab.guide = { target, position, prompt, reason };
   return labs;
 })();
