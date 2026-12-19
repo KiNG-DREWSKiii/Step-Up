@@ -951,6 +951,102 @@
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
+  "scope": {
+    "version": "b0ecb28c6bae0d5f25e9200cc004a8df425755e3e991b3bdc536cbd897503248",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "round-robin": {
+    "version": "0398d0e8a5a385dede9201229a57d24ac360282154d41c89a5d4eb2297d275e1",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "splice-list": {
+    "version": "b9b9965e2e2f11109beed1381a72ee00659bb54c5c39d2d7ec5f90ec83d1d63b",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "sift": {
+    "version": "8841e09952eda647bbefa6d6b04c64e37ae2c4b58583c57a5e12236cd623b210",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "edges": {
+    "version": "bd7fbc645450d38932d7fda2a59fd2489bfb21e8ec9ec96f1686ea8dc02359eb",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "breadth": {
+    "version": "d0650031453f035e7c381985b6fb1a22ddef65287cff582d037b71d4f0122173",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "binary-locate": {
+    "version": "3f4860d7f18e990df8b29fe699efb7bd13747abadb66c6df7ebede975fba8493",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "gates": {
+    "version": "d800137e99452fc9fb00ac20cee0189e92b3eefd838ee09e67871138722e1f9d",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "fit": {
+    "version": "bdbe89098ae1d83701dedb7e1330474f3503dd2e1e409a5f335b3925ec1cef57",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "loss": {
+    "version": "7a590b4c9a1fd60295d94dd668c50d92608bf2c71f80843d6eaa3af5f998f4d6",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "matvec": {
+    "version": "28a52d124e1924510c392a1727b51d44f50d70d4c1b67ef5231a2ced438e60e2",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
+  "divider": {
+    "version": "a813d1326ee795d3ad776dd7e3f70db6a9ea6add849dab64d1f8323d950c5062",
+    "seeds": 25,
+    "routes": 1,
+    "math": "printed prompt + reference grid",
+    "choices": "pass",
+    "hints": "structure passed, human review pending"
+  },
   "summit-dose": {
     "version": "5f664ee7466fb06844b0ab5203c61eab813681c1eadb8457b0b837c511741fc2",
     "seeds": 25,
