@@ -138,7 +138,7 @@ StepUp.teacher = (() => {
           0,
           3,
         );
-        content = `<h2>Where it travels</h2><p>${E(m.connections)}</p><h3>${extra[id] ? "Related practice · " : ""}${E(t.topic)}</h3><div class="actions">${practice(skill, false)}${practice(skill)}${StepUp.workshop.related(id)}</div>
+        content = `<h2>Where it travels</h2><p>${E(m.connections)}</p><h3>${extra[id] || StepUp.teaching.relatedOnly.has(id) ? "Related practice · " : ""}${E(t.topic)}</h3><div class="actions">${practice(skill, false)}${practice(skill)}${StepUp.workshop.related(id)}</div>
           ${suggested.length ? `<h3>Next lessons</h3><div class="actions">${suggested.map(link).join("")}</div>` : ""}
           <p>${r.passed ? "Check passed." : "Check optional."} Independent evidence comes from solving a practice problem without help.</p>${btn("Explore paths", "nav:goals")}`;
       } else
@@ -158,7 +158,7 @@ StepUp.teacher = (() => {
         <div class="chapters" role="group" aria-label="Lesson slides">${steps.map((s, k) => `<button data-step="${k}" ${k === i ? 'aria-current="step"' : ""}>${s}</button>`).join("")}</div>
         <section class="panel slide" tabindex="-1" aria-label="${name}">${content}</section>
         <div class="heading pager"><button id="prevSlide" ${!i ? "disabled" : ""}>‹ Previous</button>${i < steps.length - 1 ? `<button class="primary" id="nextSlide">Next · ${steps[i + 1]} ›</button>` : btn("My repertoire", "nav:skills")}</div></article>`;
-      if(name==="Check") StepUp.reasonUI.mount(id,$(".slide"));
+      if (name === "Check") StepUp.reasonUI.mount(id, $(".slide"));
       const go = (k) => {
         r.slide = k;
         paint(false);
@@ -229,7 +229,9 @@ StepUp.teacher = (() => {
       (id) =>
         !book[id]?.known &&
         !book[id]?.passed &&
-        (extra[id] || known(get(id).skills[0]) !== "Demonstrated"),
+        (extra[id] ||
+          StepUp.teaching.relatedOnly.has(id) ||
+          known(get(id).skills[0]) !== "Demonstrated"),
     );
     const revisit = p.sessions
       .slice()

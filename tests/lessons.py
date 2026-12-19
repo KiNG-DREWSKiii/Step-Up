@@ -226,6 +226,86 @@ core("stability",s.expand((x+3)*(x*x+4)),x**3+3*x**2+4*x+12,4*5,s.sqrt(9))
 core("ratios",15*3//5,9,28*3//4,6//2+6//3)
 core("powers",160//(2**3),20,9//3,s.log(16,2))
 core("circle",abs(-4-3*s.I),5,abs(5+12*s.I),s.re(s.I*(2+7*s.I)))
+# Independent references for Phase 14 examples and paired probes.
+def depth(name,value,expected,left,right):
+    core(name,s.nsimplify(value),s.nsimplify(expected),int(left),int(right))
+depth("notation",math.prod(range(2,5))-sum(range(2,5)),15,sum(2*i for i in range(1,4)),math.prod(range(3,6)))
+depth("sets",len({1,2,3}|{2,3,4,5}),5,5+6-3,6+8-10)
+depth("logic",sum(k<5 and k%2 for k in range(1,7)),2,sum(k<=3 and k%2==0 for k in range(1,6)),len(["forward","backward"]))
+depth("order",sum((k-2)/(k+1)<=0 for k in range(-20,20) if k!=-1),3,min(k for k in range(10) if -2*k<-6),len(range(5)))
+depth("inverse",max(s.solve((x-2)**2-25,x)),7,min(s.solve((x-2)**2-16,x)),s.solve(3*x-12,x)[0])
+depth("arc",s.asin(s.sin(5*pi/6)),pi/6,s.acos(s.cos(4*pi/3))*180/pi,s.atan(s.tan(3*pi/4))*180/pi)
+pole=2/(x-3)
+assert [s.limit(pole,x,3,dir=d) for d in ['-','+']]==[-s.oo,s.oo]
+depth("infinity",s.solve(pole-100,x)[0]-3,s.Rational(1,50),pole.subs(x,s.Rational(29,10)),pole.subs(x,s.Rational(301,100)))
+depth("implicit",s.diff(s.sqrt(25-x*x),x).subs(x,3),-s.Rational(3,4),-2,s.diff(12/x,x).subs(x,2))
+depth("optimum",max(w*(48-6*w) for w in range(9)),96,max(range(9),key=lambda w:w*(80-10*w)),max(w*(10-w) for w in range(11)))
+depth("comparison",s.limit(x*x*(3*x+1)/(x**3+2),x,s.oo),3,s.limit((5*x+2)/x,x,s.oo),5-2)
+depth("ratioTest",s.limit((x+1)**2/(3*x**2),x,s.oo),s.Rational(1,3),s.limit(4*x/(x+2),x,s.oo),s.limit(x*x/(x+1)**2,x,s.oo))
+assert s.summation(1/j,(j,1,s.oo))==s.oo
+depth("endpoints",sum(range(2,6)),14,max(range(3,9)),9+1)
+assert 0<math.exp(.5)-13/8<1/24
+depth("remainderBound",2*s.Rational(1,2)**3/s.factorial(3),s.Rational(1,24),math.factorial(4),2**3)
+depth("sector",integral((3*x)**2/2,2),12,integral(18*x*x,1),8//2)
+A=s.Matrix([[1,2],[2,4]])
+assert A.row_join(s.Matrix([5,11])).rank()>A.rank()
+depth("rank",len(A.nullspace()),1,6-4,len(s.solve([x-1,x-4],x)))
+U=s.Matrix([[1,1],[1,1],[0,1]])
+Z=s.Matrix([6,2,3])
+r=Z-U*U.solve_least_squares(Z)
+assert U.T*r==s.zeros(2,1)
+depth("orthogonal",r.dot(r),8,s.sqrt(4**2+5**2-4**2),(2+6)//2)
+depth("svd",sum(s.Matrix([[3,4],[0,0]]).singular_values()),5,s.sqrt(49),s.eye(3).rank())
+y=s.symbols("y")
+F=x*x+x*y+y*y
+assert s.diff(F,x)==2*x+y and s.diff(F,y)==x+2*y
+depth("potential",F.subs({x:2,y:3}),19,s.diff(3*y*y,y).subs(y,2),F.subs({x:1,y:2}))
+f=x*s.sin(2*x)/4
+assert s.simplify(s.diff(f,x,2)+4*f-s.cos(2*x))==0 and f.subs(x,0)==s.diff(f,x).subs(x,0)==0
+depth("resonant",f.subs(x,pi/4),pi/16,2*3,s.diff(x*s.sin(4*x),x,2).subs(x,0))
+D=s.Matrix([[-1,1],[0,-1]])
+depth("defective",(D.exp()*s.Matrix([1,2]))[0],3/s.E,4,s.simplify(s.exp(2)*((D*2).exp()*s.Matrix([2,3]))[0]))
+coeff=lambda a,b,n:s.diff(b*s.exp(a*x*x/2),x,n).subs(x,0)/s.factorial(n)
+depth("seriesode",coeff(2,6,4),3,coeff(4,5,2),coeff(4,5,3))
+depth("counting",math.comb(5,3),10,math.comb(6,2),math.perm(4,2))
+assert s.Rational(3,4)**2/4==s.Rational(9,64)
+depth("waiting",s.summation(j*s.Rational(3,4)**(j-1)/4,(j,1,s.oo)),4,5,3-1)
+from statistics import correlation
+depth("joint",correlation([0]*4+[1]*4,[0]*3+[1,0]+[1]*3),.5,100*3//4,6//(3*2))
+depth("student",20+2306/1000*3/3,22.306,16-1,10//5)
+depth("powerTest",1-s.Rational(19,20)**4,s.Rational(18549375,100000000),10//5,100//2)
+post=x**5*(1-x)**3
+depth("posterior",integral(post*x,1)/integral(post,1),s.Rational(3,5),2+5,4*100//10)
+arr=[int("12")];alias=arr;copy=arr[:];alias[0]+=3;alias=[1]
+depth("mutation",sum(arr+alias+copy),28,4,int("09",10)+3)
+from collections import deque
+q=deque([7]);q.popleft();q.extend([4,9])
+depth("queue",q[-1],9,2,deque([3,8,5])[1])
+depth("deleted",[(4+k)%5 for k in range(5)].index(1)+1,3,(6+2)%7,len(set((5+k)%9 for k in range(9))))
+def cost(n,target):
+    lo,hi,c=0,n,0
+    while lo<hi:
+        m=(lo+hi)//2;c+=1
+        if target==m:return c
+        if target<m:hi=m
+        else:lo=m+1
+depth("average",s.Rational(sum(cost(7,i) for i in range(7)),7),s.Rational(17,7),sum(range(1,12))//11,max(cost(15,i) for i in range(15)))
+depth("dependent",2/(2/4+.25*2),2,6//2,8//2)
+depth("initial",6-4*s.exp(-s.log(2)),4,(8+2)//2,6*2//2)
+power=10*(3-4j).conjugate()
+depth("watts",power.real/abs(power),.6,80,(5*(2-3j).conjugate()).imag)
+depth("ports",s.Matrix([[8,2],[2,4]]).det()/4,7,9,-8//4)
+edges=[s.solve(x-16/x-t,x) for t in [-2,2]]
+depth("bandwidth",max(edges[1])-max(edges[0]),2,12//3,24//4)
+depth("piecewise",integral(x,2,s.Rational(3,2)),s.Rational(7,8),1/integral(x,1),2+1)
+depth("roc",integral((s.exp(-x)-s.exp(-3*x))/2,s.oo),s.Rational(1,3),-5,max(-7,-2))
+assert all(s.trigsimp(s.cos(2*pi*7*k/10)-s.cos(2*pi*3*k/10))==0 for k in range(10))
+depth("reconstruct",10-7,3,12-9,s.limit(s.sin(pi*x)/(pi*x),x,0))
+assert s.expand((x+2)*(x+8)+13)==s.expand((x+5)**2+4)
+depth("locus",s.solve(s.discriminant((x+2)*(x+8)+y,x),y)[0],9,(7-1)**2//4,-(4+8)//2)
+depth("margin",180-135,45,180-150,0-(-8))
+depth("state",s.solve(8-4*x,x)[0],2,15//5,s.Matrix([[0,1],[-5,-6]]).trace())
+depth("pid",2*2+(3+.5*2)+(2-1)/.5,10,3/.5,7-2)
 assert len(modules)==len(checks)
 ledger={m["id"]:dict(version=m["version"],reference=checks[m["id"]],sha256=hashlib.sha256(json.dumps(m,sort_keys=True).encode()).hexdigest(),pedagogy="human review pending") for m in modules}
 file=Path("lesson-verification.json")

@@ -44,8 +44,10 @@ const applications = {
   inversions: "sort",
 };
 export function coverage({ generated, lessons, fixed, blind }) {
-  const direct = lessons.filter((m) =>
-    generated.some((t) => m.skills[0] === t.id),
+  const direct = lessons.filter(
+    (m) =>
+      !S.teaching.relatedOnly.has(m.id) &&
+      generated.some((t) => m.skills[0] === t.id),
   );
   const all = (fn) => direct.length > 0 && direct.every(fn);
   const prior = direct.flatMap((m) =>

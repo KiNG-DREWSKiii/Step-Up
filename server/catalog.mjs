@@ -29,6 +29,7 @@ for (const name of [
   "lessons/applied",
   "lessons/teaching",
   "lessons/core",
+  "lessons/depth",
   "lessons/reasoning",
   "lessons/projects",
   "visualizations/explore",

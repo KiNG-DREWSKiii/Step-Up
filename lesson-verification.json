@@ -658,5 +658,263 @@
     "reference": "5",
     "sha256": "71987045791150b4a2336946f5b037bf17a33cdd8b0a62904379f652807c7025",
     "pedagogy": "human review pending"
+  },
+  "notation": {
+    "version": 1,
+    "reference": "15",
+    "sha256": "6f73cf42932c01af0edbc03ccfdc4878bafc31fb270995708287315f9562101c",
+    "pedagogy": "human review pending"
+  },
+  "sets": {
+    "version": 1,
+    "reference": "5",
+    "sha256": "055192b7f44af0a80f92d83ece61b1da19f41c46ae9f3983d76a8b20100df0ae",
+    "pedagogy": "human review pending"
+  },
+  "logic": {
+    "version": 1,
+    "reference": "2",
+    "sha256": "b017932026b6a4d26fc08cb81cc115b42000b056c5cb8cab1a68918e57455f0d",
+    "pedagogy": "human review pending"
+  },
+  "order": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "e46c0dfd7938b0d65d9cf1940c7f74a6f0ecc163438a463371d95db2bb85458a",
+    "pedagogy": "human review pending"
+  },
+  "inverse": {
+    "version": 1,
+    "reference": "7",
+    "sha256": "1c215ff626cb4bff20ed307e97fa8ee5994a1ead7d36b24bc648d4776c24c284",
+    "pedagogy": "human review pending"
+  },
+  "arc": {
+    "version": 1,
+    "reference": "pi/6",
+    "sha256": "a8a08a3278d5ca42227c3ba96ea489d5a9f28273a90fdb88eec91079a7ed372f",
+    "pedagogy": "human review pending"
+  },
+  "infinity": {
+    "version": 1,
+    "reference": "1/50",
+    "sha256": "25e4cb6a8929a7c91aa2d4dda0e7bbc7930f07d0b9fa11ad23f5ed4924887622",
+    "pedagogy": "human review pending"
+  },
+  "implicit": {
+    "version": 1,
+    "reference": "-3/4",
+    "sha256": "8d35f04cf8fe8f45dd1bb3f0f5dbb87a0144ab3dbbcb82ec6dcb46f3fc276bf7",
+    "pedagogy": "human review pending"
+  },
+  "optimum": {
+    "version": 1,
+    "reference": "96",
+    "sha256": "5e155d5700bdfcb04d9e33d57cca2a2cdb6e724d6fd844a9d66a6fc4d5434fcc",
+    "pedagogy": "human review pending"
+  },
+  "comparison": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "caab9ccdf0c1f8dedcbac56f61f1c6335f5ccead733b502d0eac4c2a8570f4e2",
+    "pedagogy": "human review pending"
+  },
+  "ratioTest": {
+    "version": 1,
+    "reference": "1/3",
+    "sha256": "61a25c9962ac43abb8f52fbdba8c6792f17f9ac4943c42060d94b062b8bf5e55",
+    "pedagogy": "human review pending"
+  },
+  "endpoints": {
+    "version": 1,
+    "reference": "14",
+    "sha256": "fa5b44094efbec1f279d346c26f49ce5fab28c2990fb3907d87ff8e38438cea9",
+    "pedagogy": "human review pending"
+  },
+  "remainderBound": {
+    "version": 1,
+    "reference": "1/24",
+    "sha256": "157ff5c27645b8929dd782836d2ed56a3bbfe2056a401d94624e1890923557be",
+    "pedagogy": "human review pending"
+  },
+  "sector": {
+    "version": 1,
+    "reference": "12",
+    "sha256": "2b6937d8be0874f23499cb6f883004d1a0dd85f0c704651a1940b9afc211ebfc",
+    "pedagogy": "human review pending"
+  },
+  "rank": {
+    "version": 1,
+    "reference": "1",
+    "sha256": "4d70f1c524b622f72799e49b171349a70798e7a2efb7c7fa1bc992b30876e2f4",
+    "pedagogy": "human review pending"
+  },
+  "orthogonal": {
+    "version": 1,
+    "reference": "8",
+    "sha256": "3bf9acd99ef8f163e691becf962d695991263539fb66ef4980777fa3feb31d57",
+    "pedagogy": "human review pending"
+  },
+  "svd": {
+    "version": 1,
+    "reference": "5",
+    "sha256": "cffedbb6c37d24efa3c3a20e9c95f8b0a0daf7e8ba9e3acbbaad1d8182a898a8",
+    "pedagogy": "human review pending"
+  },
+  "potential": {
+    "version": 1,
+    "reference": "19",
+    "sha256": "f2f38bcd6b55b2d97aa80947b04574ba57cefe24100f584962f5ef6c10bb0cc2",
+    "pedagogy": "human review pending"
+  },
+  "resonant": {
+    "version": 1,
+    "reference": "pi/16",
+    "sha256": "ac34641ebbeb22bb45ea38855159c7ea04e2672112e849c3fb2533b912891f53",
+    "pedagogy": "human review pending"
+  },
+  "defective": {
+    "version": 1,
+    "reference": "3*exp(-1)",
+    "sha256": "2e336c19f22363709e0f7a5fa7aa377043c941007830491c1fc145c933777dc9",
+    "pedagogy": "human review pending"
+  },
+  "seriesode": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "608345b38814bfe4a5e8884bff89c27214c4b2bdb04065f76fd02786f2b7ea58",
+    "pedagogy": "human review pending"
+  },
+  "counting": {
+    "version": 1,
+    "reference": "10",
+    "sha256": "d3cfe82308b29f7d8f764747d328b10a4d63c69b9a1d85fcbacddf35d77bd3b6",
+    "pedagogy": "human review pending"
+  },
+  "waiting": {
+    "version": 1,
+    "reference": "4",
+    "sha256": "07051a2a1e035b9821e9537050a83afb559ad0feb98a5eedf7d10089311dca07",
+    "pedagogy": "human review pending"
+  },
+  "joint": {
+    "version": 1,
+    "reference": "1/2",
+    "sha256": "ef7b5de4c8d3f7eee23ac19b977cb221f452ae3c375de6ea9472c58f0fe0cc6f",
+    "pedagogy": "human review pending"
+  },
+  "student": {
+    "version": 1,
+    "reference": "11153/500",
+    "sha256": "da2195af1d9132bb622328a5703a513e8cec8d9639c133b51fe299980197e56c",
+    "pedagogy": "human review pending"
+  },
+  "powerTest": {
+    "version": 1,
+    "reference": "29679/160000",
+    "sha256": "7e39e2672da85b37c2f22cb555d9819dc733da7ca1dcc8530a683b4b8c495d2d",
+    "pedagogy": "human review pending"
+  },
+  "posterior": {
+    "version": 1,
+    "reference": "3/5",
+    "sha256": "461fcad5176ece139e72a12f08d12ddfa5f14bf0e10d938fb72a2967c903c1f1",
+    "pedagogy": "human review pending"
+  },
+  "mutation": {
+    "version": 1,
+    "reference": "28",
+    "sha256": "2fa76462e0a2a5ec40bb01c3b7c81bc43d23404ac5f731a80761a5609304c6d6",
+    "pedagogy": "human review pending"
+  },
+  "queue": {
+    "version": 1,
+    "reference": "9",
+    "sha256": "a3278205d604b4a218ad52f0af85aaf77340f156804ca570d4804470d7cf0905",
+    "pedagogy": "human review pending"
+  },
+  "deleted": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "0bcd8edeae365e7d1295fb8636c9b816f66e355460a044705fed6b38bad9c5ad",
+    "pedagogy": "human review pending"
+  },
+  "average": {
+    "version": 1,
+    "reference": "17/7",
+    "sha256": "b63a3a3ea8675f9b0ff3622d6a2a5463376658f5007be261de096a134acd55cf",
+    "pedagogy": "human review pending"
+  },
+  "dependent": {
+    "version": 1,
+    "reference": "2",
+    "sha256": "1bef6bf6a7b7f9b93993acad2774bbd1ba1da7e6bac7ca9d5f5c090e7867ede5",
+    "pedagogy": "human review pending"
+  },
+  "initial": {
+    "version": 1,
+    "reference": "4",
+    "sha256": "b033e0822ac29efb7bce4324acc64b1c425667bae58c0e650535c926f4414e49",
+    "pedagogy": "human review pending"
+  },
+  "watts": {
+    "version": 1,
+    "reference": "3/5",
+    "sha256": "9074070c4e648d08cf5acd6f60bf404b30c36a5f51fa7193d93a72826c522859",
+    "pedagogy": "human review pending"
+  },
+  "ports": {
+    "version": 1,
+    "reference": "7",
+    "sha256": "c3b62647527cc0e292f97ec272ee778254595304fe62079cbc749076b666e214",
+    "pedagogy": "human review pending"
+  },
+  "bandwidth": {
+    "version": 1,
+    "reference": "2",
+    "sha256": "5d6cf69df8ce1354db6409d03893d8e5431397092359ea08535c0fdfc69044e8",
+    "pedagogy": "human review pending"
+  },
+  "piecewise": {
+    "version": 1,
+    "reference": "7/8",
+    "sha256": "1b32ea5748d0a8c5f56a32bfadfaef2306fa4e3e01e6462b0a202107188ff8bb",
+    "pedagogy": "human review pending"
+  },
+  "roc": {
+    "version": 1,
+    "reference": "1/3",
+    "sha256": "92b8c561ceb1af6a2aa1ed75b16a02d5a5ca2a5eb969ad808a7c67260379d300",
+    "pedagogy": "human review pending"
+  },
+  "reconstruct": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "87f10a0ec4c529158b6a63ae747ba920ab6531aa0c5e6b1135fddfc7126ecd8c",
+    "pedagogy": "human review pending"
+  },
+  "locus": {
+    "version": 1,
+    "reference": "9",
+    "sha256": "f22f8e3c2a013c6961b6703e4738a992e811ed6d6c4a552b311e092a0b9fa720",
+    "pedagogy": "human review pending"
+  },
+  "margin": {
+    "version": 1,
+    "reference": "45",
+    "sha256": "6142f7d5671bd2e765459343daa70f9d169f9f8df4d8d0f8f618ddf0c4162a8c",
+    "pedagogy": "human review pending"
+  },
+  "state": {
+    "version": 1,
+    "reference": "2",
+    "sha256": "c56af3372235d5ec74a893e76f80f4a3603bd14dab33af9fb0932cb525836cd6",
+    "pedagogy": "human review pending"
+  },
+  "pid": {
+    "version": 1,
+    "reference": "10",
+    "sha256": "51504f8d86e66ceddca5e6a2cefdbd9ab462869cae8b6b426d6e9f05a31bc8df",
+    "pedagogy": "human review pending"
   }
 }
