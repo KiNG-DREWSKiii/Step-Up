@@ -86,7 +86,7 @@ for (const e of examples) {
 
 console.log("\n## Phase 8 unranked capstones\n");
 console.log(
-  "The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 139 structures and 3,475 seeded prompts. Checks sample the original bank.\n",
+  "The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 154 structures and 3,850 seeded prompts. Every generated variant has a question-only reference.\n",
 );
 console.log(
   "| Course | Unit | Challenge | Skill IDs | ID |\n| --- | --- | --- | --- | --- |",
@@ -103,7 +103,7 @@ console.log(
   "Phase 9 began independent printed-prompt verification. The current [version ledger](verification.json) covers every structure, including capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).",
 );
 
-console.log("\n## Phase 12 instructional coverage\n");
+console.log("\n## Phase 13 instructional coverage\n");
 console.log(
   "Each lesson has a separate worked example and a [reference calculation](lesson-verification.json). A link means that the lesson teaches a relevant technique. It does not certify complete instruction for the entire unit. Instructor review is pending for every lesson.\n",
 );
@@ -131,7 +131,7 @@ for (const m of app.library.modules)
   console.log(
     "| [" +
       m.title +
-      "](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/" +
+      "](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/" +
       m.id +
       ") | " +
       m.version +
@@ -142,7 +142,7 @@ for (const m of app.library.modules)
 console.log(
   "\nAll lessons have a separate integer check. Interactive labs are listed by unit below. Selected fixed exercise types also link to lessons through the mapping in src/ui/concepts.js. Fixed-only units have no guaranteed instructional coverage.\n",
 );
-console.log("## Phase 12 question-only verification\n");
+console.log("## Phase 13 question-only verification\n");
 const { readFileSync } = await import("node:fs");
 const records = Object.entries(
   JSON.parse(readFileSync(new URL("../../verification.json", import.meta.url))),
@@ -191,7 +191,7 @@ const summary = (rows) => [
   rows.filter((r) => r.generated.length).length,
 ];
 const [mapped, learn, labs, play, challenge] = summary(matrix);
-console.log("\n## Phase 12 audit by discipline and unit\n");
+console.log("\n## Phase 13 audit by discipline and unit\n");
 console.log(
   `${Object.keys(paths).length} disciplines share ${Object.keys(courses).length} courses and ${mapped} units. ${learn} units link to lessons with guided examples, ${labs} to a lesson lab, ${play} to at least one fixed or generated exercise and ${challenge} to independent generated practice. ${mapped - play} have no bank exercises. ${taught.size} generated structures have concept links. A unit may link to more than one technique.\n`,
 );
@@ -221,6 +221,127 @@ for (const status of ["Comprehensive", "Partial", "Mapped"])
       " · " +
       classified.filter((x) => x.status === status).length,
   );
+const priorities = [
+  [
+    "Calculus I",
+    "Repair a hole and a switch, linearize a cubic and integrate a rate",
+    "Add one-sided infinite limits, implicit differentiation and constrained extrema.",
+  ],
+  [
+    "Calculus II",
+    "Geometric tails and exponential washout",
+    "Teach comparison and ratio tests, convergence endpoints and polar geometry.",
+  ],
+  [
+    "Linear Algebra",
+    "Matrix predictions and independent modes",
+    "Add rank-deficient systems, span proofs, orthogonalization and a least-squares project.",
+  ],
+  [
+    "Differential Equations",
+    "Decouple a symmetric two-state system",
+    "Extend to defective systems, exactness, forced resonance and series solutions.",
+  ],
+  [
+    "Probability",
+    "Finite conditional draws, expected value and independent trials",
+    "Add counting proofs, geometric waiting time, joint laws and covariance.",
+  ],
+  [
+    "Statistics",
+    "Known-noise mean intervals and tests, simple regression",
+    "Add unknown variance, power, multiple comparisons and posterior uncertainty.",
+  ],
+  [
+    "Programming I",
+    "Integer branches and prefix loops",
+    "Add type conversions, aliasing, nested scopes, recursive termination and boundary tests.",
+  ],
+  [
+    "Data Structures",
+    "List rotation, heap repair and graph storage",
+    "Add linked queue operations, tree invariants and probing after deletion.",
+  ],
+  [
+    "Algorithms",
+    "Adjacent swaps and proof of triangular cost",
+    "Add induction on recursive calls, BFS shortest-path proofs on new graphs and adversarial cases.",
+  ],
+  [
+    "Circuits I",
+    "Shared mesh current, matched loading, RC timing and initial coil slope",
+    "Add dependent sources, loaded dividers and nonzero initial conditions.",
+  ],
+  [
+    "Circuits II",
+    "RMS phasors and underdamped series RLC",
+    "Add complex power, two-port parameters and measured resonance bandwidth.",
+  ],
+  [
+    "Signals and Systems",
+    "Orthogonal harmonics and a rectangular pulse transform",
+    "Add convolution beyond boxes, transform inversion, region of convergence and sampling reconstruction.",
+  ],
+  [
+    "Control Systems",
+    "Introductory pole and cubic tests only",
+    "Add feedback design practice, margins, root locus and state-space control.",
+  ],
+];
+console.log(`
+### Foundational courses
+
+Introductory algebra and trigonometry have no separate survey IDs in the map. Study balance, ratios, powers, affine functions, domains, logs, the unit circle, identities and complex numbers via the linked paths. Practice uses the original course IDs. Rational inequalities, inverse trig branches and general polynomial equations still need instruction.
+
+| Course | Comprehensive | Partial | Map only | Scope of selected objectives | Remaining academic gaps |
+| --- | ---: | ---: | ---: | --- | --- |`);
+for (const [name, scope, gap] of priorities) {
+  const rows = classified.filter((r) => r.course === name);
+  if (!rows.length) throw Error(name);
+  console.log(
+    "| " +
+      [
+        name,
+        ...["Comprehensive", "Partial", "Mapped"].map(
+          (s) => rows.filter((x) => x.status === s).length,
+        ),
+        scope,
+        gap,
+      ].join(" | ") +
+      " |",
+  );
+}
+console.log(`
+### Components still needed
+
+These gaps are for the named catalog unit, even if a related practice link appears elsewhere. Every row also needs human review. A missing lab refers to a primary lesson. The list of uncovered structures includes secondary practice links without a direct unit lesson.
+
+| Course | Unit | Missing instructional components |
+| --- | --- | --- |`);
+for (const [name] of priorities)
+  for (const r of classified.filter(
+    (x) => x.course === name && x.status !== "Comprehensive",
+  )) {
+    const primary = r.lessons.filter((m) =>
+      r.generated.some((t) => t.id === m.skills[0]),
+    );
+    const uncovered = r.generated.filter(
+      (t) => !primary.some((m) => m.skills.includes(t.id)),
+    );
+    const missing = [
+      !primary.length && "direct lesson and example",
+      !r.generated.length && "generated practice and delayed retry",
+      uncovered.length &&
+        "direct instruction for " + uncovered.map((x) => x.id).join(", "),
+      ...primary
+        .filter((m) => !app.explore[m.id])
+        .map((m) => "lab for " + m.id),
+      r.advanced === "—" && "checked application",
+    ].filter(Boolean);
+    console.log("| " + [name, r.unit, missing.join(" · ")].join(" | ") + " |");
+  }
+console.log("\n### All units");
+
 console.log(`
 Mapped means curriculum only. Partial includes isolated exercises, related lessons and incomplete sequences. Comprehensive describes **content for the named objectives only**. It requires direct lessons with prerequisites, theory and conditions, an equation or definition, a worked example, a lab and a checked probe. Every generated structure in that unit must link to direct instruction and pass printed-question verification. At least one guided bank route and a project that exercises the objective must exist. Human approval is a separate gate. No unit has received it.
 
