@@ -19,7 +19,7 @@
     "version": "89b212d12a6ccfddec783f1cc55390a0335df76e92303cb6e9e02401256898f4",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -27,7 +27,7 @@
     "version": "8e021e7ea5b5d30ac72c6535d5dba6307df00e6addb4682d561ef11bdfa0efec",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -43,7 +43,7 @@
     "version": "830bc9f558c603fe375edc39c3228f6601428801cf65e73f89850633fdadf085",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -259,7 +259,7 @@
     "version": "7c908208afef67479f4ef32d91e9a459db26f8180754d44c44efd5c8326bab99",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -267,7 +267,7 @@
     "version": "c4194690f8d645b40c78ca2d455754a8316d94fc47ca0dd1804e0ec7ea5c89d8",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -275,7 +275,7 @@
     "version": "891a3b7f397dc8f683986bc8c9d1f9866f3db19ab1b85cf12f3feb2e49df736b",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -283,7 +283,7 @@
     "version": "8a9bf02dfd46991448f4697217bc209752b2ac429dda30be642dcc6bf9115a7d",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -363,7 +363,7 @@
     "version": "9d2a1a62122bf5576cd1c449f159a78b78ec5832ffd92d9406dc1cefb418ea97",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -379,7 +379,7 @@
     "version": "c206ec0a363ec422d6e7ced84f58b7f7b4f8589ac4a88ccc86136c3ef55fbde4",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -651,7 +651,7 @@
     "version": "9e2a5b31a80254c32a36ab5f60f3eef54ef9d699d55d8b61b9ba1ddff7bfe786",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -659,7 +659,7 @@
     "version": "ca05673a7601c12629f7aaa3270574b998d00aa48ea0efdacc3017076ee10928",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -675,7 +675,7 @@
     "version": "3880fae56b601497016aefb709294174aa46fa0d31c4e3a63b526a8e4b8ebb57",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -691,7 +691,7 @@
     "version": "365aea577ad90a8c84eadeec27dfc3182a70c44e6569d6ce7a350199be6e3cf8",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -699,7 +699,7 @@
     "version": "d7970bd56db11f9a81957fa076c8b5979553b04d47b1deeb7369c44d89f21d8a",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -707,7 +707,7 @@
     "version": "2ba26f800408dbf8f2115f184d9bed07b1bd4ad1b314c1529c34ceec4e887d7f",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -715,7 +715,7 @@
     "version": "071becc2e7149d3f54923e4bbaf522c3b053f6e191fc414de7bad75818b99e73",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -723,7 +723,7 @@
     "version": "fa4fe769a9e47496af7038c564c73941c1e6f7f4defe399e52bfb4cd2b6bb312",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -731,7 +731,7 @@
     "version": "87d58490ff83340a6a0cbc36fb0207b2b34f5f87e504a9cb5a92b5be73bf974f",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -739,7 +739,7 @@
     "version": "f0d046f966dd69be3e8f2d1d5094199561944576514f104d567058442ea75ad2",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -771,7 +771,7 @@
     "version": "9e3b1215a02c97861fce6f4501ee71d9b0e291a5dfaa4d370a4670dea9e2e953",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -779,7 +779,7 @@
     "version": "8473917fd009af53c7f05c47439b6080c0e87c382b1aae14bddcf3e5d0ddabbd",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -787,7 +787,7 @@
     "version": "c4c48b0a98ffdc3633af40643f625d4fced84e7434feeafa70550f583a0efdba",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -795,7 +795,7 @@
     "version": "b3d2929d20fb392fa2c2281edb82d04df8246c255f529fba1a3ad7df8d6501f2",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -803,7 +803,7 @@
     "version": "acef9019a781538b4f4f66eba4cb44ec4bc4e478866e4dd5c57a463836275a33",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -811,7 +811,7 @@
     "version": "bdf3945e8bfb70e44d388301e108226409281cdb0f4e56a6e2e81f5a11848e12",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -939,7 +939,7 @@
     "version": "740d924463885fc055923bad586bd1d44c44c298faecd2c91b6de08559a0dcda",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -947,7 +947,7 @@
     "version": "b3ec510e72f06c61225973ebbf291fe8591d9a0fc023058ff63232a849b7aee0",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },

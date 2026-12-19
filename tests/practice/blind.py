@@ -9,6 +9,121 @@ from math import exp, pi
 
 def solve(problem):
     n = [int(v) for v in re.findall('[0-9]+', problem)]
+    if problem.startswith("Positive integers x="):
+        x,d=n
+        while x>=d:x-=d
+        return [[x]],""
+    if problem.startswith("A loop starts"):
+        i,end,step=n
+        rows=list(range(i,end+1,step))
+        return [[len(rows)-1,len(rows)]],""
+    if problem.startswith("Row-major"):
+        r,c,width=n
+        cells=[(i,j) for i in range(r) for j in range(c)]
+        last=cells.index((r-1,c-1))
+        return [[last,width*last]],"bytes"
+    if problem.startswith("f(0)=1. For n>0"):
+        a,_,k=n[-3:]
+        def rec(i):return 1 if not i else a+rec(i-1)
+        return [[k+1,rec(k)]],""
+    if problem.startswith("Enqueue integers"):
+        _,size,k,_=n
+        q=list(range(1,size+1))
+        for _ in range(k):q.pop(0)
+        return [[len(q),q[0]]],""
+    if problem.startswith("A perfect "):
+        b,h=n
+        widths=[1]
+        for _ in range(h):widths.append(b*widths[-1])
+        return [[widths[-1],sum(widths[:-1])]],""
+    if problem.startswith("Circular hash"):
+        size,used,i=n
+        count=1
+        while i>=size-used:
+            i=(i+1)%size
+            count+=1
+        return [[i,count]],""
+    if problem.startswith("An empty stack"):
+        pushes,pops=n
+        stack=[]
+        for j in range(pushes):stack.append(j)
+        cost=pushes
+        for _ in range(pops):
+            if stack:stack.pop();cost+=1
+        return [[cost,len(stack),cost+len(stack)]],""
+    if problem.startswith("Coins have denominations"):
+        *coins,v=n
+        left=v;count=0
+        while left:
+            left-=max(c for c in coins if c<=left)
+            count+=1
+        dp=[0]
+        for i in range(1,v+1):dp.append(1+min(dp[i-c] for c in coins if i>=c))
+        return [[v-max(coins),count,dp[v],count-dp[v]]],""
+    if "two’s complement" in problem:
+        bits,a=n
+        return [[1<<bits,(-a)&((1<<bits)-1)]],""
+    if problem.startswith("Ideal ") and "pipeline" in problem:
+        k,m=n
+        return [[k,len(range(1,k+m))]],"cycles"
+    if problem.startswith("Direct-mapped"):
+        lines,width,address=n
+        block=address//width
+        return [[block,block%lines]],""
+    if problem.startswith("A binary model"):
+        a,b=n
+        return [[a/(a+b),math.log(a)-math.log(b)]],""
+    if problem.startswith("For y=w·ReLU"):
+        a,_,x,w,_=n
+        z=a*x-1
+        assert z>0
+        return [[z,w*a,w**2*a*z]],""
+    if problem.startswith("A classifier"):
+        tp,fp,fn,_=n
+        p=tp/(tp+fp);r=tp/(tp+fn)
+        return [[p,2/(1/p+1/r)]],""
+    if "independent trials with p=" in problem:
+        k,_,d=n
+        term=(d-1)**(k-1)/d**k
+        return [[term,k*term]],""
+    if problem.startswith("Minimize L("):
+        a,_,x,_,d=n
+        step=lambda t:t-a*t/d
+        return [[step(1),step(x),step(step(x))]],""
+    if problem.startswith("Find the real part"):
+        a,b=n
+        return [[(complex(a,1)/complex(b,-1)).real]],""
+    if problem.startswith("Normalized state"):
+        a,b,e,f=n
+        return [[b*b/(a*a+b*b),(a*a*e+b*b*f)/(a*a+b*b)]],"eV"
+    if problem.startswith("Double slit"):
+        d,L,w=n
+        angle=w*1e-6/d
+        return [[1000*angle,L*angle*1000]],"mm"
+    if problem.startswith("For f(x)=("):
+        a,b,_=n
+        return [[3*a*b*b]],""
+    if problem.startswith("Find the y-intercept"):
+        b,a=n
+        m=3*a*a
+        return [[m,a**3+b-m*a]],""
+    if problem.startswith("Estimate the integral"):
+        a,_,_,k=n
+        value=sum(a*j/k**2 for j in range(1,k+1))
+        return [[a*(k+1)/2,value],[a/2,value-a/2,value]],""
+    if "distinct officers" in problem:
+        _,k=n
+        return [[k-n[0]+1,math.perm(k,n[0])]],""
+    if problem.startswith("Draw two balls"):
+        r,b=n
+        good=math.comb(r,2);allpairs=math.comb(r+b,2)
+        return [[(r-1)/(r+b-1),good/allpairs],[good,allpairs,good/allpairs]],""
+    if problem.startswith("Independent trials succeed"):
+        a,b=n
+        return [[(b-a)/b,b/a]],""
+    if problem.startswith("A converging lens"):
+        f,u=n
+        return [[1/f-1/u,f*u/(u-f)]],"cm"
     if problem.startswith("Evaluate ∫₀¹ 2x(x²+"):
         two, a, b = n
         assert two == 2 and b > 0
