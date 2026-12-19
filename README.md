@@ -1,5 +1,7 @@
 # Step Up
 
+[Phase 10 guest preview](https://king-drewskiii.github.io/Step-Up/phase-10/) · [Navigation audit](NAVIGATION.md) · [Instructional coverage](INVENTORY.md#phase-10-instructional-coverage)
+
 [Phase 9 guest preview](https://king-drewskiii.github.io/Step-Up/phase-9/) · [Verification ledger](verification.json) · [Optional sync setup](supabase/README.md)
 
 [Phase 7 release decision](RELEASE.md) · [Product and mathematical audit](AUDIT.md) · [Student guide](pilot/session.html) · [Synthetic staging](DEPLOYMENT.md#phase-7-synthetic-staging)

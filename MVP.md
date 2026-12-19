@@ -1,3 +1,7 @@
+# Phase 10 guest evaluation
+
+Use the [founder walkthrough](NAVIGATION.md#founder-walkthrough) and [coverage list](INVENTORY.md#phase-10-instructional-coverage). Ask students to return to an unfinished problem without prompting. Record whether they can justify the technique on a fresh variant. Previous milestones follow.
+
 # Step Up · Phase 7 release candidate
 
 See the [Phase 7 checklist](RELEASE.md), [audit](AUDIT.md) and [student session sheet](pilot/session.html). Milestones now require two distinct independent completions without help or retries plus a practice score of 70.

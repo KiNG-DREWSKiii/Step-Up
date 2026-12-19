@@ -197,3 +197,13 @@ Built from 5442271. [Review Phase 9 as a guest](https://king-drewskiii.github.io
 - Added four opt-in demonstrations with text descriptions and reduced-motion controls. Kept the same navigation and practice entry points. Disclosure panels keep playback, reporting and recovery out of the main solving sequence. The expanded layout audit caught an overflowing file picker on mobile and tablet.
 - Guest progress gains an IndexedDB mirror, local recovery, JSON import and offline static practice. Added optional cloud setup, a migration and access-control tests. No real provider credentials or student data are required or deployed.
 - Kept ratings, goals, XP and optional streaks unchanged. Rush remains a separate recognition activity. Practice history now distinguishes first attempts on a different structure sharing a tactic after prior work with or without hints. This is exploratory evidence. There are no student learning or motivational outcomes yet.
+
+## Phase 10 · Context and instruction
+
+Built from 094e286 on development/reasoning. [Guest preview](https://king-drewskiii.github.io/Step-Up/phase-10/) · [Route audit](NAVIGATION.md) · [Instructional inventory](INVENTORY.md#phase-10-instructional-coverage)
+
+- Added a shared contextual header, native history, guest draft recovery, direct entry fallbacks and isolated offline storage. Rush now returns to its actual entry point.
+- Added optional Learn, Practice and Challenge choices. The 39 modules link to 64 of 127 generated structures, covering the eight pilot banks, the separate Data Structures bank and one Control Systems application. Eight lessons include interactive diagrams. Fixed exercise links are selective.
+- Review concept retains the solution trail and marks generated practice as assisted. Rated attempts offer unranked continuation. Placement checks and exam sessions keep their own restrictions.
+- Fixed solution route menu order, absolute-value bars splitting logarithms into extra steps and inconsistent access to the ladder after a check reload. Expanded the printed-question checks to 1,000 prompts and added the lesson reference gate.
+- Human instructional review, physical device and assistive technology testing, broader fixed lesson links and 87 remaining question-only solver families are outstanding. The public preview contains only static student assets. Production promotion requires separate review.
