@@ -24,6 +24,8 @@ for(const m of modules){
 for(const t of S.academic.all.filter(x=>x.course==="Data Structures"||S.capstones.some(c=>x.course===c.course)))assert.ok(modules.some(m=>m.skills.includes(t.id)),t.id)
 console.log(JSON.stringify(modules.map(m=>({
   ...m,
+  annotations:S.reasoning.annotations[m.id],
+  proofTask:S.reasoning.proofs.find(t=>t.lesson===m.id),
   check:S.teaching.checks[m.id],
   second:S.teaching.variants[m.id],
   needs:S.teaching.prerequisites(m.id),
@@ -314,3 +316,60 @@ if "--record" in sys.argv:
 else:
     assert json.loads(file.read_text())==ledger,"Hold publication until changed examples have been reconciled with the reference calculations"
 print(len(checks),"lesson references, version fingerprints and skill links passed")
+
+# Independent identities behind the authored proof routes and equation examples.
+# Finite graph and search cases below are witnesses, not general proof checking.
+j,n=s.symbols('j n',integer=True,positive=True)
+k=s.symbols('k',integer=True)
+x,h,y,a,t=s.symbols('x h y a t',real=True)
+assert s.expand((2*k+1)**2-2*(2*k**2+2*k)-1)==0
+assert s.expand((2*k)**2-2*(2*k**2))==0
+for u in (2*k,2*k+1):
+    assert s.expand(u*(u-1)/2).is_integer
+assert s.summation(2*j-1,(j,1,n)).expand()==n**2
+assert s.expand((n+1)**2-n**2)==2*n+1
+assert s.expand(n**2-(n-1)**2)==n+(n-1)
+assert {1,2}|{1}=={1,2}!={1}
+assert s.solve(3*x-2-y,x)==[(y+2)/3]
+assert s.expand(a**2/4-x*(a-x))==s.expand((x-a/2)**2)
+assert s.cancel(((x+h)**2-x**2)/h)==2*x+h
+assert s.diff(t**2,t).subs(t,3)==6 and 3**2-2**2==5
+assert s.Matrix([1,-1,2])-s.Matrix([1,1,4])==s.Matrix([0,-2,-2])
+assert 6-3*2==0
+level=3-2*s.exp(-2*t)
+assert level.subs(t,0)==1 and s.diff(level,t).subs(t,0)==4
+assert s.simplify(s.diff(level,t)+2*level)==6
+assert s.binomial(3,2)/2**3==s.Rational(3,8)
+loss=(3*x-7)**2/2
+assert loss.subs(x,2)==s.Rational(1,2) and loss.diff(x).subs(x,2)==-3
+assert s.integrate(s.sin(t)*s.cos(t),(t,0,2*s.pi))==0
+assert s.integrate(s.sin(t)**2,(t,0,2*s.pi))==s.pi
+assert 4*s.cos(s.pi/3)*3==6
+for size in range(33):
+    for target in range(-1,2*size+1):
+        lo,hi=0,size
+        while lo<hi:
+            mid=(lo+hi)//2
+            if 2*mid==target:break
+            prev=hi-lo
+            if 2*mid<target:lo=mid+1
+            else:hi=mid
+            assert 0<=hi-lo<prev
+            if target in range(0,2*size,2):assert lo<=target//2<hi
+        else:assert target not in range(0,2*size,2)
+from itertools import permutations
+edges=list(permutations(range(4),2))
+for mask in range(1<<len(edges)):
+    graph={e for i,e in enumerate(edges) if mask>>i&1}
+    dist=[0,99,99,99]
+    queue=[0]
+    for u in queue:
+        for v in range(4):
+            if (u,v) in graph and dist[v]==99:
+                queue.append(v)
+                dist[v]=dist[u]+1
+    ref=[0,99,99,99]
+    for _ in range(3):
+        old=ref[:]
+        for u,v in graph:ref[v]=min(ref[v],old[u]+1)
+    assert dist==ref

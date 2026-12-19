@@ -105,8 +105,18 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Quiet) as server, sync_playwright() a
         page.locator(".chapters").get_by_text("Check",exact=True).click()
         page.click("#otherForm")
         check("reasoning check")
+        for lesson,label in [("chain","Rule"),("logic","Check")]:
+            page.evaluate("k=>location.hash='/study/'+k",lesson)
+            page.wait_for_function("k=>document.querySelector('h1').textContent.includes(StepUp.lessons.get(k).title)",arg=lesson)
+            page.locator(".chapters").get_by_text(label,exact=True).click()
+            if lesson=="chain":
+                page.press(".inspector > summary","Enter")
+                page.locator(".inspector details summary").first.press("Space")
+            else:
+                page.locator(".claims button").first.press("Enter")
+            check(lesson)
         page.locator("#theme").click()
     browser.close()
     server.shutdown()
     assert not violations, violations
-    print("Twenty-nine views, two themes, seven widths passed")
+    print("Thirty-one views, two themes, seven widths passed")
