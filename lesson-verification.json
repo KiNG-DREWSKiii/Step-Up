@@ -208,5 +208,29 @@
     "reference": "25",
     "sha256": "6878d7ab45fb920cde2a822d683ad3fe9b38ffd70486ff87f9edca274a2a427d",
     "pedagogy": "human review pending"
+  },
+  "fifo": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "9d184925419eb5982ef60e168af48ae19ed1553095e85ed17e42d9f2360c0150",
+    "pedagogy": "human review pending"
+  },
+  "tree": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "aff5036b7008ff93b0e2eb7cc9288f3ce188510c2f94daafb94fe597119fd480",
+    "pedagogy": "human review pending"
+  },
+  "probing": {
+    "version": 1,
+    "reference": "4",
+    "sha256": "559c629ea28334f3c59c6fa6f752f17def5ccc8cc55fa320f884c41935712aa1",
+    "pedagogy": "human review pending"
+  },
+  "amortized": {
+    "version": 1,
+    "reference": "8",
+    "sha256": "539f913f6817bcc9baedca1786e2681a944ccc1d3a9dff1fe8726cb7d64f8c2c",
+    "pedagogy": "human review pending"
   }
 }

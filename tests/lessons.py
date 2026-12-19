@@ -21,7 +21,7 @@ for(const m of modules){
     assert.ok(m[field]?.trim(),m.id+field)
   for(const id of m.skills)for(let n=0;n<25;n++)assert.notEqual(S.practice.generate(id,n).problem,m.example)
 }
-for(const t of S.academic.all.filter(x=>S.capstones.some(c=>x.course===c.course)))assert.ok(modules.some(m=>m.skills.includes(t.id)),t.id)
+for(const t of S.academic.all.filter(x=>x.course==="Data Structures"||S.capstones.some(c=>x.course===c.course)))assert.ok(modules.some(m=>m.skills.includes(t.id)),t.id)
 console.log(JSON.stringify(modules))
 """
 modules=json.loads(subprocess.check_output(["node","--input-type=module","-e",script]))
@@ -89,6 +89,24 @@ verify("stokes",integral(s.sin(x)**2+s.cos(x)**2,2*pi),2*pi)
 verify("torque",s.Rational(1,2)*12*s.sin(pi/6)/s.Rational(3,2),2)
 verify("inversions",sum(i>j for i,j in combinations([3,1,4,2],2)),3)
 verify("prefix",sum(range(1,10,2)),25)
+from collections import deque
+q=deque("AB")
+q.popleft()
+q.extend("CD")
+q.popleft()
+assert list(q)==["C","D"]
+verify("fifo",ord(q[0])-ord("A")+1,3)
+verify("tree",next(h for h in range(6) if sum(3**i for i in range(h+1))==40),3)
+slots=[(4+i)%6 for i in range(6)]
+assert len(set(slots))==6
+verify("probing",next(i for i,k in enumerate(slots,1) if k not in {0,2,4,5}),4)
+size=cost=0
+for delta in [3,-2,1,-5]:
+    after=max(0,size+delta)
+    cost+=abs(after-size)+after-size
+    size=after
+assert size==0
+verify("amortized",cost,8)
 assert len(modules)==len(checks)
 ledger={m["id"]:dict(version=m["version"],reference=checks[m["id"]],sha256=hashlib.sha256(json.dumps(m,sort_keys=True).encode()).hexdigest(),pedagogy="human review pending") for m in modules}
 file=Path("lesson-verification.json")

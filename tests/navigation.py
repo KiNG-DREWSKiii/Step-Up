@@ -145,6 +145,15 @@ def exercise(browser,url):
         expect(p.locator(".reader svg")).to_be_visible()
         fits()
     if browser.browser_type.name=="chromium":
+        p.set_viewport_size({"width":320,"height":800})
+        for lesson,title,count in p.evaluate("StepUp.library.modules.map(m=>[m.id,m.title,m.steps.length])"):
+            p.goto(url+"#/lesson/"+lesson)
+            expect(p.locator(".reader h1")).to_have_text(title)
+            expect(p.locator(".reader li")).to_have_count(count)
+            expect(p.locator(".reader .primary")).to_be_visible()
+            fits()
+        p.goto(url+"#/lesson/harmonics")
+        expect(p.locator(".reader svg")).to_be_visible()
         p.wait_for_function("navigator.serviceWorker.controller!==null")
         ctx.set_offline(True)
         p.reload()

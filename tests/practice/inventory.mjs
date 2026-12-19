@@ -90,3 +90,24 @@ for (const t of app.capstones)console.log("| "+[t.course,t.unit,t.topic,t.skills
 
 console.log("\n## Phase 9 review coverage\n");
 console.log("No problems added. The [version ledger](verification.json) covers all 127 generated structures. All 25 variants per structure have reference checks. Separate question-only solvers cover substitution, forcing, eigendirection, harmonics, node, flux, collision, routing and all eight capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).");
+
+console.log("\n## Phase 10 instructional coverage\n");
+console.log("Each lesson has a separate worked example and a [reference calculation](lesson-verification.json). A link means that the lesson teaches a relevant technique. It does not certify complete instruction for the entire unit. Instructor review is pending for every lesson.\n");
+const taught = new Set(app.library.modules.flatMap(m=>m.skills));
+console.log("| Course | Linked structures including capstones | Skills without lessons |\n| --- | ---: | --- |");
+for (const course of new Set(app.academic.all.map(t=>t.course))) {
+  const pool=app.academic.all.filter(t=>t.course===course);
+  const missing=pool.filter(t=>!taught.has(t.id));
+  console.log("| "+[course,(pool.length-missing.length)+" / "+pool.length,missing.map(t=>t.id).join(", ")||"—"].join(" | ")+" |");
+}
+console.log("\n| Lesson | Version | Practice links in order |\n| --- | --- | --- |");
+for (const m of app.library.modules)
+  console.log("| ["+m.title+"](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/"+m.id+") | "+m.version+" | "+m.skills.join(", ")+" |");
+console.log("\nInteractive illustrations accompany substitution, fractions, storage, forcing, tail, phase, harmonics and eigen. Other modules use text and mathematical notation. Selected fixed exercise types also link to lessons through the mapping in src/ui/concepts.js. Fixed-only units have no guaranteed instructional coverage.\n");
+console.log("## Phase 10 question-only verification\n");
+const {readFileSync}=await import("node:fs");
+const records=Object.entries(JSON.parse(readFileSync(new URL("../../verification.json",import.meta.url))));
+for(const method of new Set(records.map(([,r])=>r.math))){
+  const ids=records.filter(([,r])=>r.math===method).map(([id])=>id);
+  console.log("**"+method+"** ("+ids.length+") — "+ids.join(", ")+".");
+}

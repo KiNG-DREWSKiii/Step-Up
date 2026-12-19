@@ -203,4 +203,72 @@
     "One mismatch disproves a proposed formula. Agreement on a few inputs does not prove it.",
     "Loop invariants also prove why shortest-path updates preserve valid bounds.",
   );
+  add(
+    "fifo",
+    "Track the oldest waiting item",
+    "fifo",
+    "Think of a single line at a ticket counter. The front is the earliest arrival still waiting, even when new people join.",
+    "Length = initial length + arrivals − successful removals",
+    "Appending preserves the order of everyone already waiting. Removing the first item leaves the rest in arrival order. Starting with an empty queue, these two facts preserve the rule after every operation.",
+    "Use a first-in, first-out queue with no priority or dropped items. An empty queue has no front.",
+    "Jobs A and B arrive. Serve one, add C and D, then serve one more. Which job is next?",
+    [
+      "Start with [A, B] from front to back. Removing A leaves [B].",
+      "Append both arrivals to get [B, C, D]. Removing B leaves [C, D].",
+      "Four arrivals minus two departures gives length 2. C is next.",
+    ],
+    "A stack would remove the newest item. The queue length alone cannot tell you which job is next.",
+    "Breadth-first search uses this order to explore unweighted paths one distance layer at a time.",
+  );
+  add(
+    "tree",
+    "Count levels in a perfect tree",
+    "tree",
+    "When every internal vertex branches equally and the leaves share a depth, count whole levels instead of drawing every edge.",
+    "Leaves = bʰ   ·   internal vertices = (bʰ − 1)/(b − 1)",
+    "Depth zero has one vertex. Each level multiplies the preceding count by b. For the internal sum S through depth h−1, subtract S from bS to cancel every middle power, leaving bʰ − 1.",
+    "The root has depth zero, all leaves have depth h and every internal vertex has the same integer number b ≥ 2 of children.",
+    "A perfect ternary tree has 40 vertices in total. Find its height.",
+    [
+      "Include leaves in the sum. Multiplying 40 by 3 and subtracting 40 gives 3^(h+1) − 1 = 80.",
+      "Then 3^(h+1) = 81 = 3⁴, so the height is 3 edges.",
+      "Check the levels. There are 1 + 3 + 9 internal vertices and 27 leaves.",
+    ],
+    "Height counts edges here. Counting levels instead adds one.",
+    "Recursion trees use the same level counts to add the cost of repeated subproblems.",
+  );
+  add(
+    "probing",
+    "Follow a circular probe sequence",
+    "probing",
+    "A collision changes where to look next. Treat the table as a ring and keep a count of inspected slots separate from the index.",
+    "Index after i advances = (start + i) mod m",
+    "Adding one repeatedly visits all m residues before repeating. If two earlier positions matched, their positive separation would be a multiple of m smaller than m, which is impossible.",
+    "Assume unit stride, zero-based indexing, a new key and no deleted markers. Stop after m inspections if full.",
+    "A table of size 6 contains keys at 0, 2, 4 and 5. Insert a new key whose hash starts at 4.",
+    [
+      "Inspect 4 and 5. Both are occupied.",
+      "Wrap to (4+2) mod 6 = 0. This third inspection also collides.",
+      "Index 1 is free. Insert there after four inspections.",
+    ],
+    "The starting slot counts as a probe even though the number of advances is still zero.",
+    "Long clusters explain why even a good hash function can give slow lookups in a nearly full table.",
+  );
+  add(
+    "amortized",
+    "Pay for future stack removals",
+    "amortized",
+    "A long batch of pops can only remove items that were pushed earlier. Give each stored item one credit for its eventual removal.",
+    "Amortized cost = actual cost + Φ(after) − Φ(before)",
+    "Summing cancels each intermediate potential. With an empty start and nonnegative final potential, total amortized cost bounds total actual cost from above.",
+    "Take Φ to be stack size. Charge one per push and successful pop, with no extra charge for a batch request or empty check.",
+    "Start empty. Push three items, pop two, push one and request five pops.",
+    [
+      "Four pushes cost two credits each, one for insertion and one stored. Each pop spends a stored credit and has amortized cost zero.",
+      "The last request removes only two items. The four pushes and four successful pops cost 8 actual units.",
+      "Both endpoint potentials are zero. The total amortized cost is also 8.",
+    ],
+    "A single batch can still be expensive. The bound concerns a sequence and assumes no random input distribution.",
+    "Dynamic arrays use a different potential to spread the cost of resizing over many insertions.",
+  );
 })(StepUp.library);

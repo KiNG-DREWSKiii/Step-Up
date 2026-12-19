@@ -160,3 +160,92 @@ The original totals above exclude the following eight structures. Each has 25 se
 ## Phase 9 review coverage
 
 No problems added. The [version ledger](verification.json) covers all 127 generated structures. All 25 variants per structure have reference checks. Separate question-only solvers cover substitution, forcing, eigendirection, harmonics, node, flux, collision, routing and all eight capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).
+
+## Phase 10 instructional coverage
+
+Each lesson has a separate worked example and a [reference calculation](lesson-verification.json). A link means that the lesson teaches a relevant technique. It does not certify complete instruction for the entire unit. Instructor review is pending for every lesson.
+
+| Course | Linked structures including capstones | Skills without lessons |
+| --- | ---: | --- |
+| Calculus I | 0 / 6 | removable, splice, chain, tangent, primitive, rectangles |
+| Calculus II | 15 / 15 | — |
+| Calculus III | 0 / 7 | dot, directional, triangle, divergence, work, circulation, polar |
+| Linear Algebra | 7 / 7 | — |
+| Differential Equations | 8 / 8 | — |
+| Probability | 0 / 4 | ordered, draws, waiting, binomial |
+| Statistics | 0 / 3 | variance, z-score, posterior |
+| Discrete Mathematics | 0 / 3 | union, bipartite, recurrence |
+| Numerical Methods | 0 / 3 | newton, interpolation, quadrature |
+| Complex Analysis | 0 / 2 | conjugate, residue |
+| Optimization | 0 / 1 | gradient |
+| Circuits I | 6 / 6 | — |
+| Circuits II | 0 / 2 | impedance, resonance |
+| Electronics I | 0 / 2 | diode, saturation |
+| Electronics II | 0 / 1 | inverter |
+| Signals and Systems | 7 / 7 | — |
+| Digital Logic | 0 / 2 | adder, counter |
+| Control Systems | 1 / 4 | closed-loop, routh, gain |
+| Power Systems | 0 / 2 | wye, per-unit |
+| Communication Systems | 0 / 2 | sidebands, capacity |
+| Electromagnetics | 5 / 5 | — |
+| Physics I: Mechanics | 5 / 5 | — |
+| Classical Mechanics | 0 / 1 | lagrange |
+| Physics II: Electricity and Magnetism | 0 / 2 | stored, induction |
+| Thermodynamics | 0 / 2 | carnot, entropy |
+| Physics III: Waves and Optics | 0 / 2 | interference, lens |
+| Quantum Mechanics | 0 / 2 | wavefunction, expectation |
+| Programming I | 0 / 4 | remainder, stride, indexing, recursive |
+| Data Structures | 4 / 4 | — |
+| Algorithms | 6 / 6 | — |
+| Computer Architecture | 0 / 3 | signed, pipeline, cache |
+| Machine Learning | 0 / 3 | logit, backprop, fscore |
+| Fluid Mechanics | 0 / 1 | bernoulli |
+
+| Lesson | Version | Practice links in order |
+| --- | --- | --- |
+| [Change the variable](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/substitution) | 1 | substitution, nested, logparts, odd-sine |
+| [Move a derivative](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/parts) | 1 | parts, logparts, repeated, cyclic, improper |
+| [Reduce a polynomial in stages](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/repeated) | 1 | repeated, parts |
+| [When an integral returns](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/cyclic) | 1 | cyclic |
+| [Split a rational expression](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/fractions) | 1 | fractions, division, reciprocal, cascade, zero, summit-dose |
+| [Divide before decomposing](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/division) | 1 | division, fractions |
+| [Choose a trigonometric identity](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/identity) | 1 | half-angle, odd-sine |
+| [Combine substitution and parts](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/combined) | 1 | logparts, improper |
+| [Test an infinite tail](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/tail) | 1 | tail, improper, summit-dose |
+| [Separate equilibrium and transient](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/forcing) | 1 | forcing, modes, summit-ramp, discharge |
+| [Separate variables safely](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/separation) | 1 | blowup, reciprocal |
+| [Find the natural modes](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/modes) | 1 | oscillator, double-root |
+| [Read a causal transform](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/laplace) | 1 | laplace, cascade |
+| [See the directions that survive](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/eigen) | 1 | eigendirection, basis, summit-mix |
+| [Find the closest point on a line](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/projection) | 1 | projection |
+| [Account for every branch](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/node) | 1 | node, ohm, loading, summit-charge |
+| [Follow a circuit transient](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/storage) | 1 | discharge, inductive, summit-charge |
+| [Why different waves separate](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/harmonics) | 1 | harmonics, summit-filter |
+| [Read a filter as a rotation](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/phase) | 1 | phase, summit-filter |
+| [Choose a Gaussian surface](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/flux) | 1 | flux, sphere, summit-field |
+| [Separate impact from motion](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/momentum) | 1 | collision, impact, summit-cart, trajectory |
+| [Keep the cheapest valid path](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/routing) | 1 | routing, summit-network |
+| [Choose a sufficient state](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/knapsack) | 1 | knapsack, greedy, summit-network |
+| [Match a function near a point](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/taylor) | 1 | taylor |
+| [Choose a branch for a radical](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/radical) | 1 | trig-sub |
+| [Eliminate without losing solutions](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/elimination) | 1 | elimination |
+| [Measure oriented area](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/area) | 1 | area |
+| [Find the greatest stretch](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/singular) | 1 | singular |
+| [Slide one signal past another](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/overlap) | 1 | overlap, shift |
+| [Recognize indistinguishable samples](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/alias) | 1 | alias |
+| [Connect wave speed and wavelength](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/propagation) | 1 | propagation |
+| [Turn circulation into surface flux](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/stokes) | 1 | stokes |
+| [Measure rotational leverage](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/torque) | 1 | torque |
+| [Count the disorder](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/inversions) | 1 | inversions |
+| [Prove a running total](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/prefix) | 1 | prefix |
+| [Track the oldest waiting item](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/fifo) | 1 | fifo |
+| [Count levels in a perfect tree](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/tree) | 1 | tree |
+| [Follow a circular probe sequence](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/probing) | 1 | probing |
+| [Pay for future stack removals](https://king-drewskiii.github.io/Step-Up/phase-10/#/lesson/amortized) | 1 | amortized |
+
+Interactive illustrations accompany substitution, fractions, storage, forcing, tail, phase, harmonics and eigen. Other modules use text and mathematical notation. Selected fixed exercise types also link to lessons through the mapping in src/ui/concepts.js. Fixed-only units have no guaranteed instructional coverage.
+
+## Phase 10 question-only verification
+
+**reference grid** (87) — removable, splice, chain, tangent, primitive, rectangles, nested, dot, directional, triangle, divergence, work, circulation, blowup, oscillator, laplace, ordered, draws, waiting, binomial, variance, z-score, posterior, union, bipartite, recurrence, newton, interpolation, quadrature, conjugate, residue, gradient, polar, loading, discharge, inductive, impedance, resonance, diode, saturation, inverter, adder, counter, closed-loop, routh, gain, wye, per-unit, sidebands, capacity, lagrange, stored, induction, carnot, entropy, interference, lens, wavefunction, expectation, zero, remainder, stride, indexing, recursive, fifo, tree, probing, knapsack, signed, pipeline, cache, logit, backprop, fscore, bernoulli, logparts, odd-sine, improper, reciprocal, double-root, modes, cascade, phase, sphere, impact, greedy, amortized.
+**printed prompt + reference grid** (40) — substitution, parts, repeated, cyclic, fractions, division, half-angle, trig-sub, tail, taylor, elimination, area, eigendirection, projection, singular, forcing, ohm, node, overlap, harmonics, alias, flux, propagation, trajectory, collision, torque, inversions, routing, shift, prefix, basis, stokes, summit-dose, summit-ramp, summit-mix, summit-filter, summit-charge, summit-field, summit-cart, summit-network.
