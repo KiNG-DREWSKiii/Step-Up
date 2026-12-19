@@ -90,8 +90,15 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Quiet) as server, sync_playwright() a
         check("goal paths")
         page.click('[data-act="nav:skills"]')
         check("repertoire")
+        for route,selector in [("reference","#lookup"),("projects","[data-act='project:timer']"),("project/calibrate","#answer"),("transfer","form select")]:
+            page.evaluate("r=>location.hash='/'+r",route)
+            page.wait_for_selector(selector)
+            if route=="reference":
+                page.fill("#lookup","OLS")
+                page.locator("#articles summary").first.click()
+            check(route)
         page.locator("#theme").click()
     browser.close()
     server.shutdown()
     assert not violations, violations
-    print("Twenty-three views, two themes, seven widths passed")
+    print("Twenty-seven views, two themes, seven widths passed")
