@@ -119,7 +119,7 @@ StepUp.teacher = (() => {
           0,
           3,
         );
-        content = `<h2>Where it travels</h2><p>${E(m.connections)}</p><h3>${extra[id] ? "Related practice · " : ""}${E(t.topic)}</h3><div class="actions">${practice(skill, false)}${practice(skill)}</div>
+        content = `<h2>Where it travels</h2><p>${E(m.connections)}</p><h3>${extra[id] ? "Related practice · " : ""}${E(t.topic)}</h3><div class="actions">${practice(skill, false)}${practice(skill)}${StepUp.workshop.related(id)}</div>
           ${suggested.length ? `<h3>Next lessons</h3><div class="actions">${suggested.map(link).join("")}</div>` : ""}
           <p>${r.passed ? "Check passed." : "Check optional."} Independent evidence comes from solving a practice problem without help.</p>${btn("Explore paths", "nav:goals")}`;
       } else
@@ -178,7 +178,7 @@ StepUp.teacher = (() => {
     $("#app").innerHTML =
       `<h1>Learning paths</h1><p>Choose a goal or start anywhere. Mark familiar topics to skip them in suggestions.</p>
       <label>My goal<select id="pathChoice">${paths.map((x, i) => `<option value="${i}" ${x === choice ? "selected" : ""}>${E(x.name)}</option>`).join("")}</select></label>
-      <section class="panel pathIntro"><h2>${E(choice.objective)}</h2><p>Start with ${E(choice.prior.toLowerCase())}. ${E(choice.use)}</p>${btn("My repertoire", "nav:skills")}</section>
+      <section class="panel pathIntro"><h2>${E(choice.objective)}</h2><p>Start with ${E(choice.prior.toLowerCase())}. ${E(choice.use)}</p>${btn("My repertoire", "nav:skills")}${btn("Applied projects", "nav:projects")}${btn("Encyclopedia", "nav:reference")}</section>
       <div class="road">${ids.map((id, i) => `<div>${tile(i + 1 + " · " + get(id).title, state(id), "study:" + id)}<label><input type="checkbox" aria-label="Familiar · ${E(get(id).title)}" value="${id}" ${book[id]?.known ? "checked" : ""}> Familiar</label></div>`).join("")}</div><h2>All lessons</h2><div class="grid">${StepUp.library.modules.map((m) => tile(m.title, state(m.id), "study:" + m.id)).join("")}</div>`;
     $("#pathChoice").onchange = (e) => {
       p.studyPath = Number(e.target.value);
@@ -250,12 +250,12 @@ StepUp.teacher = (() => {
               ? "Assisted practice"
               : "Encountered";
         const foundation = forSkill(t.id)[0];
-        return `<section class="panel"><div class="eyebrow">${label}</div><h3>${E(t.topic)}</h3><p>${E(t.course)}${assisted && clean.length ? " · Also practiced with help" : ""}</p>${foundation ? `<p>${E(foundation.connections)}</p>` : ""}<div class="actions">${foundation && !clean.length ? link(foundation.id) : ""}${practice(t.id)}${btn("Skill map", "skillmap:" + t.id)}</div></section>`;
+        return `<section class="panel"><div class="eyebrow">${label}</div><h3>${E(t.topic)}</h3><p>${E(t.course)}${assisted && clean.length ? " · Also practiced with help" : ""}</p>${foundation ? `<p>${E(foundation.connections)}</p>${StepUp.workshop.uses(foundation.id)}${StepUp.workshop.related(foundation.id)}` : ""}<div class="actions">${foundation && !clean.length ? link(foundation.id) : ""}${practice(t.id)}${btn("Skill map", "skillmap:" + t.id)}</div></section>`;
       })
       .join("");
     $("#app").innerHTML =
       `<h1>My repertoire</h1><p>Lesson checks show a single correct response. Independent work and later recall use separate practice records.</p>
-      ${btn("Learning paths", "nav:goals")}${next ? tile("Next in " + path.name, get(next).title, "study:" + next) : ""}
+      ${btn("Learning paths", "nav:goals")}${btn("Transfer challenges", "nav:transfer")}${next ? tile("Next in " + path.name, get(next).title, "study:" + next) : ""}
       ${topic ? tile("Revisit after assisted or missed moves", topic.title, "study:" + topic.id) : ""}
       <h2>Bookmarks</h2><div class="actions">${saved.map((m) => link(m.id)).join("") || "Bookmark a slide deck to keep it here."}</div>
       <h2>Instruction</h2><div class="grid">${touched.map((m) => tile(m.title, book[m.id].passed ? "Check passed" : "Encountered", "study:" + m.id)).join("") || "Start with a lesson on your path."}</div>

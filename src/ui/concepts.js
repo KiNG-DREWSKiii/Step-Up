@@ -44,10 +44,12 @@ StepUp.lessons = (() => {
   };
   function review(id, b) {
     const list = b ? [get(fixedMap[b.type])].filter(Boolean) : forSkill(id);
-    if (!list.length) return "";
+    const lookup = btn("Encyclopedia", "nav:reference");
+    if (!list.length) return lookup;
     return (
       btn("Review concept", "concept:" + list[0].id, "concept-link") +
       btn("Interactive lesson", "study:" + list[0].id) +
+      lookup +
       (list.length > 1
         ? `<details><summary>Related lessons</summary>${list
             .slice(1)

@@ -40,6 +40,21 @@ StepUp.history = function ({ capture, restore, enter }) {
       secondary = true;
     };
     if (s.fixed) nested(["exercise", s.fixed.id], s.fixed.type);
+    else if (s.view === "project")
+      nested(
+        ["project", s.concept],
+        StepUp.applied.projects.find((x) => x.id === s.concept).title,
+        "projects",
+      );
+    else if (["projects", "transfer", "reference"].includes(s.view))
+      nested(
+        [s.view],
+        {
+          projects: "Applied projects",
+          transfer: "Transfer challenges",
+          reference: "Concept encyclopedia",
+        }[s.view],
+      );
     else if (s.view === "study")
       nested(["study", s.concept], StepUp.lessons.get(s.concept).title);
     else if (s.view === "goals") nested(["goals"], "Learning paths");
@@ -183,7 +198,15 @@ StepUp.history = function ({ capture, restore, enter }) {
       ...d,
       parent,
       distance:
-        push && ["theory", "study"].includes(s.view)
+        push &&
+        [
+          "theory",
+          "study",
+          "reference",
+          "project",
+          "projects",
+          "transfer",
+        ].includes(s.view)
           ? entry.problem
             ? 1
             : entry.distance
@@ -280,7 +303,7 @@ StepUp.history = function ({ capture, restore, enter }) {
         if (!before) before = snapshot();
         if (
           e.target.closest(
-            '[data-act^="concept:"],[data-act^="study:"],[data-act^="example:"]',
+            '[data-act^="concept:"],[data-act^="study:"],[data-act^="example:"],[data-act="nav:reference"]',
           ) &&
           before.practice?.session
         ) {

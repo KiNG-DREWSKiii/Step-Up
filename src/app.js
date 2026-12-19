@@ -11,6 +11,13 @@
     });
   }
   function render() {
+    if (
+      !active &&
+      ["projects", "project", "transfer", "reference"].includes(view)
+    ) {
+      StepUp.shell.nav("learn");
+      return StepUp.workshop.show(view, concept, query);
+    }
     if (!active && ["goals", "skills", "study"].includes(view)) {
       StepUp.shell.nav(view === "skills" ? "progress" : "learn");
       if (view === "study") return StepUp.teacher.show(concept);
@@ -146,6 +153,14 @@
         active = null;
         StepUp.shell.nav(view);
         return StepUp.journey({ id: v });
+      case "project":
+        active = null;
+        view = "project";
+        concept = v;
+        query = "";
+        render();
+        window.scrollTo(0, 0);
+        return;
       case "study":
       case "example":
         active = null;
@@ -327,6 +342,7 @@
   });
   function capture() {
     const s = { setup, view, major, path, course, unit, level, query, concept };
+    if (view === "reference") s.query = $("#lookup")?.value || "";
     if (active)
       s.fixed = {
         id: active.id,
@@ -407,7 +423,12 @@
       view = "study";
       concept = a;
     }
-    if (["skills", "goals"].includes(page)) view = page;
+    if (page === "project" && StepUp.applied.projects.some((x) => x.id === a)) {
+      view = page;
+      concept = a;
+    }
+    if (["skills", "goals", "transfer", "reference", "projects"].includes(page))
+      view = page;
     if (page === "lesson" && StepUp.lessons.get(a)) {
       view = "theory";
       concept = a;
