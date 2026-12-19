@@ -4,20 +4,20 @@ Phase 6 adds seven recognition decks, a daily selection and private assignments 
 
 Rebuild with `node tests/practice/inventory.mjs > INVENTORY.md` after running the validation suites. Each row has 25 seeds numbered 0–24. Routes and practice modes do not increase the exercise count.
 
-- Generated coverage spans 34 courses and 118 course-unit pairs.
+- Generated coverage spans 34 courses and 129 course-unit pairs.
 - Library coverage spans 35 courses and 46 course-unit pairs.
-- Combined coverage spans 44 courses and 134 course-unit pairs.
-- 146 structures yield 3650 generated prompts.
-- 30 structures have two routes. Across all seeds there are 11175 worked moves counting both routes and excluding method selection.
+- Combined coverage spans 44 courses and 145 course-unit pairs.
+- 163 structures yield 4075 generated prompts.
+- 35 structures have two routes. Across all seeds there are 12900 worked moves counting both routes and excluding method selection.
 
-- 22 generated visuals, 29 cross-course tactics and 10 pilot paths. Ratings are starting estimates shared by all seeds of a structure.
+- 22 generated visuals, 32 cross-course tactics and 10 pilot paths. Ratings are starting estimates shared by all seeds of a structure.
 
 | Difficulty | Structures | Exercises |
 | --- | ---: | ---: |
 | Foundation | 9 | 225 |
-| Application | 50 | 1250 |
-| Intermediate | 50 | 1250 |
-| Exam | 30 | 750 |
+| Application | 53 | 1325 |
+| Intermediate | 59 | 1475 |
+| Exam | 35 | 875 |
 | Mastery | 7 | 175 |
 
 | Course | Unit | Skill | Level | Prerequisite | Model | Routes | Item rating | Tactics | Reference key |
@@ -154,24 +154,41 @@ Rebuild with `node tests/practice/inventory.mjs > INVENTORY.md` after running th
 | Linear Algebra | Matrices | Matrix prediction | Application | Dot products | — | 1 | 965 | Weighted inputs | `matvec` |
 | Circuits I | Ohm law | Sensor voltage divider | Application | Ohm’s law | — | 1 | 965 | Weighted inputs | `divider` |
 | Calculus I | Continuity | Domain and range of a radical | Foundation | Order and square roots | — | 1 | 780 | Boundaries and scale | `bounds` |
-| Calculus II | Sequences and series | Geometric series remainder | Intermediate | Fractional powers | — | 1 | 1110 | Boundaries and scale | `geometric` |
-| Linear Algebra | Vector spaces | Recover basis coordinates | Intermediate | Linear systems | — | 1 | 1110 | Decompose a system | `span` |
+| Calculus II | Sequences and series | Geometric series remainder | Intermediate | Fractional powers | — | 2 | 1135 | Boundaries and scale | `geometric` |
+| Linear Algebra | Vector spaces | Recover basis coordinates | Intermediate | Linear systems | — | 2 | 1135 | Decompose a system | `span` |
 | Differential Equations | Systems | Separate coupled rates | Exam | Eigenvectors | — | 1 | 1290 | Decompose a system | `decouple` |
 | Probability | Random variables | Expected net reward | Application | Equal likelihood | — | 1 | 945 | Decompose a system | `payout` |
 | Statistics | Sampling | Known-noise confidence interval | Intermediate | Standard error | — | 1 | 1110 | Boundaries and scale | `interval` |
 | Programming I | Control flow | Trace a conditional accumulator | Application | Integers and comparisons | — | 1 | 945 | Prefix invariants | `branch` |
 | Data Structures | Stacks and queues | Undo a batch | Application | Last in first out | — | 1 | 945 | Prefix invariants | `stack` |
 | Algorithms | Complexity | Prove a triangular loop count | Intermediate | Loop invariants | — | 1 | 1110 | Prefix invariants | `invariant` |
-| Circuits I | Kirchhoff laws | Solve two coupled meshes | Exam | Linear elimination | — | 1 | 1275 | Decompose a system | `mesh` |
+| Circuits I | Kirchhoff laws | Solve two coupled meshes | Exam | Linear elimination | — | 2 | 1300 | Decompose a system | `mesh` |
 | Circuits I | Nodal analysis | Superpose ideal sources | Intermediate | Parallel resistance | — | 1 | 1110 | Decompose a system | `sources` |
 | Circuits II | RLC circuits | Classify an RLC transient | Exam | Quadratic roots | — | 1 | 1275 | Decompose a system | `damping` |
 | Circuits II | AC phasors | Resolve a sinusoidal current | Intermediate | Complex division | — | 1 | 1110 | Decompose a system | `phasor` |
 | Signals and Systems | Signal properties | Transform a pulse | Application | Affine inequalities | — | 1 | 945 | Boundaries and scale | `warp` |
 | Signals and Systems | Fourier transform | Transform a centered pulse | Intermediate | Sinusoidal integrals | — | 1 | 1110 | Boundaries and scale | `spectrum` |
+| Discrete Mathematics | Logic | Count counterexamples | Application | Integer order | — | 1 | 945 | Witness and count | `implication` |
+| Discrete Mathematics | Combinatorics | Indexed sums and products | Application | Integer operations | — | 1 | 945 | Witness and count | `blocks` |
+| Calculus I | Applications of derivatives | Optimize a riverside enclosure | Exam | Quadratic functions | — | 2 | 1300 | Eliminate a constraint | `optimize` |
+| Calculus II | Power series | Test a power series at both boundaries | Exam | Harmonic series | — | 1 | 1290 | Witness and count | `endpoints` |
+| Calculus II | Polar and parametric curves | Spiral area | Intermediate | Radian measure | — | 1 | 1110 | Eliminate a constraint | `sector` |
+| Linear Algebra | Orthogonality | Fit by orthogonal projection | Exam | Inner products | — | 1 | 1290 | Eliminate a constraint | `orthogonal` |
+| Differential Equations | Exact equations | Recover an exact differential | Intermediate | Partial derivatives | — | 1 | 1110 | Eliminate a constraint | `potential` |
+| Differential Equations | Series solutions | Build a recurrence from a differential equation | Intermediate | Power series | — | 2 | 1135 | Eliminate a constraint | `seriesode` |
+| Probability | Joint distributions | Recover joint dependence | Intermediate | Conditional probability | — | 1 | 1125 | Identify the scale | `joint` |
+| Statistics | Estimation | Interval with estimated noise | Intermediate | Sample variance | — | 1 | 1110 | Identify the scale | `student` |
+| Programming I | Arrays | Separate alias and copy | Application | Integer parsing | — | 1 | 945 | Witness and count | `mutation` |
+| Data Structures | Hash tables | Probe across deleted slots | Intermediate | Circular arrays | — | 1 | 1110 | Witness and count | `deleted` |
+| Circuits II | AC power | Complex power from RMS phasors | Intermediate | Conjugation | — | 1 | 1110 | Identify the scale | `watts` |
+| Circuits II | Two-port networks | Load a two-port network | Exam | Simultaneous equations | — | 1 | 1275 | Eliminate a constraint | `ports` |
+| Control Systems | Root locus | Trace a root locus boundary | Exam | Quadratic discriminants | — | 1 | 1275 | Eliminate a constraint | `locus` |
+| Control Systems | State space | Read a state model | Intermediate | Matrix products | — | 1 | 1110 | Eliminate a constraint | `state` |
+| Control Systems | PID | One sampled PID update | Intermediate | Finite differences | — | 1 | 1110 | Identify the scale | `pid` |
 
 ## Phase 8 unranked capstones
 
-The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 154 structures and 3,850 seeded prompts. Every generated variant has a question-only reference.
+The original totals above exclude the following eight structures. Each has 25 seeds and two routes. The full generated bank now contains 171 structures and 4,275 seeded prompts. Every generated variant has a question-only reference.
 
 | Course | Unit | Challenge | Skill IDs | ID |
 | --- | --- | --- | --- | --- |
@@ -188,30 +205,30 @@ The original totals above exclude the following eight structures. Each has 25 se
 
 Phase 9 began independent printed-prompt verification. The current [version ledger](verification.json) covers every structure, including capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).
 
-## Phase 13 instructional coverage
+## Phase 14 instructional coverage
 
 Each lesson has a separate worked example and a [reference calculation](lesson-verification.json). A link means that the lesson teaches a relevant technique. It does not certify complete instruction for the entire unit. Instructor review is pending for every lesson.
 
 | Course | Linked structures including capstones | Skills without lessons |
 | --- | ---: | --- |
-| Calculus I | 7 / 7 | — |
-| Calculus II | 16 / 16 | — |
+| Calculus I | 8 / 8 | — |
+| Calculus II | 18 / 18 | — |
 | Calculus III | 2 / 7 | triangle, divergence, work, circulation, polar |
-| Linear Algebra | 9 / 9 | — |
-| Differential Equations | 9 / 9 | — |
-| Probability | 3 / 5 | ordered, waiting |
-| Statistics | 4 / 5 | posterior |
-| Discrete Mathematics | 0 / 3 | union, bipartite, recurrence |
+| Linear Algebra | 10 / 10 | — |
+| Differential Equations | 11 / 11 | — |
+| Probability | 6 / 6 | — |
+| Statistics | 6 / 6 | — |
+| Discrete Mathematics | 3 / 5 | bipartite, recurrence |
 | Numerical Methods | 2 / 3 | quadrature |
 | Complex Analysis | 1 / 2 | residue |
 | Optimization | 1 / 1 | — |
 | Circuits I | 9 / 9 | — |
-| Circuits II | 4 / 4 | — |
+| Circuits II | 6 / 6 | — |
 | Electronics I | 1 / 2 | saturation |
 | Electronics II | 0 / 1 | inverter |
 | Signals and Systems | 9 / 9 | — |
 | Digital Logic | 1 / 3 | adder, counter |
-| Control Systems | 3 / 4 | gain |
+| Control Systems | 7 / 7 | — |
 | Power Systems | 0 / 2 | wye, per-unit |
 | Communication Systems | 0 / 2 | sidebands, capacity |
 | Electromagnetics | 5 / 5 | — |
@@ -221,8 +238,8 @@ Each lesson has a separate worked example and a [reference calculation](lesson-v
 | Thermodynamics | 1 / 2 | entropy |
 | Physics III: Waves and Optics | 1 / 2 | lens |
 | Quantum Mechanics | 1 / 2 | wavefunction |
-| Programming I | 6 / 6 | — |
-| Data Structures | 8 / 8 | — |
+| Programming I | 7 / 7 | — |
+| Data Structures | 9 / 9 | — |
 | Algorithms | 9 / 9 | — |
 | Computer Architecture | 3 / 3 | — |
 | Machine Learning | 4 / 4 | — |
@@ -231,170 +248,214 @@ Each lesson has a separate worked example and a [reference calculation](lesson-v
 
 | Lesson | Version | Practice links in order |
 | --- | --- | --- |
-| [Change the variable](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/substitution) | 1 | substitution, nested, logparts, odd-sine |
-| [Move a derivative](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/parts) | 1 | parts, logparts, repeated, cyclic, improper |
-| [Reduce a polynomial in stages](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/repeated) | 1 | repeated, parts |
-| [When an integral returns](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/cyclic) | 1 | cyclic |
-| [Split a rational expression](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/fractions) | 1 | fractions, division, reciprocal, cascade, zero, summit-dose |
-| [Divide before decomposing](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/division) | 1 | division, fractions |
-| [Choose a trigonometric identity](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/identity) | 1 | half-angle, odd-sine |
-| [Combine substitution and parts](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/combined) | 1 | logparts, improper |
-| [Test an infinite tail](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/tail) | 1 | tail, improper, summit-dose |
-| [Separate equilibrium and transient](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/forcing) | 1 | forcing, modes, summit-ramp, discharge |
-| [Separate variables safely](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/separation) | 1 | blowup, reciprocal |
-| [Find the natural modes](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/modes) | 1 | oscillator, double-root |
-| [Read a causal transform](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/laplace) | 1 | laplace, cascade |
-| [See the directions that survive](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/eigen) | 1 | eigendirection, basis, summit-mix |
-| [Find the closest point on a line](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/projection) | 1 | projection |
-| [Account for every branch](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/node) | 1 | node, ohm, loading, summit-charge |
-| [Follow a circuit transient](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/storage) | 1 | discharge, inductive, summit-charge |
-| [Why different waves separate](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/harmonics) | 1 | harmonics, summit-filter |
-| [Read a filter as a rotation](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/phase) | 1 | phase, summit-filter |
-| [Choose a Gaussian surface](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/flux) | 1 | flux, sphere, summit-field |
-| [Separate impact from motion](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/momentum) | 1 | collision, impact, summit-cart, trajectory |
-| [Keep the cheapest valid path](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/routing) | 1 | routing, summit-network |
-| [Choose a sufficient state](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/knapsack) | 1 | knapsack, greedy, summit-network |
-| [Match a function near a point](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/taylor) | 1 | taylor |
-| [Choose a branch for a radical](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/radical) | 1 | trig-sub |
-| [Eliminate without losing solutions](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/elimination) | 1 | elimination |
-| [Measure oriented area](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/area) | 1 | area |
-| [Find the greatest stretch](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/singular) | 1 | singular |
-| [Slide one signal past another](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/overlap) | 1 | overlap, shift |
-| [Recognize indistinguishable samples](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/alias) | 1 | alias |
-| [Connect wave speed and wavelength](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/propagation) | 1 | propagation |
-| [Turn circulation into surface flux](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/stokes) | 1 | stokes |
-| [Measure rotational leverage](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/torque) | 1 | torque |
-| [Count the disorder](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/inversions) | 1 | inversions |
-| [Prove a running total](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/prefix) | 1 | prefix |
-| [Track the oldest waiting item](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/fifo) | 1 | fifo |
-| [Count levels in a perfect tree](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/tree) | 1 | tree |
-| [Follow a circular probe sequence](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/probing) | 1 | probing |
-| [Pay for future stack removals](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/amortized) | 1 | amortized |
-| [Store values and split integers](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/remainder) | 1 | remainder |
-| [Count visits to a loop](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/stride) | 1 | stride |
-| [Separate a call from its result](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/functions) | 1 | scope, recursive |
-| [Locate an array element in memory](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/indexing) | 1 | indexing |
-| [Unwind a call stack](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/recursive) | 1 | recursive |
-| [Halve a sorted search space](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/search) | 1 | binary-locate, stride |
-| [Test a local choice](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/greedy) | 1 | greedy |
-| [Read a signed bit pattern](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/signed) | 1 | signed |
-| [Overlap work across stages](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/pipeline) | 1 | pipeline |
-| [Map an address to a cache line](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/cache) | 1 | cache |
-| [Share a processor fairly](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/schedule) | 1 | round-robin, fifo |
-| [Turn odds into a score](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/logit) | 1 | logit |
-| [Pass a sensitivity backward](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/backprop) | 1 | backprop |
-| [Balance missed cases and false alarms](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/fscore) | 1 | fscore |
-| [Recover factors from roots](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/factor) | 1 | fractions |
-| [Keep an equation balanced](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/balance) | 1 | elimination |
-| [Measure a local rate](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/chain) | 1 | chain, tangent |
-| [Accumulate area in strips](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/rectangles) | 1 | rectangles, primitive |
-| [Count independent successes](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/binomial) | 1 | binomial |
-| [Choose a downhill step](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/gradient) | 1 | gradient |
-| [Rotate and divide complex numbers](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/conjugate) | 1 | conjugate, phase |
-| [Read a two-state measurement](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/expectation) | 1 | expectation |
-| [Locate bright optical fringes](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/interference) | 1 | interference |
-| [Functions, slopes and intercepts](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/affine) | 1 | interpolation |
-| [Vectors as weighted sums](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/dot) | 1 | dot |
-| [Matrix transformations and predictions](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/matvec) | 1 | matvec |
-| [Estimate spread from a sample](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/variance) | 1 | variance |
-| [Fit a line to noisy measurements](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/fit) | 1 | fit |
-| [Differentiate a prediction error](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/loss) | 1 | loss |
-| [Decide with Boolean expressions](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/gates) | 1 | gates |
-| [Rewire a linked list](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/list) | 1 | splice-list |
-| [Restore a heap after insertion](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/heap) | 1 | sift |
-| [Choose a graph representation](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/edges) | 1 | edges |
-| [Explore a graph in waves](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/breadth) | 1 | breadth |
-| [Design a voltage divider](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/divider) | 1 | divider |
-| [Invert exponential growth](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/logs) | 1 | nested |
-| [Measure change along a direction](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/directional) | 1 | directional |
-| [Approximate a zero with a tangent](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/newton) | 1 | newton |
-| [Model a restoring force](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/oscillator) | 1 | oscillator |
-| [Test a conducting diode model](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/diode) | 1 | diode |
-| [Close a feedback loop](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/feedback) | 1 | closed-loop |
-| [Bound heat engine output](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/carnot) | 1 | carnot |
-| [Read a formula as a rule with boundaries](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/bounds) | 1 | bounds |
-| [Approach a missing point](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/limit) | 1 | removable |
-| [Join two rules continuously](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/join) | 1 | splice |
-| [Turn a derivative into a local prediction](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/tangent) | 1 | tangent |
-| [Reverse a rate to recover a total](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/primitive) | 1 | primitive |
-| [Distinguish a sequence from its sum](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/geometric) | 1 | geometric |
-| [Change coordinates in a basis](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/span) | 1 | span |
-| [Separate coupled differential equations](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/decouple) | 1 | decouple |
-| [Update a sample space after a draw](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/draws) | 1 | draws |
-| [Map outcomes to expected value](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/payout) | 1 | payout |
-| [Measure sampling uncertainty](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/interval) | 1 | interval |
-| [Compare a sample mean to a claim](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/testmean) | 1 | z-score |
-| [Trace decisions without losing state](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/branch) | 1 | branch |
-| [Undo changes with a stack](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/stack) | 1 | stack |
-| [Prove correctness while counting operations](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/invariant) | 1 | invariant, prefix |
-| [Combine series and parallel resistors](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/ohm) | 1 | ohm, divider |
-| [Track voltage around coupled loops](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/mesh) | 1 | mesh |
-| [Superpose linear circuit responses](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/sources) | 1 | sources |
-| [Replace a network at its terminals](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/equivalent) | 1 | loading |
-| [Follow an inductor after switching](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/inductor) | 1 | inductive |
-| [Represent sinusoidal quantities by complex numbers](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/phasor) | 1 | phasor, impedance |
-| [Classify a second-order transient](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/damping) | 1 | damping, resonance |
-| [Shift, stretch and reverse a signal](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/warp) | 1 | warp |
-| [Read the spectrum of a pulse](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/spectrum) | 1 | spectrum |
-| [Read poles as transient modes](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/cascade) | 1 | cascade |
-| [Test cubic feedback stability](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/stability) | 1 | routh |
-| [Read fractions and scale a quantity](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/ratios) | 1 | divider |
-| [Count factors and undo powers](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/powers) | 1 | geometric |
-| [Turn a triangle into a rotating vector](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/circle) | 1 | impedance |
+| [Change the variable](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/substitution) | 1 | substitution, nested, logparts, odd-sine |
+| [Move a derivative](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/parts) | 1 | parts, logparts, repeated, cyclic, improper |
+| [Reduce a polynomial in stages](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/repeated) | 1 | repeated, parts |
+| [When an integral returns](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/cyclic) | 1 | cyclic |
+| [Split a rational expression](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/fractions) | 1 | fractions, division, reciprocal, cascade, zero, summit-dose |
+| [Divide before decomposing](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/division) | 1 | division, fractions |
+| [Choose a trigonometric identity](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/identity) | 1 | half-angle, odd-sine |
+| [Combine substitution and parts](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/combined) | 1 | logparts, improper |
+| [Test an infinite tail](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/tail) | 1 | tail, improper, summit-dose |
+| [Separate equilibrium and transient](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/forcing) | 1 | forcing, modes, summit-ramp, discharge |
+| [Separate variables safely](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/separation) | 1 | blowup, reciprocal |
+| [Find the natural modes](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/modes) | 1 | oscillator, double-root |
+| [Read a causal transform](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/laplace) | 1 | laplace, cascade |
+| [See the directions that survive](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/eigen) | 1 | eigendirection, basis, summit-mix |
+| [Find the closest point on a line](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/projection) | 1 | projection |
+| [Account for every branch](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/node) | 1 | node, ohm, loading, summit-charge |
+| [Follow a circuit transient](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/storage) | 1 | discharge, inductive, summit-charge |
+| [Why different waves separate](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/harmonics) | 1 | harmonics, summit-filter |
+| [Read a filter as a rotation](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/phase) | 1 | phase, summit-filter |
+| [Choose a Gaussian surface](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/flux) | 1 | flux, sphere, summit-field |
+| [Separate impact from motion](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/momentum) | 1 | collision, impact, summit-cart, trajectory |
+| [Keep the cheapest valid path](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/routing) | 1 | routing, summit-network |
+| [Choose a sufficient state](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/knapsack) | 1 | knapsack, greedy, summit-network |
+| [Match a function near a point](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/taylor) | 1 | taylor |
+| [Choose a branch for a radical](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/radical) | 1 | trig-sub |
+| [Eliminate without losing solutions](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/elimination) | 1 | elimination |
+| [Measure oriented area](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/area) | 1 | area |
+| [Find the greatest stretch](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/singular) | 1 | singular |
+| [Slide one signal past another](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/overlap) | 1 | overlap, shift |
+| [Recognize indistinguishable samples](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/alias) | 1 | alias |
+| [Connect wave speed and wavelength](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/propagation) | 1 | propagation |
+| [Turn circulation into surface flux](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/stokes) | 1 | stokes |
+| [Measure rotational leverage](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/torque) | 1 | torque |
+| [Count the disorder](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/inversions) | 1 | inversions |
+| [Prove a running total](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/prefix) | 1 | prefix |
+| [Track the oldest waiting item](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/fifo) | 1 | fifo |
+| [Count levels in a perfect tree](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/tree) | 1 | tree |
+| [Follow a circular probe sequence](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/probing) | 1 | probing |
+| [Pay for future stack removals](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/amortized) | 1 | amortized |
+| [Store values and split integers](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/remainder) | 1 | remainder |
+| [Count visits to a loop](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/stride) | 1 | stride |
+| [Separate a call from its result](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/functions) | 1 | scope, recursive |
+| [Locate an array element in memory](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/indexing) | 1 | indexing |
+| [Unwind a call stack](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/recursive) | 1 | recursive |
+| [Halve a sorted search space](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/search) | 1 | binary-locate, stride |
+| [Test a local choice](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/greedy) | 1 | greedy |
+| [Read a signed bit pattern](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/signed) | 1 | signed |
+| [Overlap work across stages](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/pipeline) | 1 | pipeline |
+| [Map an address to a cache line](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/cache) | 1 | cache |
+| [Share a processor fairly](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/schedule) | 1 | round-robin, fifo |
+| [Turn odds into a score](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/logit) | 1 | logit |
+| [Pass a sensitivity backward](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/backprop) | 1 | backprop |
+| [Balance missed cases and false alarms](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/fscore) | 1 | fscore |
+| [Recover factors from roots](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/factor) | 1 | fractions |
+| [Keep an equation balanced](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/balance) | 1 | elimination |
+| [Measure a local rate](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/chain) | 1 | chain, tangent |
+| [Accumulate area in strips](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/rectangles) | 1 | rectangles, primitive |
+| [Count independent successes](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/binomial) | 1 | binomial |
+| [Choose a downhill step](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/gradient) | 1 | gradient |
+| [Rotate and divide complex numbers](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/conjugate) | 1 | conjugate, phase |
+| [Read a two-state measurement](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/expectation) | 1 | expectation |
+| [Locate bright optical fringes](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/interference) | 1 | interference |
+| [Functions, slopes and intercepts](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/affine) | 1 | interpolation |
+| [Vectors as weighted sums](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/dot) | 1 | dot |
+| [Matrix transformations and predictions](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/matvec) | 1 | matvec |
+| [Estimate spread from a sample](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/variance) | 1 | variance |
+| [Fit a line to noisy measurements](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/fit) | 1 | fit |
+| [Differentiate a prediction error](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/loss) | 1 | loss |
+| [Decide with Boolean expressions](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/gates) | 1 | gates |
+| [Rewire a linked list](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/list) | 1 | splice-list |
+| [Restore a heap after insertion](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/heap) | 1 | sift |
+| [Choose a graph representation](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/edges) | 1 | edges |
+| [Explore a graph in waves](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/breadth) | 1 | breadth |
+| [Design a voltage divider](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/divider) | 1 | divider |
+| [Invert exponential growth](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/logs) | 1 | nested |
+| [Measure change along a direction](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/directional) | 1 | directional |
+| [Approximate a zero with a tangent](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/newton) | 1 | newton |
+| [Model a restoring force](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/oscillator) | 1 | oscillator |
+| [Test a conducting diode model](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/diode) | 1 | diode |
+| [Close a feedback loop](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/feedback) | 1 | closed-loop |
+| [Bound heat engine output](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/carnot) | 1 | carnot |
+| [Read a formula as a rule with boundaries](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/bounds) | 1 | bounds |
+| [Approach a missing point](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/limit) | 1 | removable |
+| [Join two rules continuously](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/join) | 1 | splice |
+| [Turn a derivative into a local prediction](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/tangent) | 1 | tangent |
+| [Reverse a rate to recover a total](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/primitive) | 1 | primitive |
+| [Distinguish a sequence from its sum](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/geometric) | 1 | geometric |
+| [Change coordinates in a basis](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/span) | 1 | span |
+| [Separate coupled differential equations](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/decouple) | 1 | decouple |
+| [Update a sample space after a draw](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/draws) | 1 | draws |
+| [Map outcomes to expected value](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/payout) | 1 | payout |
+| [Measure sampling uncertainty](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/interval) | 1 | interval |
+| [Compare a sample mean to a claim](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/testmean) | 1 | z-score |
+| [Trace decisions without losing state](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/branch) | 1 | branch |
+| [Undo changes with a stack](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/stack) | 1 | stack |
+| [Prove correctness while counting operations](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/invariant) | 1 | invariant, prefix |
+| [Combine series and parallel resistors](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/ohm) | 1 | ohm, divider |
+| [Track voltage around coupled loops](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/mesh) | 1 | mesh |
+| [Superpose linear circuit responses](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/sources) | 1 | sources |
+| [Replace a network at its terminals](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/equivalent) | 1 | loading |
+| [Follow an inductor after switching](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/inductor) | 1 | inductive |
+| [Represent sinusoidal quantities by complex numbers](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/phasor) | 1 | phasor, impedance |
+| [Classify a second-order transient](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/damping) | 1 | damping, resonance |
+| [Shift, stretch and reverse a signal](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/warp) | 1 | warp |
+| [Read the spectrum of a pulse](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/spectrum) | 1 | spectrum |
+| [Read poles as transient modes](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/cascade) | 1 | cascade |
+| [Test cubic feedback stability](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/stability) | 1 | routh |
+| [Read fractions and scale a quantity](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/ratios) | 1 | divider |
+| [Count factors and undo powers](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/powers) | 1 | geometric |
+| [Turn a triangle into a rotating vector](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/circle) | 1 | impedance |
+| [Read indices, sums and products](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/notation) | 1 | blocks |
+| [Read membership, unions and intersections](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/sets) | 1 | union |
+| [Read quantifiers and justify implications](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/logic) | 1 | implication |
+| [Manipulate inequalities without losing solutions](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/order) | 1 | implication |
+| [Reverse a function on a chosen branch](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/inverse) | 1 | bounds |
+| [Choose an inverse trigonometric branch](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/arc) | 1 | trig-sub |
+| [Distinguish one-sided infinite limits](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/infinity) | 1 | removable |
+| [Differentiate a constraint](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/implicit) | 1 | chain |
+| [Optimize a constrained design](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/optimum) | 1 | optimize |
+| [Choose a series comparison](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/comparison) | 1 | tail |
+| [Distinguish ratio and root tests](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/ratioTest) | 1 | endpoints |
+| [Check absolute and conditional convergence](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/endpoints) | 1 | endpoints |
+| [Certify a Taylor approximation](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/remainderBound) | 1 | taylor |
+| [Sweep a polar curve and trace a parameter](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/sector) | 1 | sector |
+| [Diagnose a deficient linear system](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/rank) | 1 | elimination |
+| [Construct an orthonormal basis for fitting](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/orthogonal) | 1 | orthogonal |
+| [Interpret singular values as stretches](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/svd) | 1 | singular |
+| [Recover a potential from an exact equation](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/potential) | 1 | potential |
+| [Recognize a resonant forcing term](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/resonant) | 1 | oscillator |
+| [Evolve a system with too few eigenvectors](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/defective) | 1 | decouple |
+| [Construct a solution coefficient by coefficient](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/seriesode) | 1 | seriesode |
+| [Decide whether order matters](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/counting) | 1 | ordered |
+| [Count trials through the first success](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/waiting) | 1 | waiting |
+| [Read dependence from a joint table](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/joint) | 1 | joint |
+| [Estimate an unknown noise scale](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/student) | 1 | student |
+| [Plan power and control false alarms](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/powerTest) | 1 | z-score |
+| [Update a probability with evidence](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/posterior) | 1 | posterior |
+| [Parse values and track shared objects](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/mutation) | 1 | mutation |
+| [Maintain a linked queue invariant](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/queue) | 1 | fifo |
+| [Delete without breaking probe chains](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/deleted) | 1 | deleted |
+| [Separate worst case from average cost](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/average) | 1 | binary-locate |
+| [Test a network with a dependent source](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/dependent) | 1 | loading |
+| [Switch a loaded divider with stored charge](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/initial) | 1 | discharge |
+| [Distinguish real, reactive and apparent power](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/watts) | 1 | watts |
+| [Terminate a two-port network](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/ports) | 1 | ports |
+| [Estimate resonant bandwidth](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/bandwidth) | 1 | resonance |
+| [Convolve a ramp with a moving window](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/piecewise) | 1 | shift |
+| [Invert a transform with its convergence region](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/roc) | 1 | cascade |
+| [Reconstruct a bandlimited waveform](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/reconstruct) | 1 | alias |
+| [Follow poles as gain changes](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/locus) | 1 | locus |
+| [Read Bode gain and phase margins](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/margin) | 1 | gain |
+| [Build a state-space model](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/state) | 1 | state |
+| [Update a sampled feedback controller](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/pid) | 1 | pid |
 
 All lessons have a separate integer check. Interactive labs are listed by unit below. Selected fixed exercise types also link to lessons through the mapping in src/ui/concepts.js. Fixed-only units have no guaranteed instructional coverage.
 
-## Phase 13 question-only verification
+## Phase 14 question-only verification
 
-**printed prompt + reference grid** (154) — removable, splice, chain, tangent, primitive, rectangles, substitution, parts, repeated, cyclic, fractions, division, half-angle, trig-sub, tail, nested, taylor, dot, directional, triangle, divergence, work, circulation, elimination, area, eigendirection, projection, singular, blowup, forcing, oscillator, laplace, ordered, draws, waiting, binomial, variance, z-score, posterior, union, bipartite, recurrence, newton, interpolation, quadrature, conjugate, residue, gradient, polar, ohm, node, loading, discharge, inductive, impedance, resonance, diode, saturation, inverter, overlap, harmonics, alias, adder, counter, closed-loop, routh, gain, wye, per-unit, sidebands, capacity, flux, propagation, trajectory, collision, torque, lagrange, stored, induction, carnot, entropy, interference, lens, wavefunction, expectation, zero, remainder, stride, indexing, recursive, fifo, tree, probing, inversions, knapsack, routing, signed, pipeline, cache, logit, backprop, fscore, bernoulli, logparts, odd-sine, improper, reciprocal, double-root, modes, cascade, phase, shift, sphere, impact, prefix, basis, stokes, greedy, amortized, scope, round-robin, splice-list, sift, edges, breadth, binary-locate, gates, fit, loss, matvec, divider, bounds, geometric, span, decouple, payout, interval, branch, stack, invariant, mesh, sources, damping, phasor, warp, spectrum, summit-dose, summit-ramp, summit-mix, summit-filter, summit-charge, summit-field, summit-cart, summit-network.
+**printed prompt + reference grid** (171) — removable, splice, chain, tangent, primitive, rectangles, substitution, parts, repeated, cyclic, fractions, division, half-angle, trig-sub, tail, nested, taylor, dot, directional, triangle, divergence, work, circulation, elimination, area, eigendirection, projection, singular, blowup, forcing, oscillator, laplace, ordered, draws, waiting, binomial, variance, z-score, posterior, union, bipartite, recurrence, newton, interpolation, quadrature, conjugate, residue, gradient, polar, ohm, node, loading, discharge, inductive, impedance, resonance, diode, saturation, inverter, overlap, harmonics, alias, adder, counter, closed-loop, routh, gain, wye, per-unit, sidebands, capacity, flux, propagation, trajectory, collision, torque, lagrange, stored, induction, carnot, entropy, interference, lens, wavefunction, expectation, zero, remainder, stride, indexing, recursive, fifo, tree, probing, inversions, knapsack, routing, signed, pipeline, cache, logit, backprop, fscore, bernoulli, logparts, odd-sine, improper, reciprocal, double-root, modes, cascade, phase, shift, sphere, impact, prefix, basis, stokes, greedy, amortized, scope, round-robin, splice-list, sift, edges, breadth, binary-locate, gates, fit, loss, matvec, divider, bounds, geometric, span, decouple, payout, interval, branch, stack, invariant, mesh, sources, damping, phasor, warp, spectrum, implication, blocks, optimize, endpoints, sector, orthogonal, potential, seriesode, joint, student, mutation, deleted, watts, ports, locus, state, pid, summit-dose, summit-ramp, summit-mix, summit-filter, summit-charge, summit-field, summit-cart, summit-network.
 
-## Phase 13 audit by discipline and unit
+## Phase 14 audit by discipline and unit
 
-16 disciplines share 125 courses and 527 units. 90 units link to lessons with guided examples, 68 to a lesson lab, 134 to at least one fixed or generated exercise and 118 to independent generated practice. 393 have no bank exercises. 125 generated structures have concept links. A unit may link to more than one technique.
+16 disciplines share 125 courses and 527 units. 106 units link to lessons with guided examples, 75 to a lesson lab, 145 to at least one fixed or generated exercise and 129 to independent generated practice. 382 have no bank exercises. 147 generated structures have concept links. A unit may link to more than one technique.
 
 Each course counts once per discipline even when several specializations share it. Totals overlap across disciplines. Blank coverage is represented by zero or a dash. Human pedagogical review is pending throughout.
 
 | Discipline | Courses | Mapped units | Learn + example | Lab | Practice | Independent |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mathematics | 21 | 111 | 48 | 38 | 67 | 62 |
-| Physics | 21 | 113 | 44 | 31 | 62 | 57 |
-| Computer Science | 29 | 144 | 62 | 49 | 78 | 75 |
-| Electrical Engineering | 38 | 193 | 67 | 48 | 92 | 86 |
-| Mechanical Engineering | 23 | 121 | 41 | 30 | 61 | 53 |
-| Civil Engineering | 24 | 118 | 38 | 29 | 55 | 48 |
-| Chemical Engineering | 19 | 96 | 38 | 29 | 51 | 47 |
-| Aerospace Engineering | 19 | 97 | 40 | 30 | 57 | 51 |
-| Biomedical Engineering | 18 | 97 | 51 | 40 | 64 | 60 |
-| Computer Engineering | 18 | 98 | 44 | 31 | 60 | 56 |
-| Industrial Engineering | 18 | 93 | 43 | 33 | 57 | 53 |
-| Materials Engineering | 15 | 79 | 38 | 29 | 50 | 47 |
-| Environmental Engineering | 17 | 90 | 39 | 29 | 53 | 49 |
-| Nuclear Engineering | 15 | 80 | 39 | 29 | 54 | 49 |
-| Petroleum & Mining Engineering | 15 | 80 | 38 | 29 | 52 | 48 |
-| Agricultural Engineering | 15 | 81 | 38 | 29 | 53 | 48 |
-- Comprehensive · 30
-- Partial · 104
-- Mapped · 393
+| Mathematics | 21 | 111 | 58 | 41 | 73 | 68 |
+| Physics | 21 | 113 | 50 | 33 | 66 | 61 |
+| Computer Science | 29 | 144 | 72 | 52 | 84 | 81 |
+| Electrical Engineering | 38 | 193 | 79 | 54 | 101 | 95 |
+| Mechanical Engineering | 23 | 121 | 51 | 34 | 68 | 60 |
+| Civil Engineering | 24 | 118 | 44 | 31 | 59 | 52 |
+| Chemical Engineering | 19 | 96 | 44 | 31 | 55 | 51 |
+| Aerospace Engineering | 19 | 97 | 50 | 34 | 64 | 58 |
+| Biomedical Engineering | 18 | 97 | 57 | 43 | 68 | 64 |
+| Computer Engineering | 18 | 98 | 50 | 33 | 64 | 60 |
+| Industrial Engineering | 18 | 93 | 50 | 35 | 61 | 57 |
+| Materials Engineering | 15 | 79 | 44 | 31 | 54 | 51 |
+| Environmental Engineering | 17 | 90 | 45 | 31 | 57 | 53 |
+| Nuclear Engineering | 15 | 80 | 45 | 31 | 58 | 53 |
+| Petroleum & Mining Engineering | 15 | 80 | 44 | 31 | 56 | 52 |
+| Agricultural Engineering | 15 | 81 | 44 | 31 | 57 | 52 |
+- Comprehensive · 37
+- Partial · 108
+- Mapped · 382
 
 ### Foundational courses
 
-Introductory algebra and trigonometry have no separate survey IDs in the map. Study balance, ratios, powers, affine functions, domains, logs, the unit circle, identities and complex numbers via the linked paths. Practice uses the original course IDs. Rational inequalities, inverse trig branches and general polynomial equations still need instruction.
+Introductory algebra and trigonometry have no separate survey IDs in the map. Study balance, ratios, powers, affine functions, domains, logs, the unit circle, identities and complex numbers via the linked paths. Practice uses the original course IDs. The optional Mathematical foundations path adds notation, logic, inequalities and inverse branches. Rational sign charts and higher-degree factorization need additional practice. The 21 new related-practice links give supporting work only. They cannot qualify a lesson as direct coverage.
 
 | Course | Comprehensive | Partial | Map only | Scope of selected objectives | Remaining academic gaps |
 | --- | ---: | ---: | ---: | --- | --- |
-| Calculus I | 5 | 0 | 0 | Repair a hole and a switch, linearize a cubic and integrate a rate | Add one-sided infinite limits, implicit differentiation and constrained extrema. |
-| Calculus II | 2 | 5 | 1 | Geometric tails and exponential washout | Teach comparison and ratio tests, convergence endpoints and polar geometry. |
-| Linear Algebra | 2 | 4 | 0 | Matrix predictions and independent modes | Add rank-deficient systems, span proofs, orthogonalization and a least-squares project. |
-| Differential Equations | 1 | 4 | 2 | Decouple a symmetric two-state system | Extend to defective systems, exactness, forced resonance and series solutions. |
-| Probability | 3 | 2 | 1 | Finite conditional draws, expected value and independent trials | Add counting proofs, geometric waiting time, joint laws and covariance. |
-| Statistics | 3 | 2 | 0 | Known-noise mean intervals and tests, simple regression | Add unknown variance, power, multiple comparisons and posterior uncertainty. |
-| Programming I | 1 | 4 | 0 | Integer branches and prefix loops | Add type conversions, aliasing, nested scopes, recursive termination and boundary tests. |
-| Data Structures | 3 | 3 | 0 | List rotation, heap repair and graph storage | Add linked queue operations, tree invariants and probing after deletion. |
-| Algorithms | 2 | 4 | 0 | Adjacent swaps and proof of triangular cost | Add induction on recursive calls, BFS shortest-path proofs on new graphs and adversarial cases. |
-| Circuits I | 4 | 2 | 0 | Shared mesh current, matched loading, RC timing and initial coil slope | Add dependent sources, loaded dividers and nonzero initial conditions. |
-| Circuits II | 2 | 1 | 2 | RMS phasors and underdamped series RLC | Add complex power, two-port parameters and measured resonance bandwidth. |
-| Signals and Systems | 2 | 5 | 0 | Orthogonal harmonics and a rectangular pulse transform | Add convolution beyond boxes, transform inversion, region of convergence and sampling reconstruction. |
-| Control Systems | 0 | 3 | 3 | Introductory pole and cubic tests only | Add feedback design practice, margins, root locus and state-space control. |
+| Discrete Mathematics | 0 | 5 | 1 | Sets, indexed products, implication and two proofs of parity | Develop quantifier negation practice and proofs with nested induction. |
+| Calculus I | 5 | 0 | 0 | One-sided divergence, implicit slopes and constrained area | Add independent sign charts, vertical tangencies and competing extrema. |
+| Calculus II | 3 | 5 | 0 | Comparison, ratio and root tests, endpoints, Taylor estimates, polar area and combined integration | Add mixed test selection on unfamiliar series, parametric length and rigorous remainder comparisons. |
+| Linear Algebra | 2 | 4 | 0 | Rank loss, span, Gram–Schmidt, fitting and singular values | Develop inconsistent rectangular systems, rank thresholds and noisy least squares. |
+| Differential Equations | 1 | 6 | 0 | Potentials, resonance, defective systems, series and transform methods | Add independently graded generalized eigenvectors, piecewise forcing and interval analysis. |
+| Probability | 4 | 2 | 0 | Counting, waiting, joint laws and dependence | Add conditional densities, conditioning on partitions and continuous covariance. |
+| Statistics | 3 | 2 | 0 | Sampling, estimated variance, power, posterior updating and multiplicity | Add assumption violations, unequal variances, posterior intervals and study design. |
+| Programming I | 2 | 3 | 0 | Conversion, scope, aliasing, mutation and termination | Practice nested scopes, malformed inputs and nonterminating recursion. |
+| Data Structures | 4 | 2 | 0 | Queue links, tree invariants, deletion and probe chains | Add empty queue repairs, rebalancing and resizing with collisions. |
+| Algorithms | 2 | 4 | 0 | Discovery, shortest paths, greedy choice, recurrences and cost models | Add graded exchange arguments, complete discovery orders and adversarial inputs. |
+| Circuits I | 4 | 2 | 0 | Dependent sources, loaded dividers and stored energy | Add independent source constraints and switched networks with multiple storage elements. |
+| Circuits II | 3 | 2 | 0 | Complex power, port signs and bandwidth | Add measured resonance fits, matching and nonideal loads. |
+| Signals and Systems | 2 | 5 | 0 | Piecewise overlap, inverse transforms, support and reconstruction | Add independently graded moving boundaries, two-sided inversion and filter design. |
+| Control Systems | 2 | 4 | 0 | Pole motion, margins, state models and sampled PID | Add gain crossover ambiguity, controllability and saturation studies. |
 
 ### Components still needed
 
@@ -402,34 +463,36 @@ These gaps are for the named catalog unit, even if a related practice link appea
 
 | Course | Unit | Missing instructional components |
 | --- | --- | --- |
+| Discrete Mathematics | Logic | lab for logic · checked application |
+| Discrete Mathematics | Sets | lab for sets · checked application |
+| Discrete Mathematics | Proofs | direct lesson and example · generated practice and delayed retry · checked application |
+| Discrete Mathematics | Combinatorics | checked application |
+| Discrete Mathematics | Graphs | direct lesson and example · direct instruction for bipartite · checked application |
+| Discrete Mathematics | Recurrences | direct lesson and example · direct instruction for recurrence · checked application |
 | Calculus II | Substitution | lab for logs |
 | Calculus II | Integration by parts | lab for repeated · lab for cyclic · lab for combined |
 | Calculus II | Partial fractions | checked application |
 | Calculus II | Trigonometric integrals | lab for radical · checked application |
-| Calculus II | Power series | checked application |
-| Calculus II | Polar and parametric curves | direct lesson and example · generated practice and delayed retry · checked application |
+| Calculus II | Polar and parametric curves | checked application |
 | Linear Algebra | Linear systems | lab for elimination · lab for balance · checked application |
 | Linear Algebra | Vector spaces | lab for span · checked application |
 | Linear Algebra | Orthogonality | checked application |
-| Linear Algebra | SVD | checked application |
+| Linear Algebra | SVD | lab for svd · checked application |
 | Differential Equations | Separable equations | checked application |
 | Differential Equations | Linear first-order equations | checked application |
-| Differential Equations | Exact equations | direct lesson and example · generated practice and delayed retry · checked application |
+| Differential Equations | Exact equations | lab for potential · checked application |
 | Differential Equations | Second-order equations | lab for oscillator · checked application |
 | Differential Equations | Laplace transforms | checked application |
-| Differential Equations | Series solutions | direct lesson and example · generated practice and delayed retry · checked application |
-| Probability | Counting | direct lesson and example · direct instruction for ordered · checked application |
-| Probability | Expectation | direct lesson and example · direct instruction for waiting · checked application |
-| Probability | Joint distributions | direct lesson and example · generated practice and delayed retry · checked application |
-| Statistics | Estimation | lab for variance · checked application |
-| Statistics | Bayesian inference | direct lesson and example · direct instruction for posterior · checked application |
+| Differential Equations | Series solutions | lab for seriesode · checked application |
+| Probability | Counting | lab for counting · checked application |
+| Probability | Expectation | lab for waiting · checked application |
+| Statistics | Estimation | lab for variance · lab for student · checked application |
+| Statistics | Bayesian inference | lab for posterior · checked application |
 | Programming I | Variables | checked application |
 | Programming I | Functions | checked application |
-| Programming I | Arrays | checked application |
 | Programming I | Recursion | checked application |
 | Data Structures | Stacks and queues | lab for amortized |
 | Data Structures | Trees | lab for tree · checked application |
-| Data Structures | Hash tables | checked application |
 | Algorithms | Searching | checked application |
 | Algorithms | Dynamic programming | checked application |
 | Algorithms | Greedy algorithms | lab for greedy · checked application |
@@ -437,8 +500,7 @@ These gaps are for the named catalog unit, even if a related practice link appea
 | Circuits I | Ohm law | lab for divider · lab for ratios |
 | Circuits I | Nodal analysis | checked application |
 | Circuits II | Impedance | checked application |
-| Circuits II | AC power | direct lesson and example · generated practice and delayed retry · checked application |
-| Circuits II | Two-port networks | direct lesson and example · generated practice and delayed retry · checked application |
+| Circuits II | Two-port networks | lab for ports · checked application |
 | Signals and Systems | Signal properties | lab for warp · checked application |
 | Signals and Systems | Convolution | lab for overlap · checked application |
 | Signals and Systems | Laplace transform | checked application |
@@ -446,10 +508,8 @@ These gaps are for the named catalog unit, even if a related practice link appea
 | Signals and Systems | Sampling | checked application |
 | Control Systems | Transfer functions | direct instruction for zero · lab for feedback · checked application |
 | Control Systems | Stability | lab for stability · checked application |
-| Control Systems | Root locus | direct lesson and example · generated practice and delayed retry · checked application |
 | Control Systems | Bode plots | direct lesson and example · direct instruction for gain · checked application |
-| Control Systems | State space | direct lesson and example · generated practice and delayed retry · checked application |
-| Control Systems | PID | direct lesson and example · generated practice and delayed retry · checked application |
+| Control Systems | State space | lab for state · checked application |
 
 ### All units
 
@@ -459,19 +519,19 @@ Read the seven flags left to right as introduction, formal explanation with cond
 
 | Course | Mapped unit | Support | Lessons + examples | Prior | Seven flags | Advanced | Fixed | Independent | Visuals | Math | Pedagogy |
 | --- | --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| Calculus I | Limits | Comprehensive | limit | factor, bounds | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | meter | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Calculus I | Continuity | Comprehensive | bounds, join | affine, limit, balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | meter | 0 | 2 | 2 lab(s) | 2/2 | Pending |
-| Calculus I | Derivatives | Comprehensive | chain | limit, affine | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | meter | 4 | 1 | 1 lab(s) | 1/1 | Pending |
-| Calculus I | Applications of derivatives | Comprehensive | chain, tangent | limit, chain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | meter | 4 | 1 | 2 lab(s) | 1/1 | Pending |
+| Calculus I | Limits | Comprehensive | limit, infinity | factor, bounds | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | meter | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Calculus I | Continuity | Comprehensive | bounds, join, inverse | affine, limit, balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | meter | 0 | 2 | 2 lab(s) | 2/2 | Pending |
+| Calculus I | Derivatives | Comprehensive | chain, implicit | limit, affine | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | meter | 4 | 1 | 1 lab(s) | 1/1 | Pending |
+| Calculus I | Applications of derivatives | Comprehensive | chain, tangent, optimum | limit, chain, order, tangent | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | meter, garden | 4 | 2 | 3 lab(s) | 2/2 | Pending |
 | Calculus I | Integration fundamentals | Comprehensive | rectangles, primitive | Arithmetic series, rectangles, chain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | meter, meter | 0 | 2 | 2 lab(s), Model | 2/2 | Pending |
 | Calculus II | Substitution | Partial | substitution, logs | chain, affine, powers | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | washout | 6 | 2 | 1 lab(s) | 2/2 | Pending |
 | Calculus II | Integration by parts | Partial | substitution, parts, repeated, cyclic, combined | chain, rectangles, parts, balance, substitution | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | washout | 13 | 4 | 2 lab(s), Model | 4/4 | Pending |
 | Calculus II | Partial fractions | Partial | fractions, division, factor | factor, balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 7 | 2 | 3 lab(s) | 2/2 | Pending |
-| Calculus II | Trigonometric integrals | Partial | substitution, identity, radical | circle, identity, substitution | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 3 | 2 lab(s) | 3/3 | Pending |
-| Calculus II | Improper integrals | Comprehensive | parts, fractions, combined, tail | parts | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | washout | 0 | 3 | 3 lab(s) | 3/3 | Pending |
+| Calculus II | Trigonometric integrals | Partial | substitution, identity, radical, arc | circle, identity, substitution | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 3 | 2 lab(s) | 3/3 | Pending |
+| Calculus II | Improper integrals | Comprehensive | parts, fractions, combined, tail, comparison | parts | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | washout | 0 | 3 | 3 lab(s) | 3/3 | Pending |
 | Calculus II | Sequences and series | Comprehensive | geometric, powers | balance, logs, ratios | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | echo | 0 | 1 | 2 lab(s) | 1/1 | Pending |
-| Calculus II | Power series | Partial | taylor | geometric, chain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | 1 lab(s), Model | 1/1 | Pending |
-| Calculus II | Polar and parametric curves | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Calculus II | Power series | Comprehensive | taylor, ratioTest, endpoints, remainderBound | geometric, chain, ratioTest, comparison | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | boundary | 1 | 2 | 3 lab(s), Model | 2/2 | Pending |
+| Calculus II | Polar and parametric curves | Partial | sector | circle, primitive | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Calculus III | Vectors | Partial | dot | affine | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
 | Calculus III | Partial derivatives | Partial | directional | chain, dot | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 4 | 1 | — | 1/1 | Pending |
 | Calculus III | Multiple integrals | Partial | — | Iterated integration, Change of variables | · · · · ✓ ✓ ✓ | — | 0 | 2 | Model | 2/2 | Pending |
@@ -479,34 +539,34 @@ Read the seven flags left to right as introduction, formal explanation with cond
 | Calculus III | Line integrals | Partial | — | Chain rule | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
 | Calculus III | Surface integrals | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
 | Calculus III | Integral theorems | Partial | — | Partial derivatives | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
-| Linear Algebra | Linear systems | Partial | elimination, balance | balance, Linear equations | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Linear Algebra | Linear systems | Partial | elimination, balance, rank | balance, Linear equations | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
 | Linear Algebra | Matrices | Comprehensive | area, matvec | Determinants, dot | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | thermal | 0 | 2 | 2 lab(s) | 2/2 | Pending |
 | Linear Algebra | Vector spaces | Partial | span | matvec, elimination | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
 | Linear Algebra | Eigenvalues | Comprehensive | eigen | elimination, matvec | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | thermal | 6 | 3 | 1 lab(s), Model | 3/3 | Pending |
-| Linear Algebra | Orthogonality | Partial | projection | dot | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s), Model | 1/1 | Pending |
-| Linear Algebra | SVD | Partial | singular | projection | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Linear Algebra | Orthogonality | Partial | projection, orthogonal | dot, projection, span, rank | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 2 | 2 lab(s), Model | 2/2 | Pending |
+| Linear Algebra | SVD | Partial | singular, svd | projection, orthogonal, eigen | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Differential Equations | Separable equations | Partial | fractions, separation | substitution | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 2 | 2 lab(s), Model | 2/2 | Pending |
 | Differential Equations | Linear first-order equations | Partial | forcing | balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 3 | 1 lab(s), Model | 3/3 | Pending |
-| Differential Equations | Exact equations | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
-| Differential Equations | Second-order equations | Partial | modes, oscillator | factor, chain, identity | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 2 | 1 lab(s) | 2/2 | Pending |
+| Differential Equations | Exact equations | Partial | potential | directional, primitive | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Differential Equations | Second-order equations | Partial | modes, oscillator, resonant | factor, chain, identity | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 2 | 2 lab(s) | 2/2 | Pending |
 | Differential Equations | Laplace transforms | Partial | laplace | fractions, forcing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s), Model | 1/1 | Pending |
-| Differential Equations | Systems | Comprehensive | decouple | span, eigen, forcing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | thermal | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Differential Equations | Series solutions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
-| Probability | Counting | Partial | — | Counting | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Differential Equations | Systems | Comprehensive | decouple, defective | span, eigen, forcing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | thermal | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Differential Equations | Series solutions | Partial | seriesode | taylor, notation | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Probability | Counting | Partial | counting | notation, sets | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
 | Probability | Conditional probability | Comprehensive | draws | ratios | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | inspect | 6 | 1 | 1 lab(s) | 1/1 | Pending |
 | Probability | Random variables | Comprehensive | payout | draws | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | inspect | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Probability | Expectation | Partial | — | Independence | · · · · ✓ ✓ ✓ | — | 4 | 1 | — | 1/1 | Pending |
+| Probability | Expectation | Partial | waiting | geometric, payout | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 4 | 1 | — | 1/1 | Pending |
 | Probability | Distributions | Comprehensive | binomial | draws | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | inspect | 0 | 1 | 1 lab(s), Model | 1/1 | Pending |
-| Probability | Joint distributions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Probability | Joint distributions | Comprehensive | joint | draws, payout, variance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | survey | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Statistics | Sampling | Comprehensive | interval | variance, payout | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | audit | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Statistics | Estimation | Partial | variance | binomial | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | — | 1/1 | Pending |
-| Statistics | Hypothesis testing | Comprehensive | testmean | interval | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | audit | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Statistics | Estimation | Partial | variance, student | binomial, interval, variance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 2 | — | 2/2 | Pending |
+| Statistics | Hypothesis testing | Comprehensive | testmean, powerTest | interval | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | audit | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Statistics | Regression | Comprehensive | fit | affine, variance, matvec | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | calibrate | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Statistics | Bayesian inference | Partial | — | Conditional probability | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
-| Discrete Mathematics | Logic | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
-| Discrete Mathematics | Sets | Partial | — | Counting | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Statistics | Bayesian inference | Partial | posterior | binomial, payout | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Discrete Mathematics | Logic | Partial | logic, order | sets | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Discrete Mathematics | Sets | Partial | sets | notation | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
 | Discrete Mathematics | Proofs | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
-| Discrete Mathematics | Combinatorics | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Discrete Mathematics | Combinatorics | Partial | notation | balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Discrete Mathematics | Graphs | Partial | — | Counting | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
 | Discrete Mathematics | Recurrences | Partial | — | Geometric series | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
 | Numerical Methods | Root finding | Partial | newton | chain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
@@ -548,19 +608,19 @@ Read the seven flags left to right as introduction, formal explanation with cond
 | Programming I | Variables | Partial | remainder | Integer division | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Programming I | Control flow | Comprehensive | stride, search, branch | remainder, gates, stride | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | queuecheck, queuecheck | 0 | 2 | 3 lab(s) | 2/2 | Pending |
 | Programming I | Functions | Partial | functions | branch | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Programming I | Arrays | Partial | indexing | stride | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Programming I | Arrays | Comprehensive | indexing, mutation | stride, indexing, functions | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | registry | 0 | 2 | 2 lab(s) | 2/2 | Pending |
 | Programming I | Recursion | Partial | functions, recursive | functions | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | 2 lab(s) | 1/1 | Pending |
 | Programming II | Classes | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
 | Programming II | Interfaces | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
 | Programming II | Exceptions | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
 | Programming II | Testing | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
 | Data Structures | Lists | Comprehensive | list | indexing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | dispatch | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Data Structures | Stacks and queues | Partial | fifo, amortized, schedule, stack | indexing, fifo, list | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | queuecheck | 4 | 3 | 3 lab(s) | 3/3 | Pending |
+| Data Structures | Stacks and queues | Partial | fifo, amortized, schedule, stack, queue | indexing, fifo, list | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | queuecheck | 4 | 3 | 3 lab(s) | 3/3 | Pending |
 | Data Structures | Trees | Partial | tree | recursive | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
-| Data Structures | Hash tables | Partial | probing | remainder, indexing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Data Structures | Hash tables | Comprehensive | probing, deleted | remainder, indexing, probing, invariant | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | registry | 0 | 2 | 2 lab(s) | 2/2 | Pending |
 | Data Structures | Heaps | Comprehensive | heap | tree, indexing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | dispatch | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Data Structures | Graphs | Comprehensive | edges | list | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | dispatch | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Algorithms | Searching | Partial | search | indexing, stride | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 1 | 1 lab(s), Model | 1/1 | Pending |
+| Algorithms | Searching | Partial | search, average | indexing, stride | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 1 | 1 lab(s), Model | 1/1 | Pending |
 | Algorithms | Sorting | Comprehensive | inversions | indexing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | sort | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Algorithms | Complexity | Comprehensive | prefix, amortized, invariant | stride, branch | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | queuecheck | 1 | 2 | 2 lab(s), Model | 2/2 | Pending |
 | Algorithms | Dynamic programming | Partial | knapsack | recursive | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
@@ -661,21 +721,21 @@ Read the seven flags left to right as introduction, formal explanation with cond
 | Circuits I | Ohm law | Partial | node, divider, ohm, ratios | ohm, ratios, balance | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | loadline | 0 | 2 | 2 lab(s) | 2/2 | Pending |
 | Circuits I | Kirchhoff laws | Comprehensive | mesh | ohm, elimination | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | loadline | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Circuits I | Nodal analysis | Partial | node, sources | ohm, elimination, node | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 4 | 2 | 2 lab(s) | 2/2 | Pending |
-| Circuits I | Thevenin and Norton | Comprehensive | node, equivalent | sources, divider | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | loadline | 0 | 1 | 2 lab(s) | 1/1 | Pending |
-| Circuits I | RC circuits | Comprehensive | forcing, node, storage | forcing, node | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | timer | 6 | 2 | 3 lab(s), Model | 2/2 | Pending |
+| Circuits I | Thevenin and Norton | Comprehensive | node, equivalent, dependent | sources, divider | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | loadline | 0 | 1 | 2 lab(s) | 1/1 | Pending |
+| Circuits I | RC circuits | Comprehensive | forcing, node, storage, initial | forcing, node | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | timer | 6 | 2 | 3 lab(s), Model | 2/2 | Pending |
 | Circuits I | RL circuits | Comprehensive | storage, inductor | forcing, ohm | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ring | 0 | 1 | 2 lab(s) | 1/1 | Pending |
 | Circuits II | AC phasors | Comprehensive | phasor | conjugate, identity, ohm | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ring | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Circuits II | Impedance | Partial | phasor, circle | ratios | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 2 lab(s) | 1/1 | Pending |
-| Circuits II | RLC circuits | Comprehensive | damping | oscillator, inductor, conjugate | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ring | 0 | 2 | 1 lab(s) | 2/2 | Pending |
-| Circuits II | AC power | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
-| Circuits II | Two-port networks | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Circuits II | RLC circuits | Comprehensive | damping, bandwidth | oscillator, inductor, conjugate | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ring | 0 | 2 | 2 lab(s) | 2/2 | Pending |
+| Circuits II | AC power | Comprehensive | watts | phasor, conjugate | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | supply | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Circuits II | Two-port networks | Partial | ports | mesh, elimination | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
 | Signals and Systems | Signal properties | Partial | warp | affine, bounds | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
-| Signals and Systems | Convolution | Partial | overlap | warp, primitive | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 2 | Model | 2/2 | Pending |
+| Signals and Systems | Convolution | Partial | overlap, piecewise | warp, primitive | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 2 | 1 lab(s), Model | 2/2 | Pending |
 | Signals and Systems | Fourier series | Comprehensive | harmonics, phase | identity | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | filter | 0 | 2 | 2 lab(s), Model | 2/2 | Pending |
 | Signals and Systems | Fourier transform | Comprehensive | spectrum | warp, harmonics, primitive | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | echo | 0 | 1 | 1 lab(s) | 1/1 | Pending |
-| Signals and Systems | Laplace transform | Partial | fractions, laplace, cascade | laplace, fractions, modes | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 3 lab(s) | 1/1 | Pending |
+| Signals and Systems | Laplace transform | Partial | fractions, laplace, cascade, roc | laplace, fractions, modes | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 3 lab(s) | 1/1 | Pending |
 | Signals and Systems | Frequency response | Partial | phase, conjugate | phasor | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 6 | 1 | 2 lab(s), Model | 1/1 | Pending |
-| Signals and Systems | Sampling | Partial | alias | Frequency folding | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Signals and Systems | Sampling | Partial | alias, reconstruct | Frequency folding | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Electronics I | Diodes | Partial | diode | divider | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
 | Electronics I | BJT bias | Partial | — | — | · · · · · · · | — | 6 | 0 | — | Fixed | Pending |
 | Electronics I | MOSFET bias | Partial | — | Inequalities | · · · · ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
@@ -692,10 +752,10 @@ Read the seven flags left to right as introduction, formal explanation with cond
 | Digital Logic | Finite state machines | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
 | Control Systems | Transfer functions | Partial | fractions, feedback | forcing | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 2 | 1 lab(s), Model | 2/2 | Pending |
 | Control Systems | Stability | Partial | stability | feedback, cascade | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 1 | 1 | — | 1/1 | Pending |
-| Control Systems | Root locus | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
-| Control Systems | Bode plots | Partial | — | Complex modulus | · · · · ✓ ✓ ✓ | — | 0 | 1 | Model | 1/1 | Pending |
-| Control Systems | State space | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
-| Control Systems | PID | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
+| Control Systems | Root locus | Comprehensive | locus | feedback, stability | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | servo | 0 | 1 | 1 lab(s) | 1/1 | Pending |
+| Control Systems | Bode plots | Partial | margin | Complex modulus | · · · · ✓ ✓ ✓ | — | 0 | 1 | Model | 1/1 | Pending |
+| Control Systems | State space | Partial | state | matvec, oscillator, stability | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | — | 0 | 1 | — | 1/1 | Pending |
+| Control Systems | PID | Comprehensive | pid | feedback, rectangles, tangent | ✓ ✓ ✓ ✓ ✓ ✓ ✓ | servo | 0 | 1 | 1 lab(s) | 1/1 | Pending |
 | Digital Signal Processing | Discrete-time signals | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
 | Digital Signal Processing | Z transform | Mapped | — | — | · · · · · · · | — | 0 | 0 | — | — | — |
 | Digital Signal Processing | DFT | Partial | — | — | · · · · · · · | — | 4 | 0 | — | Fixed | Pending |
