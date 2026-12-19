@@ -1,0 +1,90 @@
+StepUp.reasonUI = (() => {
+  const { E, btn } = StepUp.ui;
+  const { annotations, proofs } = StepUp.reasoning;
+  function inspect(id) {
+    const rows = annotations[id];
+    if (!rows) return "";
+    const m = StepUp.lessons.get(id);
+    return `<details class="inspector"><summary>Read this equation</summary><p class="law math">${E(m.formula)}</p>${rows
+      .map(([token, name, meaning, example, target]) => {
+        const related = [
+          ...new Set([target, ...StepUp.teaching.prerequisites(target)]),
+        ];
+        return `<details><summary><strong>${E(token)}</strong> · ${E(name)}</summary><p>${E(meaning)}</p><p>${E(example)}</p><div class="actions">${related.map((k) => btn(StepUp.lessons.get(k).title, "study:" + k)).join("")}</div></details>`;
+      })
+      .join("")}<p>${E(m.condition)}</p></details>`;
+  }
+  function guided(session) {
+    if (
+      session.format !== "Guided Practice" ||
+      session.exam ||
+      session.assignment
+    )
+      return "";
+    const id = Object.keys(annotations).find(
+      (k) => StepUp.lessons.get(k).skills[0] === session.ex.id,
+    );
+    return id ? inspect(id) : "";
+  }
+  function mount(id, root) {
+    const task = proofs.find((x) => x.lesson === id);
+    if (!task) return;
+    const { p, save } = StepUp.semester;
+    const state = ((p.argumentsV1 ??= {})[task.id] ??= {});
+    const panel = document.createElement("section");
+    panel.className = "argument";
+    root.append(panel);
+    function draw(focus = false) {
+      const index =
+        Number.isInteger(state.route) && task.routes[state.route]
+          ? state.route
+          : 0;
+      const [, steps] = task.routes[index];
+      const n =
+        Number.isInteger(state.step) &&
+        state.step >= 0 &&
+        state.step <= steps.length
+          ? state.step
+          : 0;
+      const current = steps[n];
+      panel.innerHTML = `<h2 tabindex="-1">Build a proof</h2><p>${E(task.claim)}</p><p><strong>Given</strong> · ${E(task.given)}</p>
+ <small>Choose justified statements along an authored route. Other proofs may work. No rating or formal proof certification.</small>
+ ${task.routes.length > 1 ? `<label>Strategy<select>${task.routes.map(([name], i) => `<option value="${i}" ${index === i ? "selected" : ""}>${E(name)}</option>`).join("")}</select></label>` : ""}
+ ${steps
+   .slice(0, n)
+   .map(
+     ([role, , right, , ,], i) =>
+       `<p class="claim"><strong>${E(role)}</strong> · ${E(right)} <small>${E(steps[i][4])}</small></p>`,
+   )
+   .join("")}
+ ${current ? `<h3 tabindex="-1">${n + 1} / ${steps.length} · ${E(current[0])}</h3><p>${E(current[1])}</p><div class="claims"></div>` : '<h3 tabindex="-1">Argument complete</h3>'}
+ <p role="status"></p><button type="button" class="restart">Start this route over</button>`;
+      const update = (route, step) => {
+        Object.assign(state, { route, step });
+        save();
+        draw(true);
+      };
+      if (current) {
+        const choices = [current[2], current[3]];
+        if (Math.random() < 0.5) choices.reverse();
+        for (const choice of choices) {
+          const b = document.createElement("button");
+          b.textContent = choice;
+          b.onclick = () => {
+            if (choice === current[2]) update(index, n + 1);
+            else
+              panel.querySelector("[role=status]").textContent =
+                "This step does not follow. " + current[4];
+          };
+          panel.querySelector(".claims").append(b);
+        }
+      }
+      const select = panel.querySelector("select");
+      if (select) select.onchange = () => update(Number(select.value), 0);
+      panel.querySelector(".restart").onclick = () => update(index, 0);
+      if (focus) panel.querySelector("h3").focus();
+    }
+    draw();
+  }
+  return { inspect, guided, mount };
+})();
