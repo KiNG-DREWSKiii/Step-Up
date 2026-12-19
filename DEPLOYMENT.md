@@ -63,3 +63,7 @@ For a rollback, stop only the staging instance and restage the previously review
 ## Phase 12 static release
 
 Stage only index.html, offline.js and src under a new phase-12 directory on the current gh-pages branch. Compare against the previous Pages tree and reject any diff outside that directory. Main remains unchanged. The worker is scoped to that directory and caches only static learning assets. Earlier releases stay available. Local storage prefixes avoid accidental overwrites, but paths on the same origin are not separate security principals. No private records belong in this build. Test `python tests/applied.py https://king-drewskiii.github.io/Step-Up/` after Pages completes. Roll back by reverting only the preview addition on gh-pages.
+
+## Phase 13
+
+Publish only `phase-13/index.html`, `phase-13/offline.js` and `phase-13/src` from the tested development build. Diff every other path against Pages commit `30a0a96`. Keep the parent directory and earlier releases unchanged. The worker fetches only the scoped guest assets. Guest progress is copied once under `preview13:`. Do not publish review scripts, keys, server data or classroom fixtures. Verify with `python tests/core.py https://king-drewskiii.github.io/Step-Up/` and the incognito practice smoke test.

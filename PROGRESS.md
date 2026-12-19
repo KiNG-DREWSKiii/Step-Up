@@ -251,3 +251,33 @@ The eight existing paths retain their order and allow direct entry. Software dev
 Nineteen new lessons bring the library to 81. Twelve new generated structures add 300 prompts. The encyclopedia searches lesson content, aliases, skill IDs and course terms offline. The 19 shared interactive models have 46 lesson links. Nine model families include optional experiments. Four projects offer 16 checked steps in calibration, RC timing, harmonic rejection and tracing insertion sort. Five transfer tasks combine technique selection and numeric prediction. Projects and transfer records carry no Elo or mastery credit.
 
 The [audit](INVENTORY.md#phase-12-audit-by-discipline-and-unit) covers all 527 mapped units. Four meet comprehensive content criteria for specific objectives, 121 have partial support and 402 remain map entries. Regression means fitting a line, sorting means reasoning about adjacent swaps, RC circuits means a first-order response and Fourier series means working with harmonics. None has qualified human sign-off. Of 139 generated structures, 103 have lesson links. A seed is a variant of the same structure. No evidence of learning gain or psychometric calibration is claimed.
+
+## Phase 13
+
+Continued from `1f25001`. [Guest preview](https://king-drewskiii.github.io/Step-Up/phase-13/) · [Course gaps](INVENTORY.md#foundational-courses) · [Instructor review](REVIEW.md).
+
+The map still contains 125 courses and 527 units. The existing content gate now identifies 30 comprehensive objectives, 104 partial units and 393 mapped-only units, compared with 4, 121 and 402. A row covers specific techniques. For example all five Calculus I rows now qualify, yet the sequence does not teach implicit differentiation, the full range of limits or global optimization. No course has been approved as complete. All teaching reviews remain pending.
+
+### Suggested independent journeys
+
+The eight existing paths keep their selection indices. Software development now includes conditional updates, stack reversal and a loop proof. Six new ordered paths can be entered from [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-13/#/goals). Familiar steps may be skipped. Review an unfamiliar term from Start, predict in Explore where available, check both forms, and try an independent variant from Apply. A guided project remains separate from that independent attempt.
+
+| Path | Lessons | Supported journey | Project |
+| --- | ---: | --- | --- |
+| Calculus foundations | 12 | Ratios, powers and domain through limits, joins, slope and accumulation | [Flow meter](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/meter) |
+| Integration and series | 17 | Technique selection, improper limits and geometric tails | [Tracer washout](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/washout) |
+| Linear systems and dynamics | 14 | Coordinates, eigenvectors and decoupling | [Thermal modes](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/thermal) |
+| Probability and inference | 11 | Conditional sampling, expected returns, intervals and tests | [Inspection](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/inspect) and [drift](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/audit) |
+| Circuit analysis | 18 | Resistive networks, mesh and node balances, equivalent sources, RL and RLC behavior | [Loaded source](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/loadline) and [ringing](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/ring) |
+| Signals and systems | 19 | Support, convolution, harmonics, transform nulls, poles and strict stability | [Echo train](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/echo) |
+| Software development | 26 | From stored values to data structure changes, complexity and execution | [Rollback](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/queuecheck) and [dispatch](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/dispatch) |
+
+### What changed
+
+- 29 new lessons bring the total to 110, with two different checks for each new lesson. The learner explicitly chooses the alternate question. Other lessons retain their original single check. Short explanation prompts in six computing lessons support self-review. They do not automatically grade proofs.
+- 15 new structures add 375 problems. Mathematics and statistics add bounds, geometric tails, basis coordinates, coupled rates, expected net return and interval estimation. Computing adds conditional accumulation, stack transfers and loop invariants. Engineering adds meshes, superposition, RLC damping, complex current, pulse support and pulse spectra. Each new structure currently has one authored solution route. Earlier alternatives remain available.
+- 37 shared models support 76 lesson links. 22 model families have optional structured experiments. Prediction and explanation notes are ephemeral. Returning to an older deck that gained Explore advances its saved index once so the same slide remains selected.
+- Ten new guided projects add 50 checkpoints, for 14 projects and 66 checkpoints overall. The original five transfer challenges remain distinct from lesson checks. Neither projects nor experiments award mastery. The course priority report identifies remaining components by unit, including uncovered structures.
+- No new authentication, paid services, runtime AI or third-party scripts. The new prefix copies earlier guest progress once, including the active Phase 12 backup slot. The learner can return to the previous version without the preview writing to its records. Later changes do not synchronize between previews.
+
+The next review should sample real explanations and delayed independent work. Ask a reviewer to challenge one model assumption and supply an alternative method on each path. Address disputed keys first, then missing prerequisites and misleading measurements. Further project breadth depends on those findings.

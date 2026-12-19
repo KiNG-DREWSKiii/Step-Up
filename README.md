@@ -1,14 +1,18 @@
 # Step Up
 
+[Phase 13 guest preview](https://king-drewskiii.github.io/Step-Up/phase-13/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-13/#/goals) · [Course gaps](INVENTORY.md#foundational-courses) · [Review packet](REVIEW.md)
+
+Try [a limit experiment](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/limit), [a loop proof](https://king-drewskiii.github.io/Step-Up/phase-13/#/study/invariant) or [an RLC diagnosis](https://king-drewskiii.github.io/Step-Up/phase-13/#/project/ring). Choose another question on the Check slide for a different prompt. Guided work and independent evidence stay separate.
+
 [Phase 12 guest preview](https://king-drewskiii.github.io/Step-Up/phase-12/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-12/#/goals) · [Encyclopedia](https://king-drewskiii.github.io/Step-Up/phase-12/#/reference) · [Applied projects](https://king-drewskiii.github.io/Step-Up/phase-12/#/projects)
 
 Start with the [regression lesson](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/fit). Try the experiment in Explore, then choose Apply for independent practice or calibrate a probe. Use [transfer challenges](https://king-drewskiii.github.io/Step-Up/phase-12/#/transfer) for a separate check in unfamiliar contexts. See [verification scope](VERIFY.md#phase-12).
 
-[Phase 11 guest preview](https://king-drewskiii.github.io/Step-Up/phase-11/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-11/#/goals) · [Unit coverage](INVENTORY.md#phase-12-audit-by-discipline-and-unit) · [Roadmap](ROADMAP.md)
+[Phase 11 guest preview](https://king-drewskiii.github.io/Step-Up/phase-11/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-11/#/goals) · [Unit coverage](INVENTORY.md#phase-13-audit-by-discipline-and-unit) · [Roadmap](ROADMAP.md)
 
 Try [a recursive call stack](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/recursive) or [a gradient descent experiment](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/gradient). Choose Explore to adjust the model, then try a check or skip to Apply. Bookmark a deck and find it again in Progress → My repertoire.
 
-[Phase 10 guest preview](https://king-drewskiii.github.io/Step-Up/phase-10/) · [Navigation audit](NAVIGATION.md) · [Instructional coverage](INVENTORY.md#phase-12-instructional-coverage)
+[Phase 10 guest preview](https://king-drewskiii.github.io/Step-Up/phase-10/) · [Navigation audit](NAVIGATION.md) · [Instructional coverage](INVENTORY.md#phase-13-instructional-coverage)
 
 [Phase 9 guest preview](https://king-drewskiii.github.io/Step-Up/phase-9/) · [Verification ledger](verification.json) · [Optional sync setup](supabase/README.md)
 
@@ -92,6 +96,7 @@ python tests/browser.py
 python tests/product.py
 python tests/teaching.py
 python tests/applied.py
+python tests/core.py
 python -m playwright install --with-deps firefox webkit
 ENGINE=firefox python tests/product.py
 ENGINE=webkit python tests/product.py
