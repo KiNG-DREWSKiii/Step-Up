@@ -35,11 +35,17 @@ jobs:
       - run: AXE="$RUNNER_TEMP/audit/node_modules/axe-core/axe.min.js" CHROMIUM="$(command -v google-chrome)" python tests/accessibility.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/product.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/navigation.py
+      - run: CHROMIUM="$(command -v google-chrome)" python tests/teaching.py
+
       - run: python -m playwright install --with-deps firefox webkit
       - run: ENGINE=firefox python tests/product.py
       - run: ENGINE=firefox python tests/navigation.py
+      - run: ENGINE=firefox python tests/teaching.py
+
       - run: ENGINE=webkit python tests/product.py
       - run: ENGINE=webkit python tests/navigation.py
+      - run: ENGINE=webkit python tests/teaching.py
+
       - name: Stage only public assets
         run: |
           mkdir public

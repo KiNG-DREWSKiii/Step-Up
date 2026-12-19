@@ -37,7 +37,7 @@ StepUp.explore = (() => {
         y = a * x * x,
         m = 2 * a * x;
       return plot(
-        [-1.25, 1.25, -2, 6],
+        [-1.5, 1.5, -2, 8],
         [
           curve((u) => a * u * u, -1.25, 1.25),
           curve((u) => y + m * (u - x), x - 0.45, x + 0.45),
