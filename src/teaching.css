@@ -164,3 +164,4 @@
 #articles, .deck .panel { overflow-wrap: anywhere; }
 #articles summary { padding-block: .5rem; }
 #articles details[open] summary { font-weight: 700; }
+#proof { display: block; width: 100%; font: inherit; margin-block: .5rem; }

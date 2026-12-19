@@ -145,6 +145,437 @@ StepUp.applied = (() => {
       ],
     },
   ];
+  projects.push(
+    ...[
+      {
+        id: "meter",
+        title: "Repair a flow meter",
+        lessons: [
+          "limit",
+          "join",
+          "tangent",
+          "chain",
+          "primitive",
+          "rectangles",
+        ],
+        lab: "join",
+        purpose:
+          "Recover a missing calibration and audit the accumulated volume over a valve change.",
+        model:
+          "Time t is in minutes and flow in L/min. Before t=3 use (t²−4)/(t−2), filling its hole continuously. From t=3 use (t−3)²+k.",
+        steps: [
+          [
+            "What flow fills the hole in L/min?",
+            4.0,
+            "Cancel only away from t=2.",
+            "The surrounding rule reduces to t+2. At the missing instant its limit is 4.",
+          ],
+          [
+            "What k in L/min prevents a jump?",
+            5.0,
+            "Match at t=3.",
+            "The left value is 5. Rates of change can still differ at the switch.",
+          ],
+          [
+            "Find the slope at t=4 in L/min².",
+            2.0,
+            "Differentiate the shifted square.",
+            "The inner derivative is 1. The outer derivative at 1 is 2.",
+          ],
+          [
+            "Use that tangent to predict the flow at 4.5 minutes in L/min.",
+            7.0,
+            "Start at the actual value at 4.",
+            "The tangent adds 1 to 6. The exact reading is 7.25, revealing curvature.",
+          ],
+          [
+            "How many litres flowed from 0 through 6 minutes?",
+            34.5,
+            "Integrate each branch on its own interval.",
+            "The first interval gives 4.5+6 = 10.5 L. The next adds 9+15 = 24 L.",
+          ],
+          [
+            "Estimate just the last three minutes using three right strips. By how many litres does this exceed the exact result?",
+            5.0,
+            "Use rates at minutes 4, 5 and 6.",
+            "The right sum is 6+9+14 = 29 L. Increasing flow makes it an overestimate.",
+          ],
+        ],
+      },
+      {
+        id: "echo",
+        title: "Budget an echo train",
+        lessons: ["geometric", "warp", "spectrum"],
+        lab: "spectrum",
+        purpose:
+          "Plan a pulse capture with a limit on missed energy and a frequency check on the first pulse.",
+        model:
+          "A 4 s centered 1 V rectangle becomes x(2t−6), with t in seconds. Across 1 Ω this is the first of separated pulses. Later pulses retain the width and halve voltage each time.",
+        steps: [
+          [
+            "Find the transformed center time in seconds.",
+            3.0,
+            "Solve for the old center.",
+            "2t−6 vanishes at 3 s.",
+          ],
+          [
+            "Find the new width in seconds.",
+            2.0,
+            "Compare transformed endpoints.",
+            "The support runs from 2 to 4 s.",
+          ],
+          [
+            "What is the first positive spectral null of this single pulse in Hz?",
+            0.5,
+            "Only the duration sets the null spacing.",
+            "Translation adds a phase. A complete turn across 2 s cancels the integral.",
+          ],
+          [
+            "What fraction of one pulse’s energy does the next carry?",
+            0.25,
+            "Energy scales with squared voltage at fixed duration.",
+            "Halving voltage quarters energy. The first pulse delivers 2 J.",
+          ],
+          [
+            "What minimum number of whole pulses must be captured to miss less than 0.05 J of the infinite train?",
+            3.0,
+            "The remaining energy is the full sum times the ratio to the number captured.",
+            "The total is 8/3 J. After two pulses 1/6 J remains, after three 1/24 J remains.",
+          ],
+        ],
+      },
+      {
+        id: "thermal",
+        title: "Separate thermal modes",
+        lessons: ["matvec", "eigen", "span", "decouple"],
+        lab: "decouple",
+        purpose:
+          "Predict two temperatures above ambient using a shared cooling mode and an exchange mode.",
+        model:
+          "The rate matrix has rows (−2,1) and (1,−2) per second. Initial excess temperatures are (12,4) K. Use basis (1,1) and (1,−1).",
+        steps: [
+          [
+            "What is the initial rate of the first temperature in K/s?",
+            -20.0,
+            "Multiply the first row by the state.",
+            "The exchange contribution partly offsets the diagonal loss.",
+          ],
+          [
+            "Find the signed eigenvalue on the difference direction in inverse seconds.",
+            -3.0,
+            "Apply the matrix to (1,−1).",
+            "The result (−3,3) is −3 times the input.",
+          ],
+          [
+            "What coefficient initially multiplies the common direction in K?",
+            8.0,
+            "Add temperatures to cancel the other mode.",
+            "The initial recipe is 8 common plus 4 difference.",
+          ],
+          [
+            "At ln 2 seconds how many K does the first temperature exceed ambient?",
+            4.5,
+            "Each mode decays with its own exponential.",
+            "Common coefficient falls to 4 K. Difference coefficient falls to 0.5 K.",
+          ],
+          [
+            "Verify the predicted sum at that time in K.",
+            8.0,
+            "The difference components cancel.",
+            "The second temperature is 3.5 K above ambient. The initial sum halves.",
+          ],
+        ],
+      },
+      {
+        id: "audit",
+        title: "Check a manufacturing drift claim",
+        lessons: ["variance", "interval", "testmean"],
+        lab: "interval",
+        purpose:
+          "Decide whether to flag a change in mean diameter using a test chosen before sampling.",
+        model:
+          "Independent normal readings have known SD 6 mm. A sample of 36 has mean 22.5 mm. Test a claimed 20 mm using a two-sided 5% test with cutoff 1.96.",
+        steps: [
+          [
+            "What is the standard error in mm?",
+            1.0,
+            "Use the spread of an average.",
+            "The sample size divides variance by 36.",
+          ],
+          [
+            "What is the signed standardized difference?",
+            2.5,
+            "Center at the claim.",
+            "The departure exceeds 1.96 in magnitude, so flag this batch.",
+          ],
+          [
+            "What is the lower confidence endpoint in mm?",
+            20.54,
+            "Subtract the two-sided margin.",
+            "The interval excludes 20 mm, consistent with rejection.",
+          ],
+          [
+            "How many readings in total would halve the interval width at fixed noise and cutoff?",
+            144.0,
+            "Width scales as the reciprocal square root of sample size.",
+            "Quadruple the sample size. A smaller interval does not remove systematic bias.",
+          ],
+        ],
+      },
+      {
+        id: "queuecheck",
+        title: "Audit a rollback routine",
+        lessons: ["branch", "stride", "stack", "invariant"],
+        lab: "branch",
+        purpose:
+          "Check a transaction log and bound the work required to audit every prefix.",
+        model:
+          "Process integer labels 1 through 6. Push each label. Add its label to a score if at most 3, otherwise subtract one. Start at zero. After all updates move four labels from the log to an undo stack individually.",
+        steps: [
+          [
+            "What is the score before rollback?",
+            3.0,
+            "Split at equality.",
+            "The first three contribute 6. The rest subtract 3.",
+          ],
+          [
+            "Which label is on top of the undo stack?",
+            3.0,
+            "The last moved item is on top.",
+            "The undo stack reads 6,5,4,3 from bottom up.",
+          ],
+          [
+            "If each moved action is undone once, what score remains?",
+            3.0,
+            "Keep only contributions from labels still in the log.",
+            "Undoing the negative contributions adds three and undoing label 3 removes three. Equal scores can hide different histories.",
+          ],
+          [
+            "Check every prefix by replaying its actions from zero. How many actions run for six prefixes?",
+            21.0,
+            "Prefix i costs i operations.",
+            "The triangular total is 6·7/2.",
+          ],
+          [
+            "How many actions are saved by using one running total for the six checks?",
+            15.0,
+            "Maintain the sum of all processed contributions after each pass.",
+            "Each append preserves that invariant in one operation. Six updates replace 21.",
+          ],
+        ],
+      },
+      {
+        id: "dispatch",
+        title: "Plan a network dispatch",
+        lessons: ["list", "heap", "breadth", "edges"],
+        lab: "breadth",
+        purpose:
+          "Verify three intermediate states before releasing jobs to a small network.",
+        model:
+          "Move the suffix after 2 to the front of list 1 through 6. Insert the new head label as a priority into min-heap [4,6,7,9]. Send a broadcast on the directed graph from the lab with three shared leaves.",
+        steps: [
+          [
+            "Which label becomes the head?",
+            3.0,
+            "Save the successor before cutting.",
+            "The new list is 3,4,5,6,1,2.",
+          ],
+          [
+            "How many upward swaps does the inserted key need?",
+            2.0,
+            "Follow index 4 to its ancestors.",
+            "It crosses 6 and then 4, leaving [3,4,7,9,6].",
+          ],
+          [
+            "How many directed adjacency entries does the broadcast inspect?",
+            8.0,
+            "Count edges leaving S and both intermediate vertices.",
+            "Two entries leave S and six lead to the leaves.",
+          ],
+          [
+            "How large is the pending queue immediately after processing A when S enqueues A before B?",
+            4.0,
+            "Include B and mark leaves when they enter.",
+            "B and the three leaves await processing. B later adds none.",
+          ],
+          [
+            "How many distinct vertices including S are processed?",
+            6.0,
+            "Count each marked vertex once.",
+            "One source, two intermediates and three leaves. Inspecting an edge need not discover another vertex.",
+          ],
+        ],
+      },
+      {
+        id: "loadline",
+        title: "Check a source by two methods",
+        lessons: ["ohm", "mesh", "node", "equivalent"],
+        lab: "ohm",
+        purpose:
+          "Determine a terminal model and check it against loop and node balances.",
+        model:
+          "An ideal 18 V source feeds a 3 Ω series resistor to a node with a 6 Ω shunt to ground. A load connects from that node to ground. Treat all resistors as ideal.",
+        steps: [
+          [
+            "What is the open terminal voltage in V?",
+            12.0,
+            "Remove only the external load.",
+            "The unloaded divider sends 2 A through 6 Ω.",
+          ],
+          [
+            "Suppress the independent voltage source. What resistance in ohms is seen from the terminals?",
+            2.0,
+            "The source becomes a short.",
+            "3 Ω and 6 Ω appear in parallel.",
+          ],
+          [
+            "Attach a matched load. What is the terminal voltage in V?",
+            6.0,
+            "Use the equivalent circuit first.",
+            "The matched divider halves the open voltage.",
+          ],
+          [
+            "For clockwise left and right meshes sharing the shunt, what is the left source mesh current in A?",
+            4.0,
+            "Use the drop across the 3 Ω resistor.",
+            "The left loop has a 12 V private drop and a 6 V shared drop.",
+          ],
+          [
+            "What is the right mesh current in A and hence the load current?",
+            3.0,
+            "Subtract the shunt current from the incoming current.",
+            "The shared shunt takes 1 A. KCL gives 4−1 = 3 A, and the right loop balances 6 V across the load.",
+          ],
+          [
+            "Verify the maximum load power in W.",
+            18.0,
+            "Multiply terminal voltage by load current.",
+            "The result also equals open voltage squared divided by four times the source resistance.",
+          ],
+        ],
+      },
+      {
+        id: "ring",
+        title: "Diagnose a resonant load",
+        lessons: ["phasor", "damping", "inductor"],
+        lab: "damping",
+        purpose:
+          "Compare stored-energy dynamics with a forced sinusoidal measurement.",
+        model:
+          "Use a series circuit with L=1 H, C=1/25 F and R=8 Ω. All initial energy is zero. First consider a 12 V step, then a separate sinusoidal steady-state test.",
+        steps: [
+          [
+            "Find the initial current slope in A/s for the step.",
+            12.0,
+            "At first both the resistor drop and capacitor voltage vanish.",
+            "All 12 V initially appear across the coil.",
+          ],
+          [
+            "Find the free decay rate in inverse seconds.",
+            4.0,
+            "Use half the damping coefficient.",
+            "The characteristic polynomial is s²+8s+25.",
+          ],
+          [
+            "Find the damped frequency in rad/s.",
+            3.0,
+            "Complete the square.",
+            "The poles are −4±3i. Compare the trace with a normalized initial charge, which has the same poles.",
+          ],
+          [
+            "At what positive drive frequency in rad/s do the reactances cancel?",
+            5.0,
+            "Balance ωL against 1/(ωC).",
+            "At 5 rad/s the impedance is real. This differs from the free ringing frequency.",
+          ],
+          [
+            "At this frequency what is the RMS current in A for a 12 V RMS drive?",
+            1.5,
+            "Only the resistance remains.",
+            "12/8 gives the RMS current. A peak phasor would require a different amplitude.",
+          ],
+        ],
+      },
+    ],
+  );
+  projects.push({
+    id: "inspect",
+    title: "Compare two inspection policies",
+    lessons: ["draws", "payout", "binomial"],
+    lab: "draws",
+    purpose:
+      "Decide whether independent sampling is an adequate model when the batch is small.",
+    model:
+      "Five of ten items are faulty. Two uniform draws reveal a fault pair if both are faulty. Inspection costs 2 credits and a detected pair saves 18 credits.",
+    steps: [
+      [
+        "For sampling without replacement, how many ordered pairs of distinct faulty items exist?",
+        20.0,
+        "After one faulty draw there are fewer choices.",
+        "Five first choices leave four second choices among 90 ordered pairs overall.",
+      ],
+      [
+        "What is the expected net saving without replacement, in credits?",
+        2.0,
+        "Weight the saving by the fraction of faulty pairs before subtracting cost.",
+        "20/90 = 2/9 and the gross expected saving is 4 credits.",
+      ],
+      [
+        "Return the first item and remix each time. What percentage of two-draw samples now give two faulty results?",
+        25.0,
+        "The second fault probability stays at one half.",
+        "The binomial probability of two successes in two trials is 1/4.",
+      ],
+      [
+        "By how many credits does this independent model overstate the expected net saving of the original policy?",
+        0.5,
+        "Compare 18 times the two probabilities. Fees cancel.",
+        "The independent calculation gives 2.5 credits net. The sampling policy changes the recommendation when margins are narrow.",
+      ],
+    ],
+  });
+  projects.push({
+    id: "washout",
+    title: "Estimate a washout time",
+    lessons: ["substitution", "parts", "tail", "primitive"],
+    lab: "tail",
+    purpose:
+      "Check a normalized tracer model and estimate how long material stays in a tank. Time t is measured in minutes.",
+    model:
+      "For t ≥ 0 let u=t/2 and density f(t)=(1/2)exp(−u) per minute. A valid density integrates to one. The mean time integrates t f(t). The strip lab illustrates accumulation on a finite interval with a different integrand.",
+    steps: [
+      [
+        "Under this substitution how many minutes of t correspond to one unit of u?",
+        2,
+        "Invert the linear substitution.",
+        "The differential contributes 2 du, cancelling the density prefactor.",
+      ],
+      [
+        "What is the total integrated mass on t ≥ 0?",
+        1,
+        "Take the limit of the integral of exp(−u).",
+        "The accumulation 1−exp(−u) approaches 1 as the upper endpoint tends to infinity.",
+      ],
+      [
+        "For the mean, integrate 2u exp(−u) by parts. What is the limit of the boundary term −2u exp(−u) as u grows?",
+        0,
+        "Compare exponential growth with a linear numerator.",
+        "The exponential dominates. The lower boundary also gives zero.",
+      ],
+      [
+        "What is the resulting mean in minutes?",
+        2,
+        "The remaining integral is twice the normalized exponential integral.",
+        "Integrating 2 exp(−u) from zero to infinity gives two minutes.",
+      ],
+      [
+        "At t = 2 ln 4 minutes, what percentage of the mass remains?",
+        25,
+        "Integrate from this cutoff to infinity.",
+        "The remaining fraction is exp(−ln 4)=1/4. No finite cutoff removes the entire tail.",
+      ],
+    ],
+  });
   const transfers = [
     [
       "modes",

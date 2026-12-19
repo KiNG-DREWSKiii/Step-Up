@@ -223,6 +223,9 @@ h=s.exp(-2*x)-s.exp(-3*x)
 assert h.subs(x,0)==0 and s.diff(h,x).subs(x,0)==1 and s.simplify(s.diff(h,x,2)+5*s.diff(h,x)+6*h)==0
 core("cascade",h.subs(x,s.log(2)),s.Rational(1,8),max(s.solve((x+4)*(x+9),x)),2*7)
 core("stability",s.expand((x+3)*(x*x+4)),x**3+3*x**2+4*x+12,4*5,s.sqrt(9))
+core("ratios",15*3//5,9,28*3//4,6//2+6//3)
+core("powers",160//(2**3),20,9//3,s.log(16,2))
+core("circle",abs(-4-3*s.I),5,abs(5+12*s.I),s.re(s.I*(2+7*s.I)))
 assert len(modules)==len(checks)
 ledger={m["id"]:dict(version=m["version"],reference=checks[m["id"]],sha256=hashlib.sha256(json.dumps(m,sort_keys=True).encode()).hexdigest(),pedagogy="human review pending") for m in modules}
 file=Path("lesson-verification.json")

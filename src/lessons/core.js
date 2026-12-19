@@ -741,7 +741,83 @@
       "Inspect the quadratic factor.",
     ],
   );
+  lesson(
+    "ratios",
+    "Read fractions and scale a quantity",
+    "divider",
+    "balance",
+    "In a/b the denominator cuts a whole into b equal parts and the numerator counts a of them. Changing the size of the whole changes the amount, even when the fraction stays fixed.",
+    "a/b = (ka)/(kb), a/b + c/d = (ad+bc)/(bd)",
+    "Multiplying by k/k multiplies by one. Use this to express both fractions in common parts before adding. When a total is split in the ratio a to b, the second share is b out of a+b parts.",
+    "Denominators and scaling factor must be nonzero. Use positive counts for sharing. Fractions added directly must refer to the same whole.",
+    "A 15 V drop divides in the ratio 2 to 3 across series resistors. Find the larger drop.",
+    [
+      "Together the resistors make 5 equal resistance parts.",
+      "The larger resistor accounts for 3/5 of the whole, or 6/10.",
+      "Each part takes 3 V. The larger drop is 9 V and the other is 6 V.",
+    ],
+    "A ratio of 2 to 3 does not mean the second gets 3/2 of the total.",
+    "The same scaling gives event probabilities from counts.",
+    ["What is 3/4 of 28?", 21, "Divide into four equal parts."],
+    [
+      "Write 1/2 + 1/3 in sixths. How many sixths?",
+      5,
+      "Rename both shares before adding.",
+    ],
+  );
+  lesson(
+    "powers",
+    "Count factors and undo powers",
+    "geometric",
+    "ratios",
+    "An exponent counts repeated multiplications. Stepping backward divides by the base, which explains zero and negative exponents.",
+    "aᵐaⁿ = aᵐ⁺ⁿ, a⁰ = 1, a⁻ⁿ = 1/aⁿ",
+    "Join two strings of factors, then observe that aⁿ divided by itself must equal one. Continuing down by one exponent at a time gives reciprocals. For positive bases a square root supplies a half power because multiplying two copies gives a.",
+    "Use nonzero bases for integer powers including negative exponents. For real fractional powers here restrict to positive bases.",
+    "A stored reading of 160 is multiplied by 2⁻¹ every interval. Find the reading after three intervals.",
+    [
+      "Combine the three factors as 2⁻³.",
+      "Rewrite this as 1/8.",
+      "The result is 20. Check by doubling three times to recover 160.",
+    ],
+    "An exponent of −1 means reciprocal, not a change of sign.",
+    "Exponential decay and binary storage both count repeated factors.",
+    ["Evaluate 3² times 3⁻¹.", 3, "Combine the exponents first."],
+    [
+      "How many halvings take 80 to 5?",
+      4,
+      "Compare the initial to final ratio with powers of two.",
+    ],
+  );
+  lesson(
+    "circle",
+    "Turn a triangle into a rotating vector",
+    "impedance",
+    "ratios",
+    "Move a distance r at angle θ. The horizontal and vertical projections form a right triangle. Signed coordinates extend it around the circle.",
+    "x=r cos θ, y=r sin θ, cos²θ+sin²θ=1",
+    "Divide x²+y²=r² by r². On the unit circle an angle in radians is signed arc length. A quarter turn is π/2 radians and swaps the axes with one sign reversed.",
+    "Positive radius. Determine signs from the quadrant. For angles beyond the first quadrant use signed components rather than unsigned side lengths.",
+    "A vector has components (−3,4). Find its length and the components after a positive quarter turn.",
+    [
+      "Its length is √(9+16)=5.",
+      "Cosine is −3/5 and sine is 4/5. The direction is in quadrant two.",
+      "A counterclockwise quarter turn maps (x,y) to (−y,x). The result (−4,−3) still has length 5.",
+    ],
+    "A single inverse tangent of y/x loses quadrant information.",
+    "Resistance and reactance are perpendicular components in the impedance plane.",
+    ["Length of (5,12)?", 13, "Apply the Pythagorean theorem."],
+    [
+      "What is the new horizontal component after rotating (2,7) by π/2 counterclockwise?",
+      -7,
+      "The vertical axis rotates toward the negative horizontal axis.",
+    ],
+  );
   Object.assign(needs, {
+    logs: "affine powers",
+    identity: "circle",
+    draws: "ratios",
+    ohm: "ratios",
     chain: "limit affine",
     divider: "ohm",
     node: "ohm elimination",
@@ -761,14 +837,14 @@
     "Calculus foundations",
     "Move from a domain to a derivative and a total",
     "Signed arithmetic",
-    "balance affine bounds factor limit join chain tangent rectangles primitive",
+    "balance ratios powers affine bounds factor limit join chain tangent rectangles primitive",
     "Predict change and reconstruct a measurement.",
   );
   path(
     "Integration and series",
     "Choose a technique from the structure of an integrand",
     "Basic derivatives",
-    "logs identity primitive substitution parts repeated cyclic combined factor division fractions radical tail geometric taylor",
+    "powers logs circle identity primitive substitution parts repeated cyclic combined factor division fractions radical tail geometric taylor",
     "Estimate the remainder in a pulse train.",
   );
   path(
@@ -782,21 +858,21 @@
     "Probability and inference",
     "Move from a draw to an uncertainty interval",
     "Ratios and square roots",
-    "balance draws payout binomial variance interval testmean affine matvec fit",
+    "balance ratios draws payout binomial variance interval testmean affine matvec fit",
     "Evaluate a sensor calibration claim.",
   );
   path(
     "Circuit analysis",
     "Predict currents, loading and transients",
     "Arithmetic and SI prefixes",
-    "balance elimination ohm divider mesh node sources equivalent forcing storage inductor conjugate identity phasor oscillator damping",
+    "balance ratios elimination ohm divider mesh node sources equivalent forcing storage inductor circle conjugate identity phasor oscillator damping",
     "Check a loaded source and classify ringing.",
   );
   path(
     "Signals and systems",
     "Connect pulse support to filtering and stability",
     "Functions and differential equations",
-    "affine warp primitive overlap identity harmonics spectrum alias conjugate phasor phase fractions forcing laplace modes cascade feedback stability",
+    "affine warp primitive overlap circle identity harmonics spectrum alias conjugate phasor phase fractions forcing laplace modes cascade feedback stability",
     "Relate a frequency measurement to system poles.",
   );
 })(StepUp.library, StepUp.teaching);

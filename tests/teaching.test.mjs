@@ -7,6 +7,9 @@ const close = (a, b) =>
 test("Lesson checks, authored prerequisites, paths and placement links", () => {
   const ids = new Set(S.library.modules.map((m) => m.id));
   const answers = {
+    ratios: 21,
+    powers: 3,
+    circle: 13,
     bounds: 4,
     limit: 10,
     join: -2,
@@ -276,7 +279,7 @@ test("Mathematical invariants across every control value and 101 positions", () 
         }
       }
   }
-  assert.equal(models.size, 36);
+  assert.equal(models.size, 37);
 });
 test("Execution traces agree with independent end states and intermediate invariants", () => {
   for (const id of [

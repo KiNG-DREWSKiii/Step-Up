@@ -127,3 +127,158 @@ test("Coverage excludes incidental mentions, missing checks, and unverified exer
   ])
     assert.equal(coverage({ ...row, ...change }).status, "Partial");
 });
+
+test("Capstone project checkpoints from separate models and enumerations", () => {
+  const check = (id, values) => {
+    const x = projects.find((p) => p.id === id);
+    assert.equal(x.steps.length, values.length, id);
+    for (const [i, v] of values.entries())
+      assert.ok(Math.abs(v - x.steps[i][1]) < 1e-8, id + " step " + i);
+  };
+  const m = 100000,
+    du = 30 / m;
+  let mass = 0,
+    mean = 0;
+  for (let i = 0; i < m; i++) {
+    const u = (i + 0.5) * du;
+    mass += Math.exp(-u) * du;
+    mean += 2 * u * Math.exp(-u) * du;
+  }
+  check("washout", [
+    1 / 0.5,
+    mass,
+    -60 * Math.exp(-30),
+    mean,
+    100 * Math.exp(-Math.log(4)),
+  ]);
+  const rate = (t) => (t < 3 ? t + 2 : (t - 3) ** 2 + 5);
+  const volume = (a) => (rate(a) + 4 * rate(a + 1.5) + rate(a + 3)) / 2;
+  const slope = (rate(4.01) - rate(3.99)) / 0.02;
+  check("meter", [
+    rate(2),
+    rate(3),
+    slope,
+    rate(4) + 0.5 * slope,
+    volume(0) + volume(3),
+    [4, 5, 6].reduce((s, t) => s + rate(t), 0) - volume(3),
+  ]);
+  const times = [-2, 2].map((t) => (t + 6) / 2),
+    w = times[1] - times[0];
+  let tail = 0,
+    count = 0;
+  for (let i = 50; i >= 0; i--) {
+    tail += w * 0.5 ** (2 * i);
+    if (tail >= 0.05) {
+      count = i + 1;
+      break;
+    }
+  }
+  check("echo", [(times[0] + times[1]) / 2, w, 1 / w, 0.5 ** 2, count]);
+  const a = 12,
+    b = 4,
+    t = Math.log(2),
+    f = (x, y) => Math.exp(-2 * t) * (x * Math.cosh(t) + y * Math.sinh(t));
+  check("thermal", [
+    b - 2 * a,
+    -2 * 1 - 1,
+    (a + b) / 2,
+    f(a, b),
+    f(a, b) + f(b, a),
+  ]);
+  const se = Math.sqrt((36 * 6 ** 2) / 36 ** 2);
+  check("audit", [se, (22.5 - 20) / se, 22.5 - se * 1.96, (6 / (se / 2)) ** 2]);
+  const log = [1, 2, 3, 4, 5, 6],
+    score = (arr) => arr.reduce((s, i) => s + (i <= 3 ? i : -1), 0);
+  const cost = log.flatMap((i) => log.slice(0, i)).length;
+  check("queuecheck", [
+    score(log),
+    log.slice(2).reverse().at(-1),
+    score(log.slice(0, 2)),
+    cost,
+    cost - log.length,
+  ]);
+  const heap = [4, 6, 7, 9],
+    head = log.slice(2)[0];
+  heap.push(head);
+  let index = heap.length - 1,
+    swaps = 0;
+  while (index) {
+    let p = Math.floor((index - 1) / 2);
+    if (heap[p] <= heap[index]) break;
+    [heap[index], heap[p]] = [heap[p], heap[index]];
+    index = p;
+    swaps++;
+  }
+  const edges = ["SA", "SB", "A1", "A2", "A3", "B1", "B2", "B3"];
+  check("dispatch", [
+    head,
+    swaps,
+    edges.length,
+    new Set(edges.slice(1, 5).map((x) => x[1])).size,
+    new Set(edges.join("")).size,
+  ]);
+  const node = (r) => 6 / (1 / 3 + 1 / 6 + 1 / r),
+    open = node(Infinity),
+    rt = open / 6,
+    v = node(rt);
+  check("loadline", [open, rt, v, (18 - v) / 3, v / rt, (v * v) / rt]);
+  const R = 8,
+    L = 1,
+    C = 1 / 25,
+    alpha = R / (2 * L),
+    omega = 1 / Math.sqrt(L * C);
+  check("ring", [
+    12 / L,
+    alpha,
+    Math.sqrt(omega ** 2 - alpha ** 2),
+    omega,
+    12 / Math.hypot(R, omega * L - 1 / (omega * C)),
+  ]);
+  for (let n = 1; n <= 9; n++) {
+    const all = Array.from({ length: 100 }, (_, k) => [
+      k % 10,
+      Math.floor(k / 10),
+    ]);
+    const pair = ([i, j]) => i < n && j < n;
+    const distinct = all.filter(([i, j]) => i !== j);
+    const net = (arr) =>
+      arr.reduce((s, v) => s + (pair(v) ? 16 : -2), 0) / arr.length;
+    if (n === 5)
+      check("inspect", [
+        distinct.filter(pair).length,
+        net(distinct),
+        all.filter(pair).length,
+        net(all) - net(distinct),
+      ]);
+    const rows = S.explore.draws.model(n, 1).rows;
+    assert.equal(
+      rows[2],
+      `Fault pairs · ${distinct.filter(pair).length} of 90`,
+    );
+    assert.equal(rows[3], `Expected net · ${net(distinct)} credits`);
+    assert.equal(rows[4], `With replacement · ${net(all)} credits`);
+  }
+});
+test("Each new path has connected practice, unique checks and meaningful prior links", () => {
+  const { variants, checks, paths, prerequisites } = S.teaching;
+  for (const [id, [q, a, h]] of Object.entries(variants)) {
+    assert.notEqual(q, checks[id][0]);
+    assert.ok(Number.isInteger(a) && h.length > 10 && prerequisites(id).length);
+    assert.ok(
+      paths.some((path) => path.ids.includes(id)),
+      id,
+    );
+  }
+  for (const path of paths.slice(8)) {
+    assert.ok(
+      projects.some(
+        (p) => p.lessons.filter((id) => path.ids.includes(id)).length >= 2,
+      ),
+      path.name,
+    );
+    for (const id of path.ids)
+      assert.ok(
+        S.training.find(S.library.modules.find((m) => m.id === id).skills[0]),
+      );
+  }
+});

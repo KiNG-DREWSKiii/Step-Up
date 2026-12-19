@@ -1095,5 +1095,23 @@ return absent`,
     for (const lab of Object.values(labs))
       if (lab.model === labs[id].model)
         lab.guide = { target, position, prompt, reason };
+  labs.circle = { ...labs.phase };
+  labs.powers = { ...labs.geometric };
+  trace(
+    "draws payout",
+    "Compare two draws",
+    "Faulty items out of ten",
+    1,
+    9,
+    5,
+    "Inspect two items without replacement. Save 18 credits on a fault pair and pay 2 regardless. Compare with returning the first item.",
+    (n) => [
+      `First fault · ${n}/10`,
+      `Next given a fault · ${n - 1}/9`,
+      `Fault pairs · ${n * (n - 1)} of 90`,
+      `Expected net · ${fmt((n * (n - 1)) / 5 - 2)} credits`,
+      `With replacement · ${fmt(18 * (n / 10) ** 2 - 2)} credits`,
+    ],
+  );
   return labs;
 })();
