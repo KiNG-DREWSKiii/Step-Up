@@ -1,10 +1,14 @@
 # Step Up
 
-[Phase 11 guest preview](https://king-drewskiii.github.io/Step-Up/phase-11/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-11/#/goals) · [Unit coverage](INVENTORY.md#phase-11-audit-by-discipline-and-unit) · [Roadmap](ROADMAP.md)
+[Phase 12 guest preview](https://king-drewskiii.github.io/Step-Up/phase-12/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-12/#/goals) · [Encyclopedia](https://king-drewskiii.github.io/Step-Up/phase-12/#/reference) · [Applied projects](https://king-drewskiii.github.io/Step-Up/phase-12/#/projects)
+
+Start with the [regression lesson](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/fit). Try the experiment in Explore, then choose Apply for independent practice or calibrate a probe. Use [transfer challenges](https://king-drewskiii.github.io/Step-Up/phase-12/#/transfer) for a separate check in unfamiliar contexts. See [verification scope](VERIFY.md#phase-12).
+
+[Phase 11 guest preview](https://king-drewskiii.github.io/Step-Up/phase-11/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-11/#/goals) · [Unit coverage](INVENTORY.md#phase-12-audit-by-discipline-and-unit) · [Roadmap](ROADMAP.md)
 
 Try [a recursive call stack](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/recursive) or [a gradient descent experiment](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/gradient). Choose Explore to adjust the model, then try a check or skip to Apply. Bookmark a deck and find it again in Progress → My repertoire.
 
-[Phase 10 guest preview](https://king-drewskiii.github.io/Step-Up/phase-10/) · [Navigation audit](NAVIGATION.md) · [Instructional coverage](INVENTORY.md#phase-11-instructional-coverage)
+[Phase 10 guest preview](https://king-drewskiii.github.io/Step-Up/phase-10/) · [Navigation audit](NAVIGATION.md) · [Instructional coverage](INVENTORY.md#phase-12-instructional-coverage)
 
 [Phase 9 guest preview](https://king-drewskiii.github.io/Step-Up/phase-9/) · [Verification ledger](verification.json) · [Optional sync setup](supabase/README.md)
 
@@ -86,6 +90,8 @@ python tests/practice/branches.py
 python -m playwright install chromium
 python tests/browser.py
 python tests/product.py
+python tests/teaching.py
+python tests/applied.py
 python -m playwright install --with-deps firefox webkit
 ENGINE=firefox python tests/product.py
 ENGINE=webkit python tests/product.py
@@ -95,4 +101,4 @@ For an installed browser, skip the download and set CHROMIUM to the Chrome or Ch
 
 ## GitHub Pages
 
-[The workflow](.github/workflows/pages.yml) tests pushes, pull requests and manual runs. For first publication, select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**. A passing main run uploads only index.html and src/ and deploys through the github-pages environment. Branch pushes and pull requests cannot deploy. If Pages is enabled after merging, run the workflow manually on main. Use the deployment job's URL to check the published site.
+[The workflow](.github/workflows/pages.yml) tests pushes, pull requests and manual runs. The live gallery uses the gh-pages branch with isolated directories. Keep the root and previous previews intact. See [deployment](DEPLOYMENT.md) before publishing. The development workflow runs regression checks and packages static assets. Its main-only deployment job is separate from this preview process.

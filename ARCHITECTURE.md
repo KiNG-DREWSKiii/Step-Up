@@ -75,3 +75,7 @@ Guest data uses the `preview11:` namespace on the public Phase 11 path. First us
 2. Add a question, a separately calculated key and a cue. Verify its prerequisite graph is acyclic. Include it in suitable paths.
 3. For a lab, specify units, bounds, caption, state function and numeric or trace invariants. Check the accessible readout and inspect the smallest supported layout.
 4. Reconcile the example and regenerate the lesson ledger and curriculum audit. Run the workflow before publishing. Obtain instructor review before marking any pedagogical status complete.
+
+## Applied study
+
+`src/practice/applied.js` appends stable generator IDs. `src/lessons/applied.js` adds examples through the original registry. `src/lessons/teaching.js` holds prerequisite edges, probes and ordered paths. `src/lessons/projects.js` indexes the same library for search and holds deterministic project and transfer data. `src/ui/applied.js` writes checkpoint indices, model parameters and first-attempt outcomes under `semester.applications`. It never awards mastery or executes student code. `src/visualizations/explore.js` owns geometry and guided observations. The UI reuses the existing slider, playback, trace and reduced-motion controls. The release-only inventory classifier lives in `tests/practice/coverage.mjs`.

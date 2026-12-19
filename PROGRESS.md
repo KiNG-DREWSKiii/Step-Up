@@ -232,3 +232,22 @@ The [unit matrix](INVENTORY.md#phase-11-audit-by-discipline-and-unit) distinguis
 The navigation regression exposed a collision between instructional state and supervised learning checks. The new data now lives under instruction. The lesson player follows reduced-motion preference changes, and diagram colors now match the input vector and its image. Entering a lesson while rated play is pending requires an explicit choice. Assisted attempts remain distinguishable from clean solves. The repertoire's later-recall label requires two different variants at least a day apart.
 
 The staged guest build completed all eight capstone journeys and followed all 107 quick-review practice links offline. [Verification notes](VERIFY.md#phase-11) explain evidence boundaries. Instructor evaluation, physical touch devices and screen readers remain open. The backlog records dependencies and acceptance criteria for follow-up.
+
+## Phase 12
+
+Starting point 3898e92 on development/reasoning. [Open the guest preview](https://king-drewskiii.github.io/Step-Up/phase-12/). The preview reads the latest initialized earlier guest generation once, then stores its own changes. The previous site retains its own progress. Export before changing devices or clearing storage.
+
+### From a question to independent practice
+
+1. Open Courses → Learning paths → Artificial intelligence fundamentals. Skip familiar material or start with affine functions. The 14 lessons connect derivatives and log coordinates to vectors, matrices, probability, spread, regression, loss, descent, classification and backpropagation.
+2. At Fit a line, review the smallest unfamiliar dependency. Predict the slope, then open Explore and vary it. Explain why the best intercept makes the residuals sum to zero. Use Apply to solve a fresh generated problem without hints.
+3. Calibrate a probe and test a prediction against a reserved measurement. Explain why one holdout cannot establish reliability. Revisit the generated skill on a different seed after at least 24 hours. Progress → My repertoire separates assisted work from later independent performance.
+4. Try the separate transfer set. Ask the learner to justify a method aloud. Only the selected method and numerical answer are machine checked.
+
+### Scope and remaining gaps
+
+The eight existing paths retain their order and allow direct entry. Software development now links decisions, loops, calls, lists, search, sorting, heaps, graph representation and traversal to systems work. Applied mathematics, electronics, robotics, quantitative computing, quantum computing and photonics remain suggested paths of different depth. Quantum gates, multivariable integration sequences, systems concurrency, rigorous complexity proofs and closed-loop design still need work.
+
+Nineteen new lessons bring the library to 81. Twelve new generated structures add 300 prompts. The encyclopedia searches lesson content, aliases, skill IDs and course terms offline. The 19 shared interactive models have 46 lesson links. Nine model families include optional experiments. Four projects offer 16 checked steps in calibration, RC timing, harmonic rejection and tracing insertion sort. Five transfer tasks combine technique selection and numeric prediction. Projects and transfer records carry no Elo or mastery credit.
+
+The [audit](INVENTORY.md#phase-12-audit-by-discipline-and-unit) covers all 527 mapped units. Four meet comprehensive content criteria for specific objectives, 121 have partial support and 402 remain map entries. Regression means fitting a line, sorting means reasoning about adjacent swaps, RC circuits means a first-order response and Fourier series means working with harmonics. None has qualified human sign-off. Of 139 generated structures, 103 have lesson links. A seed is a variant of the same structure. No evidence of learning gain or psychometric calibration is claimed.

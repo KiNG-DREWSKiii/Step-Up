@@ -51,3 +51,7 @@ Open Practice, choose a course, enter Tactic Rush and use the upper-left button.
 Previous and Next move within one deck. Browser Back leaves that deck. Jumping to Guided example starts at the first worked step. A bookmark saves a deck, which reopens at the last slide viewed. Fresh links never include answers or progress. The player and quick review share an active-rating guard. Returning to an older tab or using another device cannot guarantee assessment isolation.
 
 `tests/teaching.py` covers migration from an active preview slot, a partially typed independent exercise, a hint, a quick review, lab controls, a prerequisite, a direct return across several entries, a wrong then correct check, a complete independent solve, a path change, an execution trace and a pending rating. Chromium also opens all slides offline at 320 pixels. Native device gestures and speech output require manual review.
+
+## Phase 12
+
+Courses opens `#/reference` and `#/projects`. A lesson's Apply slide links relevant projects. `#/project/calibrate`, `#/project/timer`, `#/project/filter` and `#/project/sort` open specific projects. My repertoire and Projects open `#/transfer`. Searching from practice marks assistance. Return to Problem preserves the typed draft through nested concept study. Query text stays out of the public fragment. Exam mode excludes study controls. Pending rated attempts require retirement before study.

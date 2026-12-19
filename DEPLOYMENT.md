@@ -59,3 +59,7 @@ Open http://127.0.0.1:3101/ on the same machine. The launcher supplies CODEX_PRE
 Demo identities use no passwords. Their random sandbox cookie groups roles in one browser. Data disappears on process restart. Sandbox access is limited to 24 hours, with expired groups removed on subsequent demo entry. At most 100 active groups are admitted. Sign-out revokes the current account session. The demonstration cookie permits reopening one's synthetic roles. Never type actual student details. Normal account mode has no demo endpoint. The private preview and the GitHub static artifact intentionally differ in account capability.
 
 For a rollback, stop only the staging instance and restage the previously reviewed snapshot. Restart the demo to reseed it. Do not change main or use a real database for this procedure.
+
+## Phase 12 static release
+
+Stage only index.html, offline.js and src under a new phase-12 directory on the current gh-pages branch. Compare against the previous Pages tree and reject any diff outside that directory. Main remains unchanged. The worker is scoped to that directory and caches only static learning assets. Earlier releases stay available. Local storage prefixes avoid accidental overwrites, but paths on the same origin are not separate security principals. No private records belong in this build. Test `python tests/applied.py https://king-drewskiii.github.io/Step-Up/` after Pages completes. Roll back by reverting only the preview addition on gh-pages.
