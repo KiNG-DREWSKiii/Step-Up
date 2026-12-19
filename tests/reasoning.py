@@ -58,7 +58,12 @@ def journey(browser, base):
                 expect(p.locator(".argument [role=status]")).to_contain_text(why)
                 expect(p.locator(".claim")).to_have_count(j)
                 choices.get_by_text(right,exact=True).press("Enter")
-                if j==0:p.reload()
+                if j==0:
+                    p.reload()
+                    if len(task["routes"])>1:
+                        p.select_option(".argument select",str(1-i))
+                        expect(p.locator(".claim")).to_have_count(len(task["routes"][0][1]) if i else 0)
+                        p.select_option(".argument select",str(i))
                 expect(p.locator(".claim")).to_have_count(j+1)
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
             expect(p.locator(".argument h3")).to_have_text("Argument complete")

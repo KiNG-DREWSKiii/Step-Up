@@ -31,6 +31,11 @@ StepUp.reasonUI = (() => {
     if (!task) return;
     const { p, save } = StepUp.semester;
     const state = ((p.argumentsV1 ??= {})[task.id] ??= {});
+    // Preserve each argument independently when comparing strategies.
+    if (!Array.isArray(state.positions)) {
+      state.positions = [];
+      if (task.routes[state.route]) state.positions[state.route] = state.step;
+    }
     const panel = document.createElement("section");
     panel.className = "argument";
     root.append(panel);
@@ -60,6 +65,7 @@ StepUp.reasonUI = (() => {
  ${current ? `<h3 tabindex="-1">${n + 1} / ${steps.length} · ${E(current[0])}</h3><p>${E(current[1])}</p><div class="claims"></div>` : '<h3 tabindex="-1">Argument complete</h3>'}
  <p role="status"></p><button type="button" class="restart">Start this route over</button>`;
       const update = (route, step) => {
+        state.positions[route] = step;
         Object.assign(state, { route, step });
         save();
         draw(true);
@@ -80,7 +86,11 @@ StepUp.reasonUI = (() => {
         }
       }
       const select = panel.querySelector("select");
-      if (select) select.onchange = () => update(Number(select.value), 0);
+      if (select)
+        select.onchange = () => {
+          const route = Number(select.value);
+          update(route, state.positions[route] ?? 0);
+        };
       panel.querySelector(".restart").onclick = () => update(index, 0);
       if (focus) panel.querySelector("h3").focus();
     }
