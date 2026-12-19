@@ -18,6 +18,13 @@ def exercise(browser,url):
     def back(title):
         expect(p.locator("#goBack")).to_contain_text(title)
         click("#goBack")
+    def reload_page():
+        # Firefox 142's automation reload can append a new visit. Exercise
+        # native refresh and verify it keeps the student's history depth.
+        depth=p.evaluate("history.length")
+        with p.expect_navigation():
+            p.evaluate("location.reload()")
+        assert p.evaluate("history.length")==depth
     def fits():
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),p.url
     p.goto(url)
@@ -33,7 +40,7 @@ def exercise(browser,url):
     p.select_option('[name=deck]','Circuit Rush')
     click('#rush button')
     click('.choice')
-    p.reload()
+    reload_page()
     expect(p.locator("h2").first).to_contain_text("2 / 10")
     click("#finish")
     back("Tactic Rush")
@@ -47,13 +54,13 @@ def exercise(browser,url):
     p.fill("#response input","1+")
     trail=p.locator(".trail").inner_text()
     p.evaluate("history.replaceState(null,'')")
-    p.reload()
+    reload_page()
     expect(p.locator("#response input")).to_have_value("1+")
     assert p.locator(".trail").inner_text()==trail
     click(".concept-link")
     expect(p.locator(".reader h1")).to_have_text("Change the variable")
     fits()
-    p.reload()
+    reload_page()
     back("Return to Problem")
     expect(p.locator("#response input")).to_have_value("1+")
     assert p.locator(".trail").inner_text()==trail
@@ -160,7 +167,7 @@ def exercise(browser,url):
         expect(p.locator(".reader svg")).to_be_visible()
         p.wait_for_function("navigator.serviceWorker.controller!==null")
         ctx.set_offline(True)
-        p.reload()
+        reload_page()
         expect(p.locator(".reader")).to_contain_text("mean square")
         ctx.set_offline(False)
     assert not errors,errors

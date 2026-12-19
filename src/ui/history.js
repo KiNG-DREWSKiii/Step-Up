@@ -126,7 +126,7 @@ StepUp.history = function ({ capture, restore, enter }) {
     }
   }
   // Some engines expose an empty history.state during reload. Keep the
-  // current guest entry in this tab only. Never reuse it for a fresh URL.
+  // current guest entry in this tab only. Require the same scope and full route.
   function remember() {
     if (!owner)
       try {
@@ -284,7 +284,7 @@ StepUp.history = function ({ capture, restore, enter }) {
     load(e.state);
   });
   let initial = history.state;
-  if (!owner && !initial && performance.getEntriesByType("navigation")[0]?.type === "reload")
+  if (!owner && !initial)
     try {
       const saved = JSON.parse(sessionStorage.getItem(ns + "current"));
       if (saved?.scope === ns && saved.hash === location.hash) {
