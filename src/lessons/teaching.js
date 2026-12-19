@@ -450,7 +450,7 @@ StepUp.teaching = (() => {
       "Software development",
       "Trace programs and compare search strategies",
       "Whole numbers",
-      "remainder gates stride functions indexing list recursive search inversions fifo tree heap probing edges breadth amortized greedy knapsack routing signed pipeline cache schedule",
+      "remainder gates stride branch functions indexing list recursive search inversions invariant fifo stack tree heap probing edges breadth amortized greedy knapsack routing signed pipeline cache schedule",
       "Predict the cost of a work queue.",
     ],
     [
@@ -509,5 +509,5 @@ StepUp.teaching = (() => {
   const modules = StepUp.library.modules;
   const forUnit = (c, u) =>
     modules.filter((m) => extra[m.id]?.[0] === c && extra[m.id][1] === u);
-  return { checks, paths, prerequisites, extra, forUnit };
+  return { checks, variants: {}, needs, paths, prerequisites, extra, forUnit };
 })();

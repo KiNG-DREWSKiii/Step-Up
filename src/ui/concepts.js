@@ -12,7 +12,7 @@ StepUp.lessons = (() => {
     division: "division",
     "odd-sine": "identity",
     discharge: "storage",
-    cascade: "laplace",
+    cascade: "cascade",
     "summit-charge": "storage",
     "summit-dose": "fractions",
     "summit-network": "routing",

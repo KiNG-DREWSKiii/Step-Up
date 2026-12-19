@@ -68,7 +68,7 @@
   "modes": {
     "version": 1,
     "reference": "0",
-    "sha256": "ca9c7b711fd6e7d873b46d87bfaa51afe22d1e68f4f04478b4a1687b1e54ea4c",
+    "sha256": "18be8a6144682ecd0b6d21e46411534758e20a63c2f2b6338db155d79b67d0ce",
     "pedagogy": "human review pending"
   },
   "laplace": {
@@ -80,7 +80,7 @@
   "eigen": {
     "version": 1,
     "reference": "28",
-    "sha256": "fad6fc297e9fa0ea73702a5cc368dbcf2b35a72d7213d941bd975dfb2402f3a0",
+    "sha256": "2940f55974be6a8619e10c2d3c89fc4e1f7960e20a018af551e0f3a2055ddea6",
     "pedagogy": "human review pending"
   },
   "projection": {
@@ -92,7 +92,7 @@
   "node": {
     "version": 1,
     "reference": "6",
-    "sha256": "beea775e097bffe1127579788a73d28d5aa28a0b01b4a3cfbae063169b9be146",
+    "sha256": "b7b6c95fb1d0a078e973536732c08c3f74311673f5d6336d35abef2e96663032",
     "pedagogy": "human review pending"
   },
   "storage": {
@@ -110,7 +110,7 @@
   "phase": {
     "version": 1,
     "reference": "3*sqrt(2)*(sqrt(2)/2 - sqrt(2)*I/2)",
-    "sha256": "15a1536a26217b3177415278a5dc5d5eadb205efd23e14cc0ac52bbde3a75046",
+    "sha256": "fd82f39aa24fa5e0ee2ee6bb9d9b7af77de83bcb8ac4e7aa8d7c7ac17bc4572d",
     "pedagogy": "human review pending"
   },
   "flux": {
@@ -140,7 +140,7 @@
   "taylor": {
     "version": 1,
     "reference": "19/200",
-    "sha256": "01c6867bcb9302af22201662d34f3c63ff0fb166d829dbdc3867c48133393888",
+    "sha256": "ef46fdd275f39766ab8d7356085c94e44db3bf4cd019882a299fdfe4c11e8b86",
     "pedagogy": "human review pending"
   },
   "radical": {
@@ -170,7 +170,7 @@
   "overlap": {
     "version": 1,
     "reference": "1",
-    "sha256": "2699526e564acc5fce93d795df2ef8f766dcd9d0c40ef944624b760a37c4a6b9",
+    "sha256": "86d6dd6db62b57645922a6255508bf9c70395e0d74970860929c1406213a8eb2",
     "pedagogy": "human review pending"
   },
   "alias": {
@@ -248,7 +248,7 @@
   "functions": {
     "version": 1,
     "reference": "6",
-    "sha256": "5661f7bf34717955a2f78466cc1dee6c29d700fc2e730b552de822cde973fb23",
+    "sha256": "66a3211820c51509328549a3cf66bab7ebe289d361d111a42fa3a7bc000e2924",
     "pedagogy": "human review pending"
   },
   "indexing": {
@@ -332,7 +332,7 @@
   "chain": {
     "version": 1,
     "reference": "24",
-    "sha256": "3288889dc8b928b4f7743caff33742e88726f462d024ddb90ee0581d643b58f3",
+    "sha256": "0f536f87e52eb5ad3d7a6c74b5b1a529596e134c730455e654a45ab2a9d519d4",
     "pedagogy": "human review pending"
   },
   "rectangles": {
@@ -344,7 +344,7 @@
   "binomial": {
     "version": 1,
     "reference": "3/8",
-    "sha256": "225655e6c0c131ac8367874a3aa0c98112419de18cecf6c96b1a0fb27b55b228",
+    "sha256": "6eb160b497e9da52fdb60dd53413528c00bbd2e340eec18c04beb6727cb9b736",
     "pedagogy": "human review pending"
   },
   "gradient": {
@@ -440,7 +440,7 @@
   "divider": {
     "version": 1,
     "reference": "3",
-    "sha256": "e25d07e7d6b8b47a576f36b7e0aab20c0721f471f7a351e05efcbb0466cd2333",
+    "sha256": "ab32e02d487d44faeb4ec400746e4076fbcd09654370f7aa942c5fbbc1c7fd87",
     "pedagogy": "human review pending"
   },
   "logs": {
@@ -483,6 +483,162 @@
     "version": 1,
     "reference": "450",
     "sha256": "a044d85761819f725293842a8248b67b87361795b9eed74f5b3240ac4aabd00b",
+    "pedagogy": "human review pending"
+  },
+  "bounds": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "0baaf25efa118f571d15409502aa719df2f435fed13ee7db5340dd3c12f3ddea",
+    "pedagogy": "human review pending"
+  },
+  "limit": {
+    "version": 1,
+    "reference": "8",
+    "sha256": "be2042069206214ee64b17cc0fc5d48e988d3cab33c95f711e21b136a4bbe720",
+    "pedagogy": "human review pending"
+  },
+  "join": {
+    "version": 1,
+    "reference": "4",
+    "sha256": "3ff79ab9cf19a225b5e2b2f7159e744592349a5248cf42792ee4e967a7fe4ce4",
+    "pedagogy": "human review pending"
+  },
+  "tangent": {
+    "version": 1,
+    "reference": "46/5",
+    "sha256": "5f32b6f41eea609b41237c32b95949dc420aa43e8eac597798273572ecb9dc65",
+    "pedagogy": "human review pending"
+  },
+  "primitive": {
+    "version": 1,
+    "reference": "10",
+    "sha256": "a9c0565e22335eac56c742093d9190664ceea958823e7f3de5375ae75db830a7",
+    "pedagogy": "human review pending"
+  },
+  "geometric": {
+    "version": 1,
+    "reference": "12",
+    "sha256": "f1b6551c0278b1d31bd2bfe13ff2d86dce188cb6c52285a2f0c805ec10d4afb6",
+    "pedagogy": "human review pending"
+  },
+  "span": {
+    "version": 1,
+    "reference": "4",
+    "sha256": "354680c015777e7e8fc1d904a58bc133a3ff1ba05fc43c070e18c90140190c1b",
+    "pedagogy": "human review pending"
+  },
+  "decouple": {
+    "version": 1,
+    "reference": "17/4",
+    "sha256": "a06b098d4767778c5161f55f7f37c25164bcb5eba955c09db6f7482628ceab82",
+    "pedagogy": "human review pending"
+  },
+  "draws": {
+    "version": 1,
+    "reference": "3/10",
+    "sha256": "2ff01a7133b4d903485c817cc8bbe67c036b2137aaa5aedd02fc457d10ef512c",
+    "pedagogy": "human review pending"
+  },
+  "payout": {
+    "version": 1,
+    "reference": "2",
+    "sha256": "51858b6f278b24928218461e0cf0b276a2766e4c0071be272ced742a1aedc532",
+    "pedagogy": "human review pending"
+  },
+  "interval": {
+    "version": 1,
+    "reference": "799/25",
+    "sha256": "9baf04e313198e536948ebce6fcdd2bfb9aea15cd60a22ff797725d1a50ed494",
+    "pedagogy": "human review pending"
+  },
+  "testmean": {
+    "version": 1,
+    "reference": "2",
+    "sha256": "e4b2e0067c5d4c4d149e47572619215294f07241db4cc8491692ce1be4c5fcad",
+    "pedagogy": "human review pending"
+  },
+  "branch": {
+    "version": 1,
+    "reference": "4",
+    "sha256": "d4d8d1c00cb871cf46c67444826f8696287a8af18e15345df0369adfc8bddda5",
+    "pedagogy": "human review pending"
+  },
+  "stack": {
+    "version": 1,
+    "reference": "5",
+    "sha256": "e5455113865f1d6c93ec3573aa3b26d1d0f62fc2e949bed072cc6649d80c9bad",
+    "pedagogy": "human review pending"
+  },
+  "invariant": {
+    "version": 1,
+    "reference": "26",
+    "sha256": "9eb1b8118a3ef01aff003a51b1e15822dd796b82015b07c6cbdb1dc55fd3f7e4",
+    "pedagogy": "human review pending"
+  },
+  "ohm": {
+    "version": 1,
+    "reference": "6",
+    "sha256": "de98e1a02a8447a20dace9aa37cabafe5f11b01c2003956de3970bf1e7710177",
+    "pedagogy": "human review pending"
+  },
+  "mesh": {
+    "version": 1,
+    "reference": "2",
+    "sha256": "de18411611a5a2a5140a19fb3a74072de980aa8452035cc01e13233cbad36c5b",
+    "pedagogy": "human review pending"
+  },
+  "sources": {
+    "version": 1,
+    "reference": "18",
+    "sha256": "334cd325c7942491e70dc4d537bdd2ff97fb1b134f89776d266b4b49b9319c1a",
+    "pedagogy": "human review pending"
+  },
+  "equivalent": {
+    "version": 1,
+    "reference": "9",
+    "sha256": "987d4ff899e69c1e370fdee08d1a56617647c3fbda9bdc859a6c57cf7abd753d",
+    "pedagogy": "human review pending"
+  },
+  "inductor": {
+    "version": 1,
+    "reference": "6",
+    "sha256": "966e6b72601aeb8a6728327cbdbc405ad01b81caca6b0ae29cd2dc0087343a3d",
+    "pedagogy": "human review pending"
+  },
+  "phasor": {
+    "version": 1,
+    "reference": "2",
+    "sha256": "673592a868289c3cccf33923e513950c25437cdd88db102b1b4f4c84870e346a",
+    "pedagogy": "human review pending"
+  },
+  "damping": {
+    "version": 1,
+    "reference": "x**2 + 6*x + 25",
+    "sha256": "dde3cce4d80715f875f23a10c78d2b130562e5b7bf3a20e8273c57d86dba7351",
+    "pedagogy": "human review pending"
+  },
+  "warp": {
+    "version": 1,
+    "reference": "3",
+    "sha256": "d60d004946b1f91a021f11cdc4c164ea3b70cc50d76be4e679336eb2f781725c",
+    "pedagogy": "human review pending"
+  },
+  "spectrum": {
+    "version": 1,
+    "reference": "3/2",
+    "sha256": "0d4a498cfb9b44a8a833f0a7531727eba70a20642a8d47cdd9508c529b1f0bfa",
+    "pedagogy": "human review pending"
+  },
+  "cascade": {
+    "version": 1,
+    "reference": "1/8",
+    "sha256": "4c5a7f543895e5fad2eb97747a8a6b329a35059e516906301c184bc8553a58aa",
+    "pedagogy": "human review pending"
+  },
+  "stability": {
+    "version": 1,
+    "reference": "x**3 + 3*x**2 + 4*x + 12",
+    "sha256": "a825bf07d0dc1621dcc34c3c51467a2974df25085822e564a4fbaf2aa7deec8e",
     "pedagogy": "human review pending"
   }
 }

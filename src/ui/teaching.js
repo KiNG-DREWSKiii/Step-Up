@@ -74,7 +74,8 @@ StepUp.teacher = (() => {
       lab = StepUp.explore[id],
       skill = m.skills[0],
       t = StepUp.training.find(skill);
-    const [question, answer, cue] = checks[id];
+    const second = StepUp.teaching.variants[id];
+    const form = () => (second && r.form === 1 ? second : checks[id]);
     const first = steps.indexOf("Step 1");
     r.slide = example
       ? first
@@ -89,6 +90,7 @@ StepUp.teacher = (() => {
       const i = r.slide,
         name = steps[i],
         j = i - first;
+      const [question, answer, cue] = form();
       const formula = `<div class="law math">${E(m.formula)}</div>`;
       let content;
       if (name === "Start")
@@ -102,7 +104,7 @@ StepUp.teacher = (() => {
       else if (name === "Rule")
         content = `<h2>Why it works</h2>${formula}<p>${E(m.why)}</p><p><strong>When it applies</strong> · ${E(m.condition)}</p>`;
       else if (name === "Check")
-        content = `<h2>Try it without notes</h2><form id="knowledge"><label>${E(question)}<input required inputmode="text" maxlength="16" pattern="(\\+|−|-)?[0-9]+" title="Enter a whole number with an optional sign" aria-describedby="integer" autocomplete="off"></label><small id="integer">Enter a signed or unsigned whole number. This check is unrated.</small><button class="primary">Check my reasoning</button></form><p role="status" id="responseNote">${r.passed ? "Previously answered correctly. Try again at any time." : ""}</p><div id="remedy"></div>`;
+        content = `<h2>Try it without notes</h2><form id="knowledge"><label>${E(question)}<input required inputmode="text" maxlength="16" pattern="(\\+|−|-)?[0-9]+" title="Enter a whole number with an optional sign" aria-describedby="integer" autocomplete="off"></label><small id="integer">Enter a signed or unsigned whole number. This check is unrated.</small><button class="primary">Check my reasoning</button></form>${second ? '<button id="otherForm">Try another question</button>' : ""}<p role="status" id="responseNote">${(second ? r.forms?.[r.form === 1 ? 1 : 0] : r.passed) ? "Previously answered correctly. Try again at any time." : ""}</p><div id="remedy"></div>`;
       else if (name === "Apply") {
         const path = paths[p.studyPath] || paths[0],
           idx = path?.ids.indexOf(id),
@@ -155,13 +157,21 @@ StepUp.teacher = (() => {
         e.target.setAttribute("aria-pressed", r.saved);
       };
       if (name === "Explore") StepUp.explorer(lab, r, save);
+      if ($("#otherForm"))
+        $("#otherForm").onclick = () => {
+          r.form = r.form === 1 ? 0 : 1;
+          paint();
+          $("#knowledge input").focus();
+        };
       if (name === "Check")
         $("#knowledge").onsubmit = (e) => {
           e.preventDefault();
           const ok =
             Number($("#knowledge input").value.replace("−", "-")) === answer;
-          if (ok) r.passed = true;
-          else r.misses = (r.misses || 0) + 1;
+          if (ok) {
+            r.passed = true;
+            if (second) (r.forms ??= {})[r.form === 1 ? 1 : 0] = true;
+          } else r.misses = (r.misses || 0) + 1;
           save();
           $("#responseNote").textContent =
             (ok ? "Correct. " : "Try again. ") + cue;

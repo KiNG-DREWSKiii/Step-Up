@@ -25,6 +25,7 @@ for(const t of S.academic.all.filter(x=>x.course==="Data Structures"||S.capstone
 console.log(JSON.stringify(modules.map(m=>({
   ...m,
   check:S.teaching.checks[m.id],
+  second:S.teaching.variants[m.id],
   needs:S.teaching.prerequisites(m.id),
   lab:S.explore[m.id],
   listing:S.explore[m.id]?.model(S.explore[m.id].start,0).code
@@ -169,6 +170,59 @@ verify("oscillator",f.subs(x,s.pi/4),3)
 verify("diode",s.solve(2*x+s.Rational(7,10)-5,x)[0],s.Rational(43,20))
 verify("feedback",s.solve(s.cancel(1+3/(x+2)),x)[0],-5)
 verify("carnot",900-s.solve(x/300-s.Rational(900,600),x)[0],450)
+# Recompute example outputs and both forms independently of renderer strings.
+def core(name,actual,expected,first,second):
+    verify(name,actual,expected)
+    m=next(m for m in modules if m['id']==name)
+    for key,value in [('check',first),('second',second)]:
+        assert s.simplify(value-m[key][1])==0,(name,key)
+core("bounds",s.sqrt(13-4),3,s.sqrt(18-2),3**2+5)
+def hole(v):return s.limit((x*x-v*v)/(x-v),x,v)
+core("limit",hole(4),8,hole(5),hole(-3))
+core("join",s.solve(3+x-(2*3+1),x)[0],4,4+2-8,abs(6-9))
+line=lambda a:a**3+s.diff(x**3,x).subs(x,a)*(x-a)
+assert line(2).subs(x,0)==-16 and (x**3-line(2)).subs(x,s.Rational(21,10))==s.Rational(61,1000)
+core("tangent",line(2).subs(x,s.Rational(21,10)),s.Rational(46,5),s.diff(line(-2),x),3-5*2)
+core("primitive",integral(2*x+3,2),10,integral(4*x,3,1),11-2**2)
+j=s.symbols('j',integer=True)
+core("geometric",s.summation(24/2**j,(j,2,s.oo)),12,s.summation(9/4**j,(j,0,s.oo)),32//8)
+B=s.Matrix([[1,1],[1,-1]])
+assert B.det()==-2 and B*s.Matrix([4,3])==s.Matrix([7,1])
+core("span",(B.inv()*s.Matrix([7,1]))[0],4,(B.inv()*s.Matrix([8,2]))[0],(B*s.Matrix([3,5]))[1])
+flow=(s.Matrix([[-2,1],[1,-2]])*s.log(2)).exp()
+core("decouple",(flow*s.Matrix([10,6]))[0],s.Rational(17,4),sum(flow*s.Matrix([10,8])),(12-4)//2)
+core("draws",s.binomial(3,2)/s.binomial(5,2),s.Rational(3,10),4-1,2*1)
+core("payout",s.Rational(sum([17,-3,-3,-3]),4),2,8//2,15//3-6)
+margin=s.Rational(196,100)*4/s.sqrt(16)
+assert 30-margin==s.Rational(2804,100)
+core("interval",30+margin,s.Rational(3196,100),12/s.sqrt(16),2**2)
+core("testmean",(14-12)/(3/s.sqrt(9)),2,(8-12)//2,10+3*2)
+def branch(n,k):return sum(i if i<=k else -1 for i in range(1,n+1))
+core("branch",branch(5,3),4,branch(4,2),len(range(5,10)))
+def move(n,k):
+    A=list(range(1,n+1))
+    return [A.pop() for _ in range(k)]
+core("stack",move(6,3)[-2],5,move(8,2)[-1],len([1,2,3,4,9]))
+core("invariant",sum(range(5,9)),26,sum(range(6)),21+7)
+core("ohm",s.solve((12-x)/2-x/6-x/3,x)[0],6,8//2,15//(2+3))
+core("mesh",s.solve((10-x)/2-2*x,x)[0],2,7-3,15-4-6)
+core("sources",s.solve((6-x)+(12-x)-x,x)[0]**2/2,18,7-2,(3+3)**2//2)
+power=144*x/(4+x)**2
+assert s.diff(power,x).subs(x,4)==0
+core("equivalent",power.subs(x,4),9,10//2,16//2)
+current=6*(1-s.exp(-2*x/3))
+assert s.diff(current,x).subs(x,0)==4
+core("inductor",s.limit(current,x,s.oo),6,8//2,6//3)
+assert s.simplify(10/(3+4*s.I)-(6-8*s.I)/5)==0
+core("phasor",abs(10/(3+4*s.I)),2,abs(6+8*s.I),s.im(12/(3*s.I)))
+core("damping",s.expand((x+3-4*s.I)*(x+3+4*s.I)),x*x+6*x+25,s.sqrt(13**2-5**2),2*2*3)
+core("warp",s.solve(2*x-3-7,x)[0]-s.solve(2*x-3-1,x)[0],3,12//3,4//2)
+assert integral(3*s.exp(-4*pi*s.I*x),s.Rational(1,4),-s.Rational(1,4))==0
+core("spectrum",integral(s.Integer(3),s.Rational(1,4),-s.Rational(1,4)),s.Rational(3,2),1/s.Rational(1,4),5*2)
+h=s.exp(-2*x)-s.exp(-3*x)
+assert h.subs(x,0)==0 and s.diff(h,x).subs(x,0)==1 and s.simplify(s.diff(h,x,2)+5*s.diff(h,x)+6*h)==0
+core("cascade",h.subs(x,s.log(2)),s.Rational(1,8),max(s.solve((x+4)*(x+9),x)),2*7)
+core("stability",s.expand((x+3)*(x*x+4)),x**3+3*x**2+4*x+12,4*5,s.sqrt(9))
 assert len(modules)==len(checks)
 ledger={m["id"]:dict(version=m["version"],reference=checks[m["id"]],sha256=hashlib.sha256(json.dumps(m,sort_keys=True).encode()).hexdigest(),pedagogy="human review pending") for m in modules}
 file=Path("lesson-verification.json")
