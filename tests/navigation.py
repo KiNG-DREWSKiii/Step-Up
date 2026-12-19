@@ -144,6 +144,8 @@ def exercise(browser,url):
     click('[data-j=check][data-key=course]')
     p.fill("#probeForm input","3/7")
     back("Challenge ladder")
+    # Wait for the asynchronous history traversal before asking Firefox to go forward.
+    expect(p.locator("#field")).to_be_visible()
     p.go_forward()
     expect(p.locator("#probeForm input")).to_have_value("3/7")
     click('[data-j=end]')

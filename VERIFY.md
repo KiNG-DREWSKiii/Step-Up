@@ -187,3 +187,9 @@ The question-only pipeline now covers the remaining 59 legacy families and 12 ad
 The first parser for source superposition also matched the older two-route node prompt. The path-count assertion rejected that build. Distinct printed prefixes restored both node routes, and the entire grid was checked again before recording the ledger. No unresolved numerical mismatch remains in the tested specimens. Numeric answers cannot establish whether a learner can justify a proof, choose an unlisted method or transfer after a delay.
 
 The inventory generator uses `tests/practice/coverage.mjs`. The project mapping requires an actual checked application, a listed lesson and a multistep project. For a partial row the gap table lists missing direct instruction, relevant models, generated work and application coverage. Instructor approval is never inferred from these flags. Use `node tests/practice/inventory.mjs > INVENTORY.md` after verifying the ledgers.
+
+### Public release checks
+
+Pages commit `7e78e7e` contains the static candidate only under `phase-13/`. A fresh Chromium guest session verified the public build, migration, offline startup, all 58 new form submissions, a typed independent solve at seed 13 in all 15 new families, 162 quick-reader practice links and 220 deck practice links. Separate journeys covered all 14 projects, transfer tasks, eight legacy capstones, guest restart, local export and stable-root resume.
+
+The candidate's GitHub regression job passed. A later documentation and tooling run on the same static files timed out in Firefox after the placement test requested Forward immediately following asynchronous Back. The regression now first requires the ladder's course selector to reappear and still requires the exact draft `3/7` after Forward. The revised navigation check passed locally in Chromium, Firefox and WebKit. This change affects the test only.
