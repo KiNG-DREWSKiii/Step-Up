@@ -75,7 +75,7 @@ Use Node 24 and Python 3.12. The first command needs only Node. The Python depen
 
 ```sh
 node --test --test-isolation=none tests/*.test.mjs
-python -m pip install sympy==1.14.0 playwright==1.56.0
+python -m pip install sympy==1.14.0 playwright==1.62.0
 python tests/symbolic.py
 python tests/practice/independent.py
 python tests/practice/branches.py
