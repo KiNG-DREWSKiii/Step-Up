@@ -1,7 +1,7 @@
 // This worker is registered only under the public static review path.
 // Never intercept authentication, classroom, cloud or arbitrary GET requests.
 const root = self.registration.scope;
-const name = "stepup-guest-13.1-" + root;
+const name = "stepup-guest-14.1-" + root;
 self.addEventListener("install", (event) =>
   event.waitUntil(
     (async () => {

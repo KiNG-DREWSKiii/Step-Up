@@ -576,6 +576,232 @@ StepUp.applied = (() => {
       ],
     ],
   });
+  projects.push(
+    ...[
+      {
+        id: "garden",
+        title: "Bid for a riverside garden",
+        lessons: ["optimum", "order", "tangent"],
+        lab: "optimum",
+        purpose:
+          "Choose the most productive feasible width and check whether the continuous optimum survives purchasing constraints.",
+        model:
+          "Budget 48 credits. The two perpendicular sides each cost 3 credits/m and the single parallel side costs 1 credit/m. Only perpendicular widths in multiples of 3 m are sold. Begin with the relaxed continuous model.",
+        steps: [
+          [
+            "What width in metres uses the entire budget on the perpendicular sides alone?",
+            8.0,
+            "Set the remaining length to zero.",
+            "The feasible range for a positive length ends before 8 m.",
+          ],
+          [
+            "Find the continuous optimum width in metres.",
+            4.0,
+            "Differentiate w(48−6w).",
+            "The derivative vanishes at 4. Completing the square gives 96−6(w−4)².",
+          ],
+          [
+            "What permitted width in metres actually maximizes area?",
+            3.0,
+            "Compare the feasible multiples on either side of the vertex.",
+            "The two positive choices 3 and 6 give areas 90 and 72 m².",
+          ],
+          [
+            "How much area in m² does the purchasing rule cost?",
+            6.0,
+            "Compare the two optima.",
+            "The restriction loses 6 m². A stationary point alone would give an infeasible design.",
+          ],
+        ],
+      },
+      {
+        id: "boundary",
+        title: "Certify a series evaluation",
+        lessons: ["endpoints", "ratioTest", "remainderBound"],
+        lab: "endpoints",
+        purpose:
+          "Specify a safe domain and term budget for a calculator evaluating Σ zⁿ/n starting at one.",
+        model:
+          "Use z=(x−6)/3. Require ordinary convergence. At the alternating endpoint certify absolute error at most 0.01 by the first omitted term. Elsewhere use an appropriate bound.",
+        steps: [
+          [
+            "What is the left endpoint in x?",
+            3.0,
+            "Solve for z=−1.",
+            "Here signs alternate and 1/n decreases to zero.",
+          ],
+          [
+            "What is the greatest integer x that can be accepted?",
+            8.0,
+            "Check the positive endpoint separately.",
+            "At 9 the series is harmonic. No larger x has terms tending to zero.",
+          ],
+          [
+            "At the left endpoint how many terms suffice at minimum by the stated certificate?",
+            99.0,
+            "Require 1/(N+1) ≤ 0.01.",
+            "After 99 terms the first omitted magnitude is 1/100. The small plot does not establish the bound.",
+          ],
+          [
+            "At z=1/2 bound the tail by replacing every 1/n by one. What is the smallest N for this geometric bound to be at most 0.01?",
+            7.0,
+            "The sum after N is bounded by (1/2)ᴺ.",
+            "Six gives 1/64, too large for this certificate. Seven gives 1/128. The actual error may be smaller.",
+          ],
+        ],
+      },
+      {
+        id: "survey",
+        title: "Audit a paired detector study",
+        lessons: ["joint", "draws", "testmean", "student"],
+        lab: "joint",
+        purpose:
+          "Decide which probability and test are justified by the measurement design.",
+        model:
+          "Twenty independent items are each tested by detectors X and Y. Counts at (0,0),(0,1),(1,0),(1,1) are 8,2,2,8. Use empirical probabilities. For a separate continuous paired measurement on these items assume independent normally distributed differences with unknown variance.",
+        steps: [
+          [
+            "Among X positives, what percentage are Y positive?",
+            80.0,
+            "Restrict to the second row.",
+            "Eight of ten X positives are Y positive.",
+          ],
+          [
+            "Find covariance of the binary readings using the empirical distribution.",
+            0.15,
+            "Subtract the product of means from the joint success rate.",
+            "The marginals are both 0.5, but joint success is 0.4. Treating detectors as independent would underestimate double positives.",
+          ],
+          [
+            "Find their correlation.",
+            0.6,
+            "Each binary variance is 0.25.",
+            "Normalize covariance by the product of the two SDs.",
+          ],
+          [
+            "How many independent differences enter the separate continuous paired test?",
+            20.0,
+            "Two measurements on one item give one difference.",
+            "Analyzing forty independent measurements would discard pairing.",
+          ],
+          [
+            "What degrees of freedom apply to its one-sample t procedure?",
+            19.0,
+            "One common mean difference is estimated.",
+            "Use 20−1. This normal-difference procedure does not automatically apply to the binary indicators.",
+          ],
+        ],
+      },
+      {
+        id: "registry",
+        title: "Recover a damaged lookup chain",
+        lessons: ["mutation", "deleted", "probing"],
+        lab: "deleted",
+        purpose:
+          "Diagnose a missing record after deletion and check which observer can see the repair.",
+        model:
+          "A seven-slot linear probing table inserts integer keys 6,13,20,27 in order with hash key mod 7. A aliases the table. B contains an independent copy of its flat slots. Through A mark the slot for 13 deleted.",
+        steps: [
+          [
+            "What index was marked?",
+            0.0,
+            "All keys begin at slot six.",
+            "The second key wraps around to zero.",
+          ],
+          [
+            "What numeric key still occupies index zero in B?",
+            13.0,
+            "A mutation cannot cross an independent copy.",
+            "B retains the old value. The original table sees the marker.",
+          ],
+          [
+            "How many slots must lookup of 27 in the original inspect?",
+            4.0,
+            "Count the tombstone as an inspection.",
+            "Inspect 6,0,1,2 in order. Stopping at slot 0 would lose 27.",
+          ],
+          [
+            "Insert 34 while checking for duplicates. Which index do you reuse?",
+            0.0,
+            "Remember the first deleted slot but keep probing to a never-used one.",
+            "Slot 3 proves absence. The remembered tombstone at 0 is safe to reuse.",
+          ],
+        ],
+      },
+      {
+        id: "supply",
+        title: "Rate a two-port supply",
+        lessons: ["ports", "watts", "phasor"],
+        lab: "watts",
+        purpose:
+          "Check terminal signs and rate a source for real and reactive demand.",
+        model:
+          "At a fixed frequency a two-port has real impedance rows (6,2) and (2,2) in ohms. Port two drives 2 Ω. Input current is 2 A RMS real. An additional parallel branch at the input draws −3i A. Use passive sign convention for the combined load.",
+        steps: [
+          [
+            "Find the signed current entering port two in A.",
+            -1.0,
+            "Use V₂=−2 I₂ and the second impedance row.",
+            "4+2 I₂=−2 I₂. The load draws 1 A.",
+          ],
+          [
+            "What is the input RMS voltage in V?",
+            10.0,
+            "Substitute both currents in the first row.",
+            "6·2+2·(−1)=10 V.",
+          ],
+          [
+            "How many watts does the combined load absorb?",
+            20.0,
+            "Add the two branch currents before forming complex power.",
+            "Input current is 2−3i A. The added branch takes no average real power.",
+          ],
+          [
+            "What reactive power in var must be supplied?",
+            30.0,
+            "Conjugate the combined current.",
+            "The load requires 20+30i VA. Sizing by watts alone understates its apparent power.",
+          ],
+        ],
+      },
+      {
+        id: "servo",
+        title: "Check a proportional loop before adding PID",
+        lessons: ["locus", "state", "pid"],
+        lab: "locus",
+        purpose:
+          "Separate the pole calculation from the first sampled controller update.",
+        model:
+          "A plant has denominator (s+2)(s+8) and numerator one. Unity negative feedback uses proportional gain K first. The later PID calculation is a separate trial with P=9, I=1, D=1 and sample interval 0.5 in normalized time.",
+        steps: [
+          [
+            "What K gives a repeated closed pole?",
+            9.0,
+            "Compare the discriminant to zero.",
+            "The characteristic polynomial is s²+10s+16+K. At 9 it is (s+5)².",
+          ],
+          [
+            "At this K what is the determinant of the position-velocity state matrix?",
+            25.0,
+            "The determinant is the closed constant coefficient.",
+            "In state form the second row is (−25,−10). Both poles are negative.",
+          ],
+          [
+            "For a unit reference step and this proportional gain what is the steady output?",
+            0.36,
+            "At equilibrium the input term is K times the reference.",
+            "The equilibrium relation is 25x=9. Negative poles justify taking this limit.",
+          ],
+          [
+            "For the separate PID trial take previous error and integral both zero. Current error is one. Find the command.",
+            11.5,
+            "Add proportional, updated integral and backward difference terms.",
+            "The terms are 9,0.5 and 2. The proportional pole test cannot certify stability of this sampled PID loop.",
+          ],
+        ],
+      },
+    ],
+  );
   const transfers = [
     [
       "modes",

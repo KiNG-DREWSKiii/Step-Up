@@ -5,6 +5,14 @@ const verified = JSON.parse(
 );
 // Only count an assessed use of the skill, never a project reading link.
 const applications = {
+  optimum: "garden",
+  endpoints: "boundary",
+  joint: "survey",
+  mutation: "registry",
+  deleted: "registry",
+  watts: "supply",
+  locus: "servo",
+  pid: "servo",
   draws: "inspect",
   payout: "inspect",
   binomial: "inspect",
