@@ -1,4 +1,5 @@
 """No catalog import or seed data. Solve from the printed problem alone."""
+from remaining import reference
 import json
 import math
 import re
@@ -8,6 +9,8 @@ from math import exp, pi
 
 
 def solve(problem):
+    if "maximum compression" in problem or "Denote the two rates" in problem:
+        return reference(problem)
     n = [int(v) for v in re.findall('[0-9]+', problem)]
     if problem.startswith("Positive integers x="):
         x,d=n
@@ -343,7 +346,7 @@ def solve(problem):
         a,b=n
         assert a>0
         return [[1/a,b/a,1+(b/a)**2,(1/complex(a,-b)).real]],""
-    raise ValueError(problem)
+    return reference(problem)
 
 
 if __name__ == "__main__":

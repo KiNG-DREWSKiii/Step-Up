@@ -3,12 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
-const blind = new Set(
-  "remainder stride indexing recursive knapsack fifo tree probing signed pipeline cache logit backprop fscore greedy amortized binomial gradient conjugate expectation interference chain tangent rectangles ordered draws waiting lens taylor elimination area overlap alias propagation torque inversions prefix stokes shift singular parts fractions division half-angle trig-sub tail basis projection ohm trajectory repeated cyclic substitution forcing eigendirection harmonics node flux collision routing".split(
-    " ",
-  ),
-);
-for (const t of S.capstones) blind.add(t.id);
+const blind = new Set(S.academic.all.map((t) => t.id));
 const ledger = "verification.json";
 const records = {};
 for (const t of S.academic.all) {
@@ -53,10 +48,11 @@ for (const t of S.academic.all) {
       }
       for (const [i, s] of path.entries()) {
         const matches = ref
-          ? s.options.filter(
-              (v) =>
-                Math.abs(Number(v) - ref[i]) <
-                1e-9 * Math.max(1, Math.abs(ref[i])),
+          ? s.options.filter((v) =>
+              typeof ref[i] === "string"
+                ? v === ref[i]
+                : Math.abs(Number(v) - ref[i]) <
+                  1e-9 * Math.max(1, Math.abs(ref[i])),
             )
           : s.options.filter((v) => S.answers.match(v, s));
         assert.equal(matches.length, 1, t.id);

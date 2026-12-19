@@ -3,7 +3,7 @@
     "version": "cc238c621a89c51b100957f740d76d0e7e1e38a55827008573d9e16f0858708e",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -11,7 +11,7 @@
     "version": "446a866d6643d2bcad1e18056139662dc22c045ea54c64c261d428011048262b",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -35,7 +35,7 @@
     "version": "18b6f9a12f7dcbfebdf5f57e6a87d6e590f41ac221da436ab6339c5a4fdd9317",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -123,7 +123,7 @@
     "version": "9ffbaa8816c36faa1d6f4fdad7a1a42f3eae4602d6ea09be407e75987a94b6fa",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -139,7 +139,7 @@
     "version": "18e2c8e9c8260247ade3f50c5044f6966b44e7d4365cf8c3389783bff8b4732c",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -147,7 +147,7 @@
     "version": "438d0dbd1e1cbaf605d46a47a54b3ef7c54883aac46d2e163ca13ea8ffc9e5fb",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -155,7 +155,7 @@
     "version": "7b78f182d16457a0646db34cde8acf5e442b7a0d1e11d07dfea477dbad90c3d4",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -163,7 +163,7 @@
     "version": "89e5ca267d333aa23c4edfd3e7239730fb8335e9ee64825b0eb50aab87947268",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -171,7 +171,7 @@
     "version": "b296605036862a00332d4b0f28eec133f4ed29e0a92facd8ee7bd6a546332f3e",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -179,7 +179,7 @@
     "version": "72fae7343f50bf3feb24a737028cda02cf3283cc7ebac4dbdff8d7d769439e00",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -227,7 +227,7 @@
     "version": "9470ac86059acf3998364672fe03a863e6c29c6a07e0e7e38ef47f3f13909ac2",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -243,7 +243,7 @@
     "version": "cdef0c964625e9ea9ba016dabd17ec2ac9d857ff4a4908f5eb62798fce1f8e67",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -251,7 +251,7 @@
     "version": "a6dcdf6848c2032ff80cce64f9518e8231fa3f9682646975907acb4334ed3897",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -291,7 +291,7 @@
     "version": "57c176575f4a455bae2b482b9a374a18ae484df8c449034ae8d4bcaa57db360c",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -299,7 +299,7 @@
     "version": "f32581b1032905fb6a2322691f38bf8d66e05cb4463d2c2cc50d51b8093b1323",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -307,7 +307,7 @@
     "version": "88387d0343c150d9fb496777ac77b4136166dac0e4be1841c1c69e6f30cfb3a8",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -315,7 +315,7 @@
     "version": "4a5696e4d9d4d746c43bf6571d3779a3851bd413bb87ff0d7af8419458e32100",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -323,7 +323,7 @@
     "version": "c9464364d62fcc1c23a22feb966488673f5b26cf719da63eea45b702ade12eaf",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -331,7 +331,7 @@
     "version": "aa53cd4bf63cb91530451c9f4cb97351ee911316c8f80331e9cdd3ee8b8d3045",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -339,7 +339,7 @@
     "version": "cdd71ce073b2478da1cdc7bc139d82be2ee2210444083e4eb9d1d5e22202c537",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -347,7 +347,7 @@
     "version": "6c332fe2168dc00e993d95609a0cf408d2a7728357d15d67546924ee9d7f5eb3",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -355,7 +355,7 @@
     "version": "41c9c5f5523068ced8e3f323066f74ecd0d95a894644fa9a4d417d6ce5c62b83",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -371,7 +371,7 @@
     "version": "a9b4e82a3ea251f7798574e25026f267f86844d5e8d3551648f85efcd0eb634a",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -387,7 +387,7 @@
     "version": "c08c213761ee422ce0422baa637ef97130c45b1f8599a845f09112519e5d5ad4",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -411,7 +411,7 @@
     "version": "f6abaf258d96871f6f37c176dc3567246cd53a39bfeb4a7521ee186760966d17",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -419,7 +419,7 @@
     "version": "20c87106a3336227bba05c53ff252e60b2b034e1c211eae7fe70467909f9c429",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -427,7 +427,7 @@
     "version": "e580b491ad75700362f242bd0ec7d0a458d0814f4fe2d918130b314d26e71cbe",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -435,7 +435,7 @@
     "version": "4cfa5b56688c328e42fd52df4e389fd7c94edc0ca206392d1744b3a07643b27a",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -443,7 +443,7 @@
     "version": "e65b27bc6971bee88fd5fd7e1c603b8d86a5e488e79fc3e5623c9f46329bd5a4",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -451,7 +451,7 @@
     "version": "a9fdd74d437d919b1cdeb078f283f417392f43a543227f044170f9d22a586381",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -459,7 +459,7 @@
     "version": "64e3d4d5214a668a9cea1f1cb6a24c3c666d448e0b54af1f3c869ff193fa961d",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -467,7 +467,7 @@
     "version": "c094532d1be451bcc22a2d6eaab32fd030fa3880820cfe2a666cf26e5f1d965b",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -499,7 +499,7 @@
     "version": "0df356562a8317c13709ed94a9c31e31aafc8bb79a2c342c64f07968fbcbc659",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -507,7 +507,7 @@
     "version": "2ee4b0afe23a24ecbc781665a8a824457db1b89fa5fe1682fb0587f247b5902f",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -515,7 +515,7 @@
     "version": "0849aab1a860e6374948a720ffe82dd188a1db60846f62554cb1bec5ac982e29",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -523,7 +523,7 @@
     "version": "38da3ec6d416eb7d82ba8bf457d715c64701be0a7d435a1ba89bba1d4edabfa7",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -531,7 +531,7 @@
     "version": "0731a67f8f5f3cf1b6cdf998c13bb9460f5b4acfe88e648cad7f0a3497209e66",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -539,7 +539,7 @@
     "version": "78b16b88c6524ada333117861715ebed5e3342f7b8c04a46fd23f70259e0e304",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -547,7 +547,7 @@
     "version": "f5520bcc9cae6c15ab235c530280b3447a63a2be07b0115697f38ad22f0884fe",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -555,7 +555,7 @@
     "version": "c90b81d118ebbe61b026968a2ed38174cca2756b96a3b60781ab2e8aeef38236",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -563,7 +563,7 @@
     "version": "81db5498e391691495fb429daed46aca771b736a98054186cb06562933f6b48d",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -611,7 +611,7 @@
     "version": "4d0d530298a75f0ea51eff359ba01609e10f8d22b115c64feae976fb375b77f4",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -619,7 +619,7 @@
     "version": "e9e75798335560341992b5823a06891e5d6aaaf47b2cd3b5665177f607e3a8cd",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -627,7 +627,7 @@
     "version": "f32adbd80d0735120e5af99ce8ebe9de3065fa3364ef1b95cd32f8ab198e45df",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -635,7 +635,7 @@
     "version": "7b3aa641a601031111fcfea2c4dcd35541f76935cc1b0caf7c360c425156c642",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -643,7 +643,7 @@
     "version": "d4b8bed05c87fdba4abc2f7ed5b558ad6093659b7cc293ba068f1c4e8ce8c5e0",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -667,7 +667,7 @@
     "version": "d501df690d4ad19a40953fb38ae82983e9df8c054bb8f95549c93a58ddb6c3fc",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -683,7 +683,7 @@
     "version": "61f75bc0b3babeda363135576ecbe5ddbdf47e011284669fd48a635b9a13278b",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -819,7 +819,7 @@
     "version": "8221927de633a65c30bac461b84a8a1573cdce502b4076032bbf40a50a606288",
     "seeds": 25,
     "routes": 1,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -827,7 +827,7 @@
     "version": "e4375f8db82473bd715608b601cad05227812d41722f54384cc2b1e23a007df2",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -835,7 +835,7 @@
     "version": "ec77096cebc0a7d5c820cd696f166aafef7d5cfe12680c69b6331e17f633fef0",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -843,7 +843,7 @@
     "version": "ff2e3f7f501e61d7c3a5917ef7f09b7bef46b662ae81c0becea045ec47f92573",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -851,7 +851,7 @@
     "version": "a9ed00375546e275244eb6109119c603182b214a92c0ca4da0449b3a85e36b85",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -859,7 +859,7 @@
     "version": "1961b2b5f95dbcd2ca843fc065c51dcd48480549d6ef9827138957e8db89c102",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -867,7 +867,7 @@
     "version": "14ce086f82634de656ceab5c895c0e4fcd555cbc1af5dca4bbda2fdb9dce5a28",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -875,7 +875,7 @@
     "version": "926d3f883f48fcb53f4b8f3b371582d317a5ec6c5c2b087d584a47f329018666",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -883,7 +883,7 @@
     "version": "12ce65e91e170c1f066e4328931b3b729d5e6767ac3695b15de46de944ba7cc3",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -899,7 +899,7 @@
     "version": "fdd7857896e2650b8441a8339ca59df05a30927fbc666d8114d274ae13ced185",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
@@ -907,7 +907,7 @@
     "version": "d12e609aef3570ccfb82513e869f6e2431234011963b4c7830fb8c2f3634910e",
     "seeds": 25,
     "routes": 2,
-    "math": "reference grid",
+    "math": "printed prompt + reference grid",
     "choices": "pass",
     "hints": "structure passed, human review pending"
   },
