@@ -193,3 +193,28 @@ The inventory generator uses `tests/practice/coverage.mjs`. The project mapping 
 Pages commit `7e78e7e` contains the static candidate only under `phase-13/`. A fresh Chromium guest session verified the public build, migration, offline startup, all 58 new form submissions, a typed independent solve at seed 13 in all 15 new families, 162 quick-reader practice links and 220 deck practice links. Separate journeys covered all 14 projects, transfer tasks, eight legacy capstones, guest restart, local export and stable-root resume.
 
 The candidate's GitHub regression job passed. A later documentation and tooling run on the same static files timed out in Firefox after the placement test requested Forward immediately following asynchronous Back. The regression now first requires the ladder's course selector to reappear and still requires the exact draft `3/7` after Forward. The revised navigation check passed locally in Chromium, Firefox and WebKit. This change affects the test only.
+
+## Phase 14
+
+Static source `132fadd`. The [problem ledger](verification.json) covers 171 generated structures, including eight capstones. Each has 25 seeds. The 4,275 distinct printed prompts generate 5,350 routes and 14,500 answer steps when counting every alternative. These are deterministic variants. They do not represent 4,275 different learning objectives.
+
+### Reproduction and boundaries
+
+- `node tests/practice/review.mjs` passes the printed text into the separate Python solver. Compare all intermediate answers, units, path counts and versions. The parser is specific to these authored templates. `python tests/practice/branches.py` separately checks endpoints from seed inputs. Among 43 two-route structures the five additions compare mesh subtraction with parallel reduction, components with orthogonality, tail summation with subtraction, differentiation with AM–GM on positive lengths and coefficient matching with an exponential solution. Unlisted methods require reviewer judgment.
+- `python tests/lessons.py` checks 153 lesson references and fingerprints, including annotations and proof data where present. Changing wording or choices requires a fresh review before recording. `tests/teaching.test.mjs` checks paired answers and model invariants. All slider positions are sampled on the defined grids. Neither a finite grid nor an unchanged digest proves the explanation or graphics correct.
+- `tests/reasoning.test.mjs` checks exact equation fragments, targets, decision structure and six project keys. The [application digest](tests/practice/applications.sha256) also pins question wording. Independent checks use feasible widths, geometric and alternating bounds, empirical cell counts, array probes, loaded-port balance and repeated poles. For supply, RMS phasors give 10 V and 2−3i A, hence 20 W and +30 var. In survey, twenty independent differences give 19 degrees of freedom under the stated normal model.
+- `tests/reasoning.py` exercises import from a Phase 13 backup slot, keyboard controls, prerequisite return, guided versus independent display, wrong choices, reload, strategy switching and unchanged practice history across all nine proof routes. Chromium also disconnects after worker activation. Firefox and WebKit repeat the navigation flow. `tests/accessibility.py` checks 31 views in two themes with axe at phone width and horizontal overflow at seven widths. Screen readers and physical touch devices still need human evaluation.
+
+### Argument review notes
+
+| Task | Why the implication holds | Limitation or failure case |
+| --- | --- | --- |
+| logic | An odd input squares to twice an integer plus one. Even inputs square to even numbers, giving the converse by contraposition. Alternatively, opposite parity makes n²−n odd, contradicting the even product of consecutive integers. | Parity assumes integers. A forward implication alone cannot establish equivalence. |
+| notation | The first term is one. Adding 2k+1 to k² gives (k+1)². Alternatively, partition the square by the larger cell index. Row k and the first k−1 cells of column k give disjoint layers. | Counting the corner twice breaks the argument. |
+| sets | The union of {1,2} with {1} is the larger set, while 2 witnesses inequality. | One example refutes a universal statement. It cannot establish a universal converse. |
+| inverse | Substitution verifies (y+2)/3 for every real y. Subtracting two proposed equations gives 3(u−v)=0. | Uniqueness uses a nonzero coefficient. |
+| optimum | For 0<x<s the area differs from s²/4 by minus a square. Equality at s/2 is feasible for s positive. | A discrete purchase rule can exclude equality. |
+| search | Sortedness excludes indices through mid on a low miss and indices from mid upward on a high miss. Both updates strictly shrink the nonnegative interval length. An empty interval excludes a target. | Requires the stated ordered input and half-open endpoints. |
+| breadth | FIFO exhausts earlier layers first. Each discovery at layer k+1 supplies a path of that length. A shorter path would have had an earlier processed predecessor and already marked the vertex. | Shortest refers to hop count. Edge weights can reverse the preferred route. |
+
+Symbolic identities, search boundary cases through length 32 and comparisons with repeated edge relaxation on all 4,096 loop-free directed graphs on four labeled vertices from one fixed source supplement these arguments. The UI checks choices against authored statements. It cannot verify arbitrary proofs or measure independent proof construction. No unresolved numerical disagreements were found in the checked versions. Quarantine any disputed item pending reconciliation and a new version check. No external certification or faculty approval is implied.

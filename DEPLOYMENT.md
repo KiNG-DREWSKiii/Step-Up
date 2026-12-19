@@ -67,3 +67,9 @@ Stage only index.html, offline.js and src under a new phase-12 directory on the 
 ## Phase 13
 
 Publish only `phase-13/index.html`, `phase-13/offline.js` and `phase-13/src` from the tested development build. Diff every other path against Pages commit `30a0a96`. Keep the parent directory and earlier releases unchanged. The worker fetches only the scoped guest assets. Guest progress is copied once under `preview13:`. Do not publish review scripts, keys, server data or classroom fixtures. Verify with `python tests/core.py https://king-drewskiii.github.io/Step-Up/` and the incognito practice smoke test.
+
+## Phase 14
+
+The preview lives at https://king-drewskiii.github.io/Step-Up/phase-14/. Use only `index.html`, `offline.js` and `src/` from `132fadd` under that directory on gh-pages. Compare the tree outside it against `7e78e7e`. Publish after regression testing. Leave main, the root release and every prior preview unchanged. Roll back only the Phase 14 additions.
+
+The worker caches this preview's learning assets after a successful online load. Browser storage under `preview14:` can import the active Phase 13 generation once, falling back to prior guest storage. Paths share an origin. Use synthetic examples and exclude classroom data, private deployments, server code and credentials. For live verification run `python tests/reasoning.py https://king-drewskiii.github.io/Step-Up/` in a fresh browser and check offline reload, project navigation and local export.
