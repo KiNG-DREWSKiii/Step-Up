@@ -113,7 +113,7 @@ StepUp.academic = (() => {
         add(
           s.id,
           s.seed,
-          s.done && s.mode === "Independent Practice" && s.unassisted,
+          StepUp.independence.qualifies(s),
         );
     for (const r of a.probes) add(r.id, r.seed, r.right && r.final);
     for (const course of new Set(templates.map((t) => t.course)))

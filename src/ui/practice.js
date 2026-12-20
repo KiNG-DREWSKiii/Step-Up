@@ -93,7 +93,7 @@ StepUp.renderPractice = (() => {
  ${mode === "Exam Mode" && !topic && StepUp.coaching.paper(course, list) ? "<p>Three linked questions. Write your justification on paper before entering each result. Only the submitted decisions are checked.</p>" : ""}
  ${list.length ? button(mode === "Review" ? "Retry missed move" : "Start practice", "begin", "", "primary") : '<p role="status">No matches. Try all courses and levels or a different mode.</p>'}
  </section>
- <aside> <section class="panel"><h3>Review queue</h3>
+ <aside> ${StepUp.independentUI.launch()}<section class="panel"><h3>Review queue</h3>
  ${
    rows
      .filter((t) => stats(t.id).review)
@@ -105,7 +105,7 @@ StepUp.renderPractice = (() => {
  }</section>
  <section class="panel"><h3>Working toward an exam?</h3><p>Choose Exam Mode and a course. Write out the steps on paper. Hints disappear after the first question.</p></section></aside></div>
  <h2>Skill evidence</h2><p>These practice scores include repeats. They are provisional and cannot predict exam grades.</p>
- <details><summary>How is mastery estimated?</summary><p>First tries contribute 40%, unassisted typed accuracy 20%, technique recognition 20%, delayed recall 10% and hint-free attempts 10%. Missing evidence contributes zero. The score scales up over the first five decisions. Each day away reduces the estimate by 5%. Decision recall counts the first decision after at least 24 hours away. XP has no effect.</p></details>
+ <details><summary>How is mastery estimated?</summary><p>First tries contribute 40%, unassisted typed accuracy 20%, technique recognition 20%, delayed recall 10% and hint-free attempts 10%. Missing evidence contributes zero. The score scales up over the first five decisions. Each day away reduces the estimate by 5%. Decision recall counts the first decision after at least 24 hours away. Without a correct unaided typed move the estimate is capped below half. Replaying an encountered variant cannot establish new independent proficiency. XP has no effect.</p></details>
  ${
    rows
      .map((t) => {
@@ -187,6 +187,7 @@ StepUp.renderPractice = (() => {
     }
   }
   function question(s) {
+    if(s.planning && s.kind==="method")return "How will you connect the given information to the goal?";
     if (s.kind === "method")
       return s.ex.methods.length > 1
         ? "Choose either valid route to continue."
@@ -241,7 +242,7 @@ StepUp.renderPractice = (() => {
     analysis.log(s, answer, right ? "correct" : "incorrect", question(s), why);
     if (!s.tried && !s.retry) {
       record(ex, {
-        kind,
+        kind:kind==="method"&&s.planRoute!=null?"plan":kind,
         index: s.index,
         route: s.route,
         right,
@@ -297,7 +298,7 @@ StepUp.renderPractice = (() => {
       const edge = g.nodes[from].edges.find((e) => e.route === s.route);
       s.index = g.states[s.route].indexOf(edge.to);
       if (s.index < 0) throw Error("Unknown transition");
-      s.kind = s.format === "Guided Practice" ? "choice" : "typed";
+      s.kind = s.format === "Guided Practice" && !s.reconstruct ? "choice" : "typed";
       reset();
     }
   }
@@ -347,9 +348,9 @@ StepUp.renderPractice = (() => {
      ? `<div class="eyebrow">Practice complete</div><h2>${E(label(t))}</h2>
  ${exam ? "<p>" + exam.points + " of " + exam.total + " decisions correct on the first try without help.</p>" : ""}
  ${t.skills ? `<p class="good">✓ Unit challenge complete · ${E(t.unit)}</p>${StepUp.ui.btn("Return to ladder", "ladder:" + t.course)}` : ""}<h3>What to look for next time</h3><p>${E(StepUp.coaching.layers(ex)[2])}</p>
- <details><summary>Worked solution</summary>${ex.paths[s.route].map((v) => `<p>${E(v.q)} <strong>${E(display(v.options[0]))} ${E(v.unit)}</strong> · ${E(v.why)}</p>`).join("")}</details>
+ ${StepUp.independentUI.review(s)}<details><summary>Worked solution</summary>${ex.paths[s.route].map((v) => `<p>${E(v.q)} <strong>${E(display(v.options[0]))} ${E(v.unit)}</strong> · ${E(v.why)}</p>`).join("")}</details>
  <div class="actions">${button("Back to practice", "back", "", "primary")}${exam ? "" : button("New seed", "another")}</div>`
-     : `<div class="eyebrow">${kind === "method" ? "Choose a strategy" : "Your move"}</div><h2 tabindex="-1" id="prompt">${E(question(s))}</h2>${analysis.navigation(s)}${control}
+     : `<div class="eyebrow">${kind === "method" ? "Choose a strategy" : "Your move"}</div><h2 tabindex="-1" id="prompt">${E(question(s))}</h2>${analysis.navigation(s)}${StepUp.independentUI.control(s,control)}
  <div role="status" class="${s.feedback ? "feedback " + (s.accepted ? "good" : "bad") : ""}">${E(s.feedback)}</div>
  ${s.hint ? "<p class=feedback><strong>Hint " + s.hint + " · " + StepUp.coaching.names[s.hint - 1] + "</strong> " + E(hint) + "</p>" : ""}
  <div class="actions">${next}${assisted && !s.accepted && s.hint < 4 ? button("Hint " + (s.hint + 1), "hint") : ""}</div>
@@ -365,6 +366,7 @@ StepUp.renderPractice = (() => {
       (session ? lesson() : hub.render(dashboard)) +
       "</div>";
     const el = $("#studio");
+    if(session)StepUp.independentUI.attach(el,session,render,attempt);
     const motion = el.querySelector(".motion");
     if (motion) {
       const current = session;
@@ -602,8 +604,9 @@ StepUp.renderPractice = (() => {
           );
       } else if (a === "placement") hub.placement(v);
       else {
-        const [id, n, format] = v.split(":");
+        const [id, n, format, entry] = v.split(":");
         open(StepUp.training.find(id), Number(n), format || "Guided Practice");
+        if(entry==="plan" && StepUp.independence.plans[id])session.planning=true;
       }
     }
     render();

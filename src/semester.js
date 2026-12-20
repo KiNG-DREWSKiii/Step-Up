@@ -61,7 +61,7 @@ StepUp.semester = (() => {
       hints: log.filter((x) => x.hints).length,
       conceptUsed: !!s.conceptUsed,
       toolUsed: !!s.usedTool || log.some(x=>x.tool),
-      unassisted: !s.conceptUsed && log.every((x) => x.right && !x.help),
+      ...StepUp.independence.classify(s,p.sessions),
       methods: log.filter((x) => x.kind === "method").length,
       recognized: log.filter((x) => x.kind === "method" && x.right && !x.help)
         .length,

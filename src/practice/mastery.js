@@ -104,7 +104,7 @@ StepUp.mastery = (() => {
     return {
       ...s,
       n,
-      score,
+      score: s.unassisted ? score : Math.min(score, 49),
       age,
       accuracy,
       recognition,
@@ -210,7 +210,7 @@ StepUp.mastery = (() => {
       if (
         r.mode !== "Independent Practice" ||
         !r.done ||
-        !r.unassisted ||
+        !StepUp.independence.qualifies(r) ||
         !r.moves
       )
         continue;

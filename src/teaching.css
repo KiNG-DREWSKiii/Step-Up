@@ -171,3 +171,7 @@
 .argument { border-top:1px solid var(--mint); }
 .argument button,.argument select { display:block; width:100%; text-align:left; margin-block:.55rem; white-space:normal; }
 .argument small { display:block; margin-block:.45rem; }
+.thinking {margin-block:1rem;overflow-wrap:anywhere}
+.thinking summary {cursor:pointer;padding-block:.8rem;font-weight:700}
+.thinking button {display:block;min-height:44px;margin-block:.45rem;text-align:left;white-space:normal;max-width:100%}
+.thinking textarea,.argument textarea,.study textarea {display:block;width:100%;font:inherit;min-height:5rem;padding:.6rem;margin-block:.5rem}

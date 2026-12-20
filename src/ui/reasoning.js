@@ -52,6 +52,9 @@ StepUp.reasonUI = (() => {
           ? state.step
           : 0;
       const current = steps[n];
+      const key = index + "-" + n;
+      const notes = (state.notes ??= {});
+      const decisions = (state.decisions ??= {});
       panel.innerHTML = `<h2 tabindex="-1">Build a proof</h2><p>${E(task.claim)}</p><p><strong>Given</strong> · ${E(task.given)}</p>
  <small>Choose justified statements along an authored route. Other proofs may work. No rating or formal proof certification.</small>
  ${task.routes.length > 1 ? `<label>Strategy<select>${task.routes.map(([name], i) => `<option value="${i}" ${index === i ? "selected" : ""}>${E(name)}</option>`).join("")}</select></label>` : ""}
@@ -59,10 +62,10 @@ StepUp.reasonUI = (() => {
    .slice(0, n)
    .map(
      ([role, , right, , ,], i) =>
-       `<p class="claim"><strong>${E(role)}</strong> · ${E(right)} <small>${E(steps[i][4])}</small></p>`,
+       `<p class="claim"><strong>${E(role)}</strong> · ${E(right)} <small>${E(steps[i][4])}</small>${notes[index + "-" + i] ? `<small>Your reasoning · ${E(notes[index + "-" + i])} (ungraded)</small>` : ""}</p>`,
    )
    .join("")}
- ${current ? `<h3 tabindex="-1">${n + 1} / ${steps.length} · ${E(current[0])}</h3><p>${E(current[1])}</p><div class="claims"></div>` : '<h3 tabindex="-1">Argument complete</h3>'}
+ ${current ? `<h3 tabindex="-1">${n + 1} / ${steps.length} · ${E(current[0])}</h3><p>${E(current[1])}</p><label>Why does the step follow? (optional)<textarea maxlength="480" id="justify">${E(notes[key] || "")}</textarea></label><small>Saved for self-review. Only the choices are checked.</small><button type="button" id="cover">${state.cover ? "Show choices" : "Hide choices until I am ready"}</button><div class="claims" ${state.cover ? "hidden" : ""}></div>` : '<h3 tabindex="-1">Argument complete</h3>'}
  <p role="status"></p><button type="button" class="restart">Start this route over</button>`;
       const update = (route, step) => {
         state.positions[route] = step;
@@ -71,12 +74,33 @@ StepUp.reasonUI = (() => {
         draw(true);
       };
       if (current) {
+        const note = panel.querySelector("#justify");
+        note.oninput = () => {
+          notes[key] = note.value;
+          save();
+        };
+        const cover = panel.querySelector("#cover"),
+          box = panel.querySelector(".claims");
+        cover.onclick = () => {
+          if (!box.hidden) state.cover = true;
+          box.hidden = !box.hidden;
+          cover.textContent = box.hidden
+            ? "Show choices"
+            : "Hide choices until I am ready";
+          save();
+          (box.hidden ? note : box.querySelector("button")).focus();
+        };
         const choices = [current[2], current[3]];
         if (Math.random() < 0.5) choices.reverse();
         for (const choice of choices) {
           const b = document.createElement("button");
           b.textContent = choice;
           b.onclick = () => {
+            decisions[key] ??= {
+              first: choice === current[2],
+              drafted: !!notes[key]?.trim(),
+            };
+            save();
             if (choice === current[2]) update(index, n + 1);
             else
               panel.querySelector("[role=status]").textContent =

@@ -7,19 +7,21 @@ StepUp.backup = (() => {
     "assessment-v1",
     "practice-v1",
   ].map((k) => "stepup-" + k);
-  const base = location.pathname.includes("/phase-14/")
-    ? "preview14:"
-    : location.pathname.includes("/phase-13/")
-      ? "preview13:"
-      : location.pathname.includes("/phase-12/")
-        ? "preview12:"
-        : location.pathname.includes("/phase-11/")
-          ? "preview11:"
-          : location.pathname.includes("/phase-10/")
-            ? "preview10:"
-            : location.pathname.includes("/phase-9/")
-              ? "preview9:"
-              : "";
+  const base = location.pathname.includes("/phase-15/")
+    ? "preview15:"
+    : location.pathname.includes("/phase-14/")
+      ? "preview14:"
+      : location.pathname.includes("/phase-13/")
+        ? "preview13:"
+        : location.pathname.includes("/phase-12/")
+          ? "preview12:"
+          : location.pathname.includes("/phase-11/")
+            ? "preview11:"
+            : location.pathname.includes("/phase-10/")
+              ? "preview10:"
+              : location.pathname.includes("/phase-9/")
+                ? "preview9:"
+                : "";
   const pointer = base + "stepup-active";
   let slot = "";
   const warn = (message) =>
@@ -35,33 +37,43 @@ StepUp.backup = (() => {
     try {
       if (localStorage.getItem(base + "initialized")) return;
       const source =
-        base === "preview14:" && localStorage.getItem("preview13:initialized")
-          ? "preview13:" +
-            (localStorage.getItem("preview13:stepup-active") || "")
-          : ["preview14:", "preview13:"].includes(base) &&
-              localStorage.getItem("preview12:initialized")
-            ? "preview12:" +
-              (localStorage.getItem("preview12:stepup-active") || "")
-            : ["preview14:", "preview13:", "preview12:"].includes(base) &&
-                localStorage.getItem("preview11:initialized")
-              ? "preview11:" +
-                (localStorage.getItem("preview11:stepup-active") || "")
+        base === "preview15:" && localStorage.getItem("preview14:initialized")
+          ? "preview14:" +
+            (localStorage.getItem("preview14:stepup-active") || "")
+          : ["preview15:", "preview14:"].includes(base) &&
+              localStorage.getItem("preview13:initialized")
+            ? "preview13:" +
+              (localStorage.getItem("preview13:stepup-active") || "")
+            : ["preview15:", "preview14:", "preview13:"].includes(base) &&
+                localStorage.getItem("preview12:initialized")
+              ? "preview12:" +
+                (localStorage.getItem("preview12:stepup-active") || "")
               : [
+                    "preview15:",
                     "preview14:",
                     "preview13:",
                     "preview12:",
-                    "preview11:",
                   ].includes(base) &&
-                  localStorage.getItem("preview10:initialized")
-                ? "preview10:" +
-                  (localStorage.getItem("preview10:stepup-active") || "")
-                : base !== "preview9:" &&
-                    localStorage.getItem("preview9:initialized")
-                  ? "preview9:" +
-                    (localStorage.getItem("preview9:stepup-active") || "")
-                  : localStorage.getItem("preview8:initialized")
-                    ? "preview8:"
-                    : "";
+                  localStorage.getItem("preview11:initialized")
+                ? "preview11:" +
+                  (localStorage.getItem("preview11:stepup-active") || "")
+                : [
+                      "preview15:",
+                      "preview14:",
+                      "preview13:",
+                      "preview12:",
+                      "preview11:",
+                    ].includes(base) &&
+                    localStorage.getItem("preview10:initialized")
+                  ? "preview10:" +
+                    (localStorage.getItem("preview10:stepup-active") || "")
+                  : base !== "preview9:" &&
+                      localStorage.getItem("preview9:initialized")
+                    ? "preview9:" +
+                      (localStorage.getItem("preview9:stepup-active") || "")
+                    : localStorage.getItem("preview8:initialized")
+                      ? "preview8:"
+                      : "";
       for (const key of keys) {
         const raw = localStorage.getItem(source + key);
         if (raw !== null && localStorage.getItem(prefix + key) === null)
@@ -243,7 +255,7 @@ StepUp.backup = (() => {
   return { prefix, migrate, mirror, snapshot, mount, restore, validate };
 })();
 if (
-  /\/phase-(9|10|11|12|13|14)\/$/.test(location.pathname) &&
+  /\/phase-(9|10|11|12|13|14|15)\/$/.test(location.pathname) &&
   !document.querySelector("#account") &&
   "serviceWorker" in navigator
 ) {

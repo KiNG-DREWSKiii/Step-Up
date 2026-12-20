@@ -115,7 +115,7 @@ StepUp.study = (() => {
     const independent = rows.filter((r) => r.mode === "Independent Practice");
     const { delayed } = followUps(independent);
     const success = (list) => [
-      list.filter((r) => r.done && r.unassisted).length,
+      list.filter((r) => StepUp.independence.qualifies(r)).length,
       list.length,
     ];
     return {
@@ -151,7 +151,7 @@ StepUp.study = (() => {
       ) {
         const pair = groups[Number(last.hints > 0)];
         pair[1]++;
-        if (row.done && row.unassisted) pair[0]++;
+        if (StepUp.independence.qualifies(row)) pair[0]++;
       }
       seen.add(row.id);
       if (row.done && row.finishedAt)

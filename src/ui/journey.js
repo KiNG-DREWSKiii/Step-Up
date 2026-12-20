@@ -91,7 +91,7 @@ StepUp.journey = function (saved = {}) {
         (s) =>
           s.id === boss.id &&
           s.done &&
-          s.unassisted &&
+          StepUp.independence.qualifies(s) &&
           s.mode === "Independent Practice",
       );
     show(

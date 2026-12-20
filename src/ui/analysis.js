@@ -6,7 +6,7 @@ StepUp.analysis = (() => {
       seed: s.ex.seed,
       index: s.index,
       route: s.route,
-      kind: s.kind,
+      kind: s.kind==="method"&&s.planRoute!=null?"plan":s.kind,
       answer,
       status,
       question,
@@ -62,7 +62,7 @@ StepUp.analysis = (() => {
  <p>${E(StepUp.practice.generate(move.id, move.seed).problem)}</p><strong>${E(move.question)}</strong>
  <div class="feedback ${move.right ? "good" : move.status === "incorrect" ? "bad" : ""}">${E(move.status)} · ${E(move.answer)}</div>
  <p>${E(move.why)} · ${move.hints} hints${move.tool ? " · toolkit used" : ""}</p>
- <div class="actions">${at ? btn("← Previous", "frame", at - 1) : ""}${at + 1 < attempts.length ? btn("Next →", "frame", at + 1) : ""}${!s.retry && move.status !== "route change" ? btn("Retry this move", "drill", at) : ""}</div></div>`
+ <div class="actions">${at ? btn("← Previous", "frame", at - 1) : ""}${at + 1 < attempts.length ? btn("Next →", "frame", at + 1) : ""}${!s.retry && move.kind!=="plan" && move.status !== "route change" ? btn("Retry this move", "drill", at) : ""}</div></div>`
      : ""
  }
  <details><summary>All attempts</summary>${attempts.map((x, i) => `<p>${btn(i + 1 + ". " + x.status + " · " + x.answer, "frame", i)}</p>`).join("")}</details>
