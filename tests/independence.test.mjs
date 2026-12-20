@@ -114,3 +114,54 @@ test("Perspectives use canonical links and fresh forms change both question and 
     assert.ok(S.teaching.relatedOnly.has(k));
   }
 });
+test("Parallel pilot forms by exhaustive width scan, FIFO simulation and unit intervals", () => {
+  for (const [half, x, y, key] of [
+    [18, 4, 2, 10],
+    [22, 2, 6, 9],
+  ]) {
+    const area = (w) => (w - x) * (half - w - y);
+    for (let w = x; w <= half - y; w += 0.125) assert.ok(area(w) <= area(key));
+    assert.equal(half - x - y, 2 * (key - x));
+  }
+  for (const [edges, order, target, parent] of [
+    [{ S: "BA", B: "CD", A: "DE" }, "SBACDE", "D", "B"],
+    [{ S: "YX", Y: "WV", X: "VU" }, "SYXWVU", "V", "Y"],
+  ]) {
+    const queue = ["S"],
+      parents = { S: null };
+    for (const u of queue)
+      for (const v of edges[u] || "")
+        if (!(v in parents)) {
+          parents[v] = u;
+          queue.push(v);
+        }
+    assert.equal(queue.join(""), order);
+    assert.equal(parents[target], parent);
+  }
+  for (const [time, jump, low, high, target] of [
+    [5, 2, 1, 4, 9],
+    [6, 3, 2, 5, 12],
+  ]) {
+    let total = 0;
+    for (let t = time - 4; t < time - 1; t++) total += t < jump ? low : high;
+    assert.equal(total, target);
+  }
+});
+test("Representation examples agree in the paired coordinates", () => {
+  const square = (n) => n * n;
+  assert.equal(25 - square(3 - 5), 3 * 7);
+  assert.equal(square(3) - square(1), 8);
+  const samples = Array.from({ length: 64 }, (_, i) => (i * Math.PI) / 32);
+  const power =
+    samples.reduce(
+      (a, t) => a + square(3 * Math.cos(t) + 4 * Math.sin(2 * t)),
+      0,
+    ) / 64;
+  assert.ok(Math.abs(power - 12.5) < 1e-10);
+  assert.equal(2 * Math.PI * (9 / 2), Math.PI * 3 ** 2);
+  assert.equal((3 + 1) / 2, 2);
+  assert.deepEqual([3 + 2, 3 - 2], [5, 1]);
+  assert.equal(1 + 2 * 3, 7);
+  assert.ok(Math.abs(5 - 4 / Math.E - (1 + 4 * (1 - Math.exp(-1)))) < 1e-12);
+  assert.equal(3 ** 2 + 1, 2 * (2 ** 2 + 1));
+});

@@ -46,3 +46,21 @@ Print [the two-page session sheet](pilot/session.html) locally. Page one is the 
 6. **Follow-up.** Use the same approved profile and the delayed check after the interval specified above. Do not count incomplete visits as successes. Return or securely destroy paper at the approved deadline.
 
 After each session the facilitator reviews feedback, removes identifying details and transfers only minimal observations into restricted institutional storage. Classify each finding as a blocker, a significant learning obstacle or polish. Record frequency, anonymous task, impact, owner, proposed correction and regression check. Review blockers before continuing. Report sample sizes and nonresponses. Do not claim an effect from this usability exercise.
+
+## Phase 15 · learning beyond recognition
+
+Retain the in-app baseline and post-training forms for continuity. They now accept optional written reasoning and show it beside reference solutions after both forms. Add the [matched independent reasoning forms and instructor record](pilot/reasoning.md) when studying planning, search or convolution. Select the same subset before and after training. Keep answer keys, hints and comparisons out of the baseline. During training invite the learner to make a prediction, choose an approach, solve and then compare a second representation. Record any scaffold used. Do not teach the held-out items.
+
+In **Profile → Pilot assessments → Reasoning and fresh checks**, inspect first plan matches, structured proof decisions, self-reported unfamiliar contexts by distance and delayed questions. A match can follow a hint. A drafted note indicates participation only. Score written arguments with the instructor rubric. In a consenting export inspect `p.sessions` for planning, method recognition, typed first attempts, retries, help and previously encountered variants. `p.study.answers` contains the original paired responses and optional reasons. `p.argumentsV1` contains per-route decisions and notes. `p.contextChecks` stores opening times, drafts, first submissions and retries. `p.instruction` holds first checks and last successful check times. Here `p` is the decoded semester record. Treat all free text as potentially identifying and never put actual records in the repository.
+
+| Outcome | Numerator and denominator |
+| --- | --- |
+| Independent execution | Clean completed first encounters with typed moves / started independent first encounters. Report incomplete work separately. |
+| Technique selection | Viable first plans / observed plans. Report method recognition separately. |
+| First-attempt accuracy | Correct first submissions / gradable first submissions, split by response type. Record unsupported inputs separately. |
+| Help | Sessions with a hint, toolkit or study aid / started sessions, split by mode. Record facilitator help independently. |
+| Justification | Show the full instructor rubric distribution and missing count. Keep proof choice accuracy separate. |
+| Transfer | Correct first results / attempted self-reported unfamiliar contexts in each distance category. Report familiar and unsure counts too. |
+| Retention | Correct first answers / attempted reserved checks first opened ≥24 hours after a successful immediate check. Report early exposure, interim practice and loss to follow-up. |
+
+Compare matched participants and matched objectives with observed denominators. Report improvement, unchanged and decline counts, order, elapsed time, device barriers and missing data. Separate next-seed practice from reserved questions. An early opening is practice even if submitted later. The local clock and self-reports are unverified. Forms are uncalibrated, and this supervised comparison cannot establish causal effectiveness.
