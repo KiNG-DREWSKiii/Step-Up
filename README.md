@@ -1,5 +1,9 @@
 # Step Up
 
+[Phase 15 guest preview](https://king-drewskiii.github.io/Step-Up/phase-15/) · [Teaching principles](PHILOSOPHY.md) · [Inventory](INVENTORY.md#independent-reasoning-opportunities) · [Pilot forms](pilot/reasoning.md)
+
+Open [Practice](https://king-drewskiii.github.io/Step-Up/phase-15/#/practice) and choose **Build a strategy**. For two approaches to one design, try **Rule → Another perspective** and **Apply → Plan before solving** in [optimization](https://king-drewskiii.github.io/Step-Up/phase-15/#/study/optimum). For a fresh context, open [Transfer challenges](https://king-drewskiii.github.io/Step-Up/phase-15/#/transfer). Progress and optional text stay in this guest browser and can be included in local exports.
+
 [Phase 14 guest preview](https://king-drewskiii.github.io/Step-Up/phase-14/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-14/#/goals) · [Course gaps](INVENTORY.md#foundational-courses) · [Review guide](REVIEW.md)
 
 Choose **Mathematical foundations** in Learning paths. On the [derivative lesson](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/chain), open **Rule → Read this equation**. Try **Check** in [logic](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/logic) to compare two parity proofs. Apply the ideas in [a constrained design](https://king-drewskiii.github.io/Step-Up/phase-14/#/project/garden). Guest work stays in this browser. Visit online once before working offline.
@@ -12,11 +16,11 @@ Try [a limit experiment](https://king-drewskiii.github.io/Step-Up/phase-13/#/stu
 
 Start with the [regression lesson](https://king-drewskiii.github.io/Step-Up/phase-12/#/study/fit). Try the experiment in Explore, then choose Apply for independent practice or calibrate a probe. Use [transfer challenges](https://king-drewskiii.github.io/Step-Up/phase-12/#/transfer) for a separate check in unfamiliar contexts. See [verification scope](VERIFY.md#phase-12).
 
-[Phase 11 guest preview](https://king-drewskiii.github.io/Step-Up/phase-11/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-11/#/goals) · [Unit coverage](INVENTORY.md#phase-14-audit-by-discipline-and-unit) · [Roadmap](ROADMAP.md)
+[Phase 11 guest preview](https://king-drewskiii.github.io/Step-Up/phase-11/) · [Learning paths](https://king-drewskiii.github.io/Step-Up/phase-11/#/goals) · [Unit coverage](INVENTORY.md#phase-15-audit-by-discipline-and-unit) · [Roadmap](ROADMAP.md)
 
 Try [a recursive call stack](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/recursive) or [a gradient descent experiment](https://king-drewskiii.github.io/Step-Up/phase-11/#/study/gradient). Choose Explore to adjust the model, then try a check or skip to Apply. Bookmark a deck and find it again in Progress → My repertoire.
 
-[Phase 10 guest preview](https://king-drewskiii.github.io/Step-Up/phase-10/) · [Navigation audit](NAVIGATION.md) · [Instructional coverage](INVENTORY.md#phase-14-instructional-coverage)
+[Phase 10 guest preview](https://king-drewskiii.github.io/Step-Up/phase-10/) · [Navigation audit](NAVIGATION.md) · [Instructional coverage](INVENTORY.md#phase-15-instructional-coverage)
 
 [Phase 9 guest preview](https://king-drewskiii.github.io/Step-Up/phase-9/) · [Verification ledger](verification.json) · [Optional sync setup](supabase/README.md)
 

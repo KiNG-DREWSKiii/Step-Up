@@ -218,3 +218,22 @@ Static source `132fadd`. The [problem ledger](verification.json) covers 171 gene
 | breadth | FIFO exhausts earlier layers first. Each discovery at layer k+1 supplies a path of that length. A shorter path would have had an earlier processed predecessor and already marked the vertex. | Shortest refers to hop count. Edge weights can reverse the preferred route. |
 
 Symbolic identities, search boundary cases through length 32 and comparisons with repeated edge relaxation on all 4,096 loop-free directed graphs on four labeled vertices from one fixed source supplement these arguments. The UI checks choices against authored statements. It cannot verify arbitrary proofs or measure independent proof construction. No unresolved numerical disagreements were found in the checked versions. Quarantine any disputed item pending reconciliation and a new version check. No external certification or faculty approval is implied.
+
+## Phase 15
+
+The static candidate is `84b0b15`. Reproduce checks with the [workflow](.github/workflows/pages.yml). No generator, capstone, mathematical route, hint key or original proof statement was replaced. The independent printed-question run `node tests/practice/review.mjs` rechecked 171 pinned versions and 4,275 prompts. The 16 planning sequences are entry points to existing routes. Their order and educational value require human review.
+
+| Evidence | Scope |
+| --- | --- |
+| `tests/independence.test.mjs` | 400 plan and seed combinations traverse the existing graph. Incomplete and reversed sequences cannot match. Tests separate recognition, assisted decisions, corrections, fresh execution and reuse. Independent context calculations, pilot forms and paired representations have separate checks. |
+| `tests/lessons.py` | 165 versioned examples with conditions and skill links. The twelve additions include checks of both immediate forms and the reserved key. Partitions, symbolic limits, ranks, matrix exponentials, half-life changes, slice normalization, sample counts, termination, FIFO traversal, overlap, transform support and state feedback are checked within stated assumptions. |
+| `tests/independence.py` | Active Phase 14 slot import, 320 px layout, planning resume, alternate route execution, scaffold return, proof drafts, simulated 24-hour follow-up, eight contexts, retries, self-report and isolated guest storage. Chromium disconnects after worker activation. Firefox and WebKit repeat the interactive journey. |
+| `tests/accessibility.py` | 34 views, two themes and seven overflow widths. The axe scan runs at phone width. Physical devices, screen readers and comprehension require separate trials. |
+
+The [lesson ledger](lesson-verification.json) pins the wording of reserved questions and linked comparisons. The [reasoning digest](tests/practice/independence.sha256) covers ordered plans, comparisons, new contexts and reserved forms. Reconcile changed content before updating either. `tests/practice/reviewer.mjs` exposes these references in keyed mode. A discrepancy blocks the item until independently reconciled. No unresolved solver disagreements were identified.
+
+### Independent checks and assumptions
+
+For the rinse task the substitution bounds are 1 and 4. The filter residues 2 and −2 give 7/8 at ln 2. Three mixing steps leave 8+6/8 in the higher chamber. A screen with 14 cm of combined visible dimensions has a square optimum with outer width 11 cm. The solute sample holds 34×2/8 mg. Reflection cancels both odd terms, leaving 24. Transfers leave 76 credits across accounts and 41 in the last. A radial sensitivity proportional to r² gives a response proportional to r⁴ after area weighting. These fixed items are outside generated counts.
+
+A matched plan is an ordered selection, not evidence that a learner wrote a correct argument. The UI grades only structured choices and supported numerical or expression answers. The first plan summary includes assisted attempts and repeats. The provisional practice estimate is capped at 49% with no correct unaided typed move. This ceiling is a guard against high recognition-only displays and has no empirical calibration. Prior versions retain their historical evidence. The local window of 1,000 sessions cannot establish lifetime novelty. Interval labels use the local clock. The fresh form counts elapsed time from the last successful immediate check to first opening. Early opening remains practice. Neither switching seeds nor a new context alone establishes transfer. See [the pilot protocol](PILOT.md).

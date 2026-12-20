@@ -73,3 +73,9 @@ Publish only `phase-13/index.html`, `phase-13/offline.js` and `phase-13/src` fro
 The preview lives at https://king-drewskiii.github.io/Step-Up/phase-14/. Use only `index.html`, `offline.js` and `src/` from `132fadd` under that directory on gh-pages. Compare the tree outside it against `7e78e7e`. Publish after regression testing. Leave main, the root release and every prior preview unchanged. Roll back only the Phase 14 additions.
 
 The worker caches this preview's learning assets after a successful online load. Browser storage under `preview14:` can import the active Phase 13 generation once, falling back to prior guest storage. Paths share an origin. Use synthetic examples and exclude classroom data, private deployments, server code and credentials. For live verification run `python tests/reasoning.py https://king-drewskiii.github.io/Step-Up/` in a fresh browser and check offline reload, project navigation and local export.
+
+## Phase 15
+
+Serve only `index.html`, `offline.js` and `src/` from candidate `84b0b15` under [phase-15/](https://king-drewskiii.github.io/Step-Up/phase-15/). The Pages tree `763e289` changes 72 files confined to that directory relative to `d414329`. The worker caches only the scoped static guest assets. The new `preview15:` store reads the active Phase 14 generation on first use with older guest fallbacks. Free text may be present in progress exports. Treat all previews sharing this origin as one security boundary. Keep server records and pilot sheets out of the public artifact.
+
+After the Pages job, run `python tests/independence.py https://king-drewskiii.github.io/Step-Up/` in a fresh browser. Verify anonymous restart, export, previous releases and all public asset paths. Roll back only the Phase 15 addition if needed.
