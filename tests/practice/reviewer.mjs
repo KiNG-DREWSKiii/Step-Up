@@ -36,11 +36,15 @@ const review = {
   prompt: e.problem,
   level: e.template.level,
   lessonURL:
-    "https://king-drewskiii.github.io/Step-Up/phase-14/#/study/" + lesson,
-  practiceURL: `https://king-drewskiii.github.io/Step-Up/phase-14/#/problem/${skill}/${seed}/Independent%20Practice`,
+    "https://king-drewskiii.github.io/Step-Up/phase-15/#/study/" + lesson,
+  practiceURL: `https://king-drewskiii.github.io/Step-Up/phase-15/#/problem/${skill}/${seed}/Independent%20Practice`,
   ...(show
     ? {
-        lessonContent: m,
+        lessonContent:m,
+        later:S.teaching.later[lesson],
+        plans:S.independence.plans[skill],
+        perspectives:S.perspectives.filter(v=>v.lessons.includes(lesson)),
+        contexts:S.contexts.filter(c=>c.lesson===lesson),
         annotations: S.reasoning.annotations[lesson],
         proofTask: S.reasoning.proofs.find((t) => t.lesson === lesson),
         relatedOnly: S.teaching.relatedOnly.has(lesson),

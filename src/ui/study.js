@@ -149,7 +149,7 @@ ${!r ? `<p>With your supervisor, complete two short assessments separated by tra
         )
         .join(
           "",
-        )}<p>Recent sessions only. Prior exposure and difficulty may differ. This comparison cannot tell us whether hints caused improvement.</p></details><h2>Delayed recall</h2>${recall()}</section>`;
+        )}<p>Recent sessions only. Prior exposure and difficulty may differ. This comparison cannot tell us whether hints caused improvement.</p></details>${StepUp.challenges.report()}<h2>Delayed recall</h2>${recall()}</section>`;
       if ($("#consent"))
         $("#consent").onclick = () => {
           p.study = { start: Date.now(), answers: [[], []], confidence: [] };

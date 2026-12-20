@@ -30,6 +30,7 @@ for (const name of [
   "lessons/teaching",
   "lessons/core",
   "lessons/depth",
+  "lessons/independent",
   "practice/independence",
   "lessons/perspectives",
   "lessons/reasoning",

@@ -7,6 +7,18 @@ const close = (a, b) =>
 test("Lesson checks, authored prerequisites, paths and placement links", () => {
   const ids = new Set(S.library.modules.map((m) => m.id));
   const answers = {
+    signs: 3,
+    mixedTests: 4,
+    consistent: 4,
+    jordanChain: 10,
+    switchDrive: 8,
+    sliceLaw: 5,
+    designAudit: 13,
+    descent: 5,
+    discovery: 1,
+    movingBounds: 4,
+    twoSided: -3,
+    reachable: 1,
     notation: 12,
     sets: 8,
     logic: 1,

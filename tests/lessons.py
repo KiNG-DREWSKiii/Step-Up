@@ -24,6 +24,8 @@ for(const m of modules){
 for(const t of S.academic.all.filter(x=>x.course==="Data Structures"||S.capstones.some(c=>x.course===c.course)))assert.ok(modules.some(m=>m.skills.includes(t.id)),t.id)
 console.log(JSON.stringify(modules.map(m=>({
   ...m,
+  later:S.teaching.later[m.id],
+  perspective:S.perspectives.find(t=>t.lessons.includes(m.id)),
   annotations:S.reasoning.annotations[m.id],
   proofTask:S.reasoning.proofs.find(t=>t.lesson===m.id),
   check:S.teaching.checks[m.id],
@@ -308,6 +310,42 @@ depth("locus",s.solve(s.discriminant((x+2)*(x+8)+y,x),y)[0],9,(7-1)**2//4,-(4+8)
 depth("margin",180-135,45,180-150,0-(-8))
 depth("state",s.solve(8-4*x,x)[0],2,15//5,s.Matrix([[0,1],[-5,-6]]).trace())
 depth("pid",2*2+(3+.5*2)+(2-1)/.5,10,3/.5,7-2)
+# Independent calculations for immediate, alternate and reserved checks.
+def sequence(key,worked,target,one,two,later):
+    depth(key,worked,target,one,two)
+    assert next(m for m in modules if m['id']==key)['later'][1]==later,key
+integers=range(-10,11)
+sequence("signs",sum(1 for k in integers if k!=4 and (k-2)**2*(k+1)/(k-4)<=0),5,
+    sum(1 for k in integers if k!=-3 and (k-1)*(k+3)<0),len(set(s.solve((x-2)**2,x))-{2}),
+    sum(1 for k in range(-3,5) if k!=1 and (k+2)*(k-3)*(k-1)>=0))
+sequence("mixedTests",s.limit(x*x/(x*x+4),x,s.oo),1,s.limit(4*x**3/(x+1)**3,x,s.oo),sum(p>1 for p in [1,2,.5]),100*s.limit((2*x+1)/(5*x),x,s.oo))
+A=s.Matrix([[1,2,-1],[2,4,-2]])
+assert A.rank()==1 and A.row_join(s.Matrix([3,7])).rank()==2
+sequence("consistent",7-2*3,1,7-3,int(2==3),4*3-9)
+B=s.Matrix([[-2,3],[0,-2]])
+sequence("jordanChain",s.simplify((x*B).exp()[0,1]*s.exp(2*x)).coeff(x),3,5*2,s.solve(s.diff(x*s.exp(-x),x),x)[0],(s.Matrix([[0,4],[0,0]]).exp()*s.Matrix([1,3]))[0])
+half=s.log(2)
+sequence("switchDrive",integral(8*s.exp(x-2*half),half)+integral(2*s.exp(x-2*half),2*half,half),3,4+(12-4)/2,2-7,(4+36)/8)
+sequence("sliceLaw",integral(2,s.Rational(1,4))/integral(2,s.Rational(3,4)),s.Rational(1,3),1/integral(1,s.Rational(1,5)),100*(1-.875)/.5,100*integral(6*x,s.Rational(1,5))/integral(6*x,s.Rational(1,2)))
+sequence("designAudit",s.Rational(9,6),1.5,14-1,len(set(i//10 for i in range(30))),2*(4-1))
+seq=[19]
+while seq[-1]>1:seq.append(seq[-1]//2)
+sequence("descent",len(seq),5,len(range(17,2,-3)),sum(math.ceil(i/2)==i for i in range(1,100)),len(range(17,0,-2))+1)
+def visit(graph):
+    order=[0]; parent={0:None}; dist={0:0}
+    for a in order:
+        for b in graph.get(a,[]):
+            if b not in parent:
+                order.append(b);parent[b]=a;dist[b]=dist[a]+1
+    return order,parent,dist
+diamond=visit({0:[1,2],1:[3],2:[3]})
+sequence("discovery",visit({0:[2,1],2:[3,4],1:[4,5]})[0][3],3,diamond[1][3],len(diamond[0]),visit({0:[1,2],1:[3],2:[4],3:[5],4:[5]})[2][5])
+sequence("movingBounds",integral(1,2,1)+integral(3,4,2),7,max(1,8-4),min(2,3-3)-max(0,3-6),integral(2*x,min(4,5-1),max(0,5-3)))
+# Transform of both half-lines evaluated inside the specified strip.
+assert integral(-s.exp(x),0,-s.oo)+integral(-s.exp(-2*x),s.oo)==-1-s.Rational(1,2)
+sequence("twoSided",-1-(-1),0,-3,max(-5,-2),5-(-2))
+sequence("reachable",s.Matrix([[0,1],[1,-5]]).det(),-1,s.diag(1,0).rank(),s.Matrix([[0,6],[2,0]]).det(),2*5-2)
+assert s.expand((x+3)*(x+4))==x*x+7*x+12
 assert len(modules)==len(checks)
 ledger={m["id"]:dict(version=m["version"],reference=checks[m["id"]],sha256=hashlib.sha256(json.dumps(m,sort_keys=True).encode()).hexdigest(),pedagogy="human review pending") for m in modules}
 file=Path("lesson-verification.json")

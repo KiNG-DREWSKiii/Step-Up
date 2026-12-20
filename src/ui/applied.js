@@ -100,6 +100,7 @@ StepUp.workshop = (() => {
            "",
          )}</select></label><label>Result<input required type="number" step="any" id="answer"></label><button class="primary">Check reasoning</button></form><div role="status" id="result"></div></section>`
  }</article>`;
+    StepUp.challenges.contexts(app().querySelector("article"));
     if (!$("#answer")) return;
     $("#answer").form.onsubmit = (e) => {
       e.preventDefault();
