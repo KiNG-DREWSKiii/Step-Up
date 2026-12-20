@@ -103,7 +103,7 @@ console.log(
   "Phase 9 began independent printed-prompt verification. The current [version ledger](verification.json) covers every structure, including capstones. Each result has a separate hint review status. See [verification scope](VERIFY.md#phase-9).",
 );
 
-console.log("\n## Phase 14 instructional coverage\n");
+console.log("\n## Phase 15 instructional coverage\n");
 console.log(
   "Each lesson has a separate worked example and a [reference calculation](lesson-verification.json). A link means that the lesson teaches a relevant technique. It does not certify complete instruction for the entire unit. Instructor review is pending for every lesson.\n",
 );
@@ -131,18 +131,48 @@ for (const m of app.library.modules)
   console.log(
     "| [" +
       m.title +
-      "](https://king-drewskiii.github.io/Step-Up/phase-14/#/study/" +
+      "](https://king-drewskiii.github.io/Step-Up/phase-15/#/study/" +
       m.id +
       ") | " +
       m.version +
       " | " +
       m.skills.join(", ") +
+      (app.teaching.relatedOnly.has(m.id) ? " (related only)" : "") +
       " |",
   );
 console.log(
   "\nAll lessons have a separate integer check. Interactive labs are listed by unit below. Selected fixed exercise types also link to lessons through the mapping in src/ui/concepts.js. Fixed-only units have no guaranteed instructional coverage.\n",
 );
-console.log("## Phase 14 question-only verification\n");
+console.log("## Independent reasoning opportunities\n");
+console.log(
+  `${app.library.modules.length} lessons have immediate checks. ${Object.keys(app.teaching.variants).length} include an alternate form. ${Object.keys(app.teaching.later).length} also reserve a fresh question for later. The final group uses fixed prompts and related exercises. These additions cannot qualify an entire unit as comprehensive.\n`,
+);
+console.log(
+  "| Skill | Plans | Existing tactic families |\n| --- | ---: | --- |",
+);
+for (const [id, routes] of Object.entries(app.independence.plans))
+  console.log(
+    `| ${id} | ${routes.length} | ${app.training
+      .tags(app.training.find(id))
+      .map((t) => t.name)
+      .join(", ")} |`,
+  );
+console.log(
+  "\n| Another perspective | Rule slides | Solution reviews |\n| --- | --- | --- |",
+);
+for (const v of app.perspectives)
+  console.log(
+    `| ${v.title} | ${v.lessons.join(", ")} | ${v.skills.join(", ")} |`,
+  );
+console.log(
+  "\n| Additional context | Design | Related lesson |\n| --- | --- | --- |",
+);
+for (const v of app.contexts)
+  console.log(`| ${v.name} | ${v.type} | ${v.lesson} |`);
+console.log(
+  "\nThe original five transfer tasks remain available. The eight new tasks require an entered result and offer a written explanation. Distance is an author judgment. Unfamiliarity is self-reported.\n",
+);
+console.log("## Phase 15 question-only verification\n");
 const { readFileSync } = await import("node:fs");
 const records = Object.entries(
   JSON.parse(readFileSync(new URL("../../verification.json", import.meta.url))),
@@ -191,7 +221,7 @@ const summary = (rows) => [
   rows.filter((r) => r.generated.length).length,
 ];
 const [mapped, learn, labs, play, challenge] = summary(matrix);
-console.log("\n## Phase 14 audit by discipline and unit\n");
+console.log("\n## Phase 15 audit by discipline and unit\n");
 console.log(
   `${Object.keys(paths).length} disciplines share ${Object.keys(courses).length} courses and ${mapped} units. ${learn} units link to lessons with guided examples, ${labs} to a lesson lab, ${play} to at least one fixed or generated exercise and ${challenge} to independent generated practice. ${mapped - play} have no bank exercises. ${taught.size} generated structures have concept links. A unit may link to more than one technique.\n`,
 );
@@ -229,38 +259,38 @@ const priorities = [
   ],
   [
     "Calculus I",
-    "One-sided divergence, implicit slopes and constrained area",
-    "Add independent sign charts, vertical tangencies and competing extrema.",
+    "Rational sign charts, one-sided divergence, implicit slopes and constrained area",
+    "Add graded interval notation, vertical tangencies and competing extrema.",
   ],
   [
     "Calculus II",
-    "Comparison, ratio and root tests, endpoints, Taylor estimates, polar area and combined integration",
-    "Add mixed test selection on unfamiliar series, parametric length and rigorous remainder comparisons.",
+    "Mixed convergence arguments, ratio and root tests, endpoints, Taylor estimates, polar area and combined integration",
+    "Add free selection and justification for unfamiliar series, parametric length and rigorous remainder comparisons.",
   ],
   [
     "Linear Algebra",
-    "Rank loss, span, Gram–Schmidt, fitting and singular values",
-    "Develop inconsistent rectangular systems, rank thresholds and noisy least squares.",
+    "Inconsistency, rank loss, span, Gram–Schmidt, fitting and singular values",
+    "Develop generated augmented-matrix tasks, rank thresholds and noisy least squares.",
   ],
   [
     "Differential Equations",
-    "Potentials, resonance, defective systems, series and transform methods",
-    "Add independently graded generalized eigenvectors, piecewise forcing and interval analysis.",
+    "Potentials, resonance, Jordan chains, switched forcing, series and transform methods",
+    "Add independently graded generalized eigenvectors, multi-switch models and interval analysis.",
   ],
   [
     "Probability",
-    "Counting, waiting, joint laws and dependence",
-    "Add conditional densities, conditioning on partitions and continuous covariance.",
+    "Counting, waiting, joint laws and conditional density slices",
+    "Add nonrectangular piecewise supports, conditioning on partitions and continuous covariance.",
   ],
   [
     "Statistics",
-    "Sampling, estimated variance, power, posterior updating and multiplicity",
-    "Add assumption violations, unequal variances, posterior intervals and study design.",
+    "Sampling, paired and clustered designs, estimated variance, power, posterior updating and multiplicity",
+    "Add nonnormal alternatives, unequal variances, posterior intervals and study design.",
   ],
   [
     "Programming I",
-    "Conversion, scope, aliasing, mutation and termination",
-    "Practice nested scopes, malformed inputs and nonterminating recursion.",
+    "Conversion, scope, aliasing, mutation and recursion descent proofs",
+    "Practice nested scopes, malformed inputs and branching recurrences.",
   ],
   [
     "Data Structures",
@@ -269,8 +299,8 @@ const priorities = [
   ],
   [
     "Algorithms",
-    "Discovery, shortest paths, greedy choice, recurrences and cost models",
-    "Add graded exchange arguments, complete discovery orders and adversarial inputs.",
+    "FIFO tie breaking, shortest paths, greedy choice, recurrences and cost models",
+    "Add graded exchange arguments, generated discovery orders and adversarial inputs.",
   ],
   [
     "Circuits I",
@@ -284,19 +314,19 @@ const priorities = [
   ],
   [
     "Signals and Systems",
-    "Piecewise overlap, inverse transforms, support and reconstruction",
-    "Add independently graded moving boundaries, two-sided inversion and filter design.",
+    "Moving convolution windows, two-sided inversion, support and reconstruction",
+    "Add independently graded moving boundaries, repeated poles and filter design.",
   ],
   [
     "Control Systems",
-    "Pole motion, margins, state models and sampled PID",
-    "Add gain crossover ambiguity, controllability and saturation studies.",
+    "Pole motion, margins, controllability, state models and sampled PID",
+    "Add gain crossover ambiguity, observability and saturation studies.",
   ],
 ];
 console.log(`
 ### Foundational courses
 
-Introductory algebra and trigonometry have no separate survey IDs in the map. Study balance, ratios, powers, affine functions, domains, logs, the unit circle, identities and complex numbers via the linked paths. Practice uses the original course IDs. The optional Mathematical foundations path adds notation, logic, inequalities and inverse branches. Rational sign charts and higher-degree factorization need additional practice. The 21 new related-practice links give supporting work only. They cannot qualify a lesson as direct coverage.
+Introductory algebra and trigonometry have no separate survey IDs in the map. Study balance, ratios, powers, affine functions, domains, logs, the unit circle, identities and complex numbers via the linked paths. Practice uses the original course IDs. The optional Mathematical foundations path adds notation, logic, inequalities and inverse branches. The new rational sign chart lesson includes a pole, repeated zero and three checks. Higher-degree factorization needs more independent work. The 33 marked related-practice links give supporting work only. They cannot qualify a lesson as direct coverage.
 
 | Course | Comprehensive | Partial | Map only | Scope of selected objectives | Remaining academic gaps |
 | --- | ---: | ---: | ---: | --- | --- |`);
