@@ -131,7 +131,7 @@
       return ["Before training", "After training"]
         .map((title, i) => {
           const list = r.answers[i];
-          return `<h3>${title}</h3><p>${list.length} / 3 completed · ${list.filter((a) => a.right).length} correct · Comprehension ${r.confidence[i] || "—"} / 5</p>${i ? `<p>Unfamiliar transfer items · ${list.filter((a) => !a.familiar && a.right).length} correct of ${list.filter((a) => !a.familiar).length} reported unfamiliar</p>` : ""}${list.map((a, j) => `<details><summary>${forms[i][j].topic} · ${a.right ? "Correct" : "Review"}</summary><p>${E(forms[i][j].problem)}</p><p>${E(forms[i][j].why)}</p>${a.reason?`<p>Your explanation · ${E(a.reason)} (ungraded)</p>`:""}</details>`).join("")}`;
+          return `<h3>${title}</h3><p>${list.length} / 3 completed · ${list.filter((a) => a.right).length} correct · Comprehension ${r.confidence[i] || "—"} / 5</p>${i ? `<p>Unfamiliar transfer items · ${list.filter((a) => !a.familiar && a.right).length} correct of ${list.filter((a) => !a.familiar).length} reported unfamiliar</p>` : ""}${list.map((a, j) => `<details><summary>${forms[i][j].topic} · ${a.right ? "Correct" : "Review"}</summary><p>${E(forms[i][j].problem)}</p><p>${E(forms[i][j].why)}</p>${a.reason ? `<p>Your explanation · ${E(a.reason)} (ungraded)</p>` : ""}</details>`).join("")}`;
         })
         .join("");
     }
@@ -176,7 +176,7 @@ ${!r ? `<p>With your supervisor, complete two short assessments separated by tra
             list.push({
               time: Date.now(),
               right: grade === "correct",
-              reason:data.get("reason"),
+              reason: data.get("reason"),
               familiar: data.get("seen") === "Yes",
             });
           } else r.confidence.push(+data.get("rating"));

@@ -26,6 +26,22 @@ StepUp.reasonUI = (() => {
     );
     return id ? inspect(id) : "";
   }
+  function preference(id, root) {
+    const task = proofs.find((t) => t.lesson === id);
+    if (!task) return;
+    const { p, save } = StepUp.semester;
+    const state = ((p.argumentsV1 ??= {})[task.id] ??= {});
+    const label = document.createElement("label");
+    label.innerHTML =
+      '<input type="checkbox"> On Check, let me write my proof steps before seeing choices';
+    const toggle = label.querySelector("input");
+    toggle.checked = !!state.cover;
+    toggle.onchange = () => {
+      state.cover = toggle.checked;
+      save();
+    };
+    root.append(label);
+  }
   function mount(id, root) {
     const task = proofs.find((x) => x.lesson === id);
     if (!task) return;
@@ -120,5 +136,5 @@ StepUp.reasonUI = (() => {
     }
     draw();
   }
-  return { inspect, guided, mount };
+  return { inspect, guided, mount, preference };
 })();

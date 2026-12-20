@@ -158,8 +158,10 @@ StepUp.teacher = (() => {
         <div class="chapters" role="group" aria-label="Lesson slides">${steps.map((s, k) => `<button data-step="${k}" ${k === i ? 'aria-current="step"' : ""}>${s}</button>`).join("")}</div>
         <section class="panel slide" tabindex="-1" aria-label="${name}">${content}</section>
         <div class="heading pager"><button id="prevSlide" ${!i ? "disabled" : ""}>‹ Previous</button>${i < steps.length - 1 ? `<button class="primary" id="nextSlide">Next · ${steps[i + 1]} ›</button>` : btn("My repertoire", "nav:skills")}</div></article>`;
-      if(name==="Apply")StepUp.challenges.contexts($(".slide"),id)
-      if(name==="Check"&&StepUp.teaching.later[id]) StepUp.challenges.follow($(".slide"),id,r);
+      if (name === "Rule") StepUp.reasonUI.preference(id, $(".slide"));
+      if (name === "Apply") StepUp.challenges.contexts($(".slide"), id);
+      if (name === "Check" && StepUp.teaching.later[id])
+        StepUp.challenges.follow($(".slide"), id, r);
       if (name === "Check") StepUp.reasonUI.mount(id, $(".slide"));
       const go = (k) => {
         r.slide = k;
@@ -188,10 +190,10 @@ StepUp.teacher = (() => {
           e.preventDefault();
           const ok =
             Number($("#knowledge input").value.replace("−", "-")) === answer;
-          const outcome=(r.firstChecks??={});
-          outcome[r.form===1?1:0]??={at:Date.now(),ok};
+          const outcome = (r.firstChecks ??= {});
+          outcome[r.form === 1 ? 1 : 0] ??= { at: Date.now(), ok };
           if (ok) {
-            r.lastCheck=Date.now();
+            r.lastCheck = Date.now();
             r.passed = true;
             if (second) (r.forms ??= {})[r.form === 1 ? 1 : 0] = true;
           } else r.misses = (r.misses || 0) + 1;

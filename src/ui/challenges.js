@@ -108,7 +108,7 @@ StepUp.challenges = (() => {
       Object.values(t.decisions || {}),
     );
     return `<details class="thinking"><summary>Reasoning and fresh checks</summary><p>First recorded results only. A zero denominator means no observations.</p>
- <p>Matched route on first plan check · ${plans.filter((r) => r.planFirst).length} / ${plans.length}</p>
+ <p>Matched route on first plan check · ${plans.filter((r) => r.planFirst).length} / ${plans.length} (includes assistance and repeats)</p>
  <p>Structured proof choices · ${proof.filter((d) => d.first).length} / ${proof.length} first time. ${proof.filter((d) => d.drafted).length} had a written response.</p>
  ${["Near", "Cross-disciplinary"].map((type) => `<p>${type} · reported unfamiliar · ${summary(rows.filter(([k, r]) => r.first.seen === "No" && StepUp.contexts.some((c) => c.id === k && c.type === type)))}</p>`).join("")}
  <p>Fresh lesson checks first opened after 24h · ${summary(rows.filter(([, r]) => r.interval >= day))}</p>

@@ -37,6 +37,7 @@ jobs:
       - run: CHROMIUM="$(command -v google-chrome)" python tests/navigation.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/teaching.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/applied.py
+      - run: CHROMIUM="$(command -v google-chrome)" python tests/independence.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/reasoning.py
       - run: CHROMIUM="$(command -v google-chrome)" python tests/core.py
 
@@ -45,6 +46,7 @@ jobs:
       - run: ENGINE=firefox python tests/navigation.py
       - run: ENGINE=firefox python tests/teaching.py
       - run: ENGINE=firefox python tests/applied.py
+      - run: ENGINE=firefox python tests/independence.py
       - run: ENGINE=firefox python tests/reasoning.py
       - run: ENGINE=firefox python tests/core.py
 
@@ -52,6 +54,7 @@ jobs:
       - run: ENGINE=webkit python tests/navigation.py
       - run: ENGINE=webkit python tests/teaching.py
       - run: ENGINE=webkit python tests/applied.py
+      - run: ENGINE=webkit python tests/independence.py
       - run: ENGINE=webkit python tests/reasoning.py
       - run: ENGINE=webkit python tests/core.py
 

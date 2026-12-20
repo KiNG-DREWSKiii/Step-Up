@@ -114,7 +114,7 @@ StepUp.mastery = (() => {
   }
   function record(
     ex,
-    { right, help, kind, index, route, error },
+    { right, help = false, kind, index, route, error },
     now = Date.now(),
   ) {
     const s = (skills[ex.id] ??= emptySkill());

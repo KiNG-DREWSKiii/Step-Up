@@ -114,12 +114,14 @@ StepUp.independence = (() => {
     const replay = prior.some(
       (r) =>
         r.time !== s.time &&
-        r.moves &&
+        (r.moves || r.planFirst !== undefined || r.assisted) &&
         r.id === s.ex.id &&
         r.seed === s.ex.seed,
     );
     const assisted = !!(
       s.conceptUsed ||
+      s.usedTool ||
+      s.hint ||
       s.planMiss ||
       s.log.some((x) => x.help)
     );

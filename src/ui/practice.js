@@ -111,7 +111,7 @@ StepUp.renderPractice = (() => {
      .map((t) => {
        const s = stats(t.id),
          base = prerequisites[t.id];
-       return `<section class="panel evidence"><strong>${E(label(t))} · ${s.score}%</strong><progress max="100" value="${s.score}" aria-label="Estimated mastery"></progress><p>${s.n} decisions · first try ${percent(s.accuracy)} · hints ${s.hints} · repeated misses ${s.repeats} · methods ${metric(s.methods, s.recognition)} · typed ${metric(s.typed, s.independence)} · decision recall ${metric(s.retakes, s.retention)}</p>${base ? button("Prerequisite · " + templates.find((t) => t.id === base).topic + " (" + stats(base).score + "%)", "suggest", base) : ""}</section>`;
+       return `<section class="panel evidence"><strong>${E(label(t))} · ${s.score}%</strong><progress max="100" value="${s.score}" aria-label="Practice estimate"></progress><p>${s.n} decisions · first try ${percent(s.accuracy)} · hints ${s.hints} · repeated misses ${s.repeats} · methods ${metric(s.methods, s.recognition)} · typed ${metric(s.typed, s.independence)} · decision recall ${metric(s.retakes, s.retention)}</p>${base ? button("Prerequisite · " + templates.find((t) => t.id === base).topic + " (" + stats(base).score + "%)", "suggest", base) : ""}</section>`;
      })
      .join("") || "<p>Complete a decision to start tracking your skills.</p>"
  }`;
@@ -187,7 +187,8 @@ StepUp.renderPractice = (() => {
     }
   }
   function question(s) {
-    if(s.planning && s.kind==="method")return "How will you connect the given information to the goal?";
+    if (s.planning && s.kind === "method")
+      return "How will you connect the given information to the goal?";
     if (s.kind === "method")
       return s.ex.methods.length > 1
         ? "Choose either valid route to continue."
@@ -242,7 +243,7 @@ StepUp.renderPractice = (() => {
     analysis.log(s, answer, right ? "correct" : "incorrect", question(s), why);
     if (!s.tried && !s.retry) {
       record(ex, {
-        kind:kind==="method"&&s.planRoute!=null?"plan":kind,
+        kind: kind === "method" && s.planRoute != null ? "plan" : kind,
         index: s.index,
         route: s.route,
         right,
@@ -298,7 +299,8 @@ StepUp.renderPractice = (() => {
       const edge = g.nodes[from].edges.find((e) => e.route === s.route);
       s.index = g.states[s.route].indexOf(edge.to);
       if (s.index < 0) throw Error("Unknown transition");
-      s.kind = s.format === "Guided Practice" && !s.reconstruct ? "choice" : "typed";
+      s.kind =
+        s.format === "Guided Practice" && !s.reconstruct ? "choice" : "typed";
       reset();
     }
   }
@@ -350,7 +352,7 @@ StepUp.renderPractice = (() => {
  ${t.skills ? `<p class="good">✓ Unit challenge complete · ${E(t.unit)}</p>${StepUp.ui.btn("Return to ladder", "ladder:" + t.course)}` : ""}<h3>What to look for next time</h3><p>${E(StepUp.coaching.layers(ex)[2])}</p>
  ${StepUp.independentUI.review(s)}<details><summary>Worked solution</summary>${ex.paths[s.route].map((v) => `<p>${E(v.q)} <strong>${E(display(v.options[0]))} ${E(v.unit)}</strong> · ${E(v.why)}</p>`).join("")}</details>
  <div class="actions">${button("Back to practice", "back", "", "primary")}${exam ? "" : button("New seed", "another")}</div>`
-     : `<div class="eyebrow">${kind === "method" ? "Choose a strategy" : "Your move"}</div><h2 tabindex="-1" id="prompt">${E(question(s))}</h2>${analysis.navigation(s)}${StepUp.independentUI.control(s,control)}
+     : `<div class="eyebrow">${kind === "method" ? "Choose a strategy" : "Your move"}</div><h2 tabindex="-1" id="prompt">${E(question(s))}</h2>${analysis.navigation(s)}${StepUp.independentUI.control(s, control)}
  <div role="status" class="${s.feedback ? "feedback " + (s.accepted ? "good" : "bad") : ""}">${E(s.feedback)}</div>
  ${s.hint ? "<p class=feedback><strong>Hint " + s.hint + " · " + StepUp.coaching.names[s.hint - 1] + "</strong> " + E(hint) + "</p>" : ""}
  <div class="actions">${next}${assisted && !s.accepted && s.hint < 4 ? button("Hint " + (s.hint + 1), "hint") : ""}</div>
@@ -366,7 +368,7 @@ StepUp.renderPractice = (() => {
       (session ? lesson() : hub.render(dashboard)) +
       "</div>";
     const el = $("#studio");
-    if(session)StepUp.independentUI.attach(el,session,render,attempt);
+    if (session) StepUp.independentUI.attach(el, session, render, attempt);
     const motion = el.querySelector(".motion");
     if (motion) {
       const current = session;
@@ -606,7 +608,8 @@ StepUp.renderPractice = (() => {
       else {
         const [id, n, format, entry] = v.split(":");
         open(StepUp.training.find(id), Number(n), format || "Guided Practice");
-        if(entry==="plan" && StepUp.independence.plans[id])session.planning=true;
+        if (entry === "plan" && StepUp.independence.plans[id])
+          session.planning = true;
       }
     }
     render();
